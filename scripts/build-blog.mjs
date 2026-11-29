@@ -13,6 +13,8 @@ const SITE = "https://shelftill.com";
 const ROOT = process.cwd();
 const BLOG = join(ROOT, "blog");
 const POSTS = join(BLOG, "posts");
+// Folders in blog/ that are not posts: the post files, pictures, and the Write app.
+const RESERVED = ["posts", "images", "write"];
 const cfg = { title: "Blog", tagline: "Stories, ideas and notes on anything and everything.", author: "Eegbetu", ...readJson(join(BLOG, "config.json"), {}) };
 
 function readJson(p, d) { try { return JSON.parse(readFileSync(p, "utf8")); } catch (e) { return d; } }
@@ -104,7 +106,7 @@ for (const file of files) {
   if (!title) title = base.replace(/^\d{4}-\d{2}-\d{2}-?/, "").replace(/[-_]+/g, " ").replace(/^./, c => c.toUpperCase()) || "Untitled";
   const date = /^\d{4}-\d{2}-\d{2}$/.test(meta.date || "") ? meta.date : fileDate || firstSeen[file] || today;
   let slug = slugify(meta.slug || base.replace(/^\d{4}-\d{2}-\d{2}-?/, "") || title);
-  while (usedSlugs.has(slug) || ["posts", "images"].includes(slug)) slug += "-2";
+  while (usedSlugs.has(slug) || RESERVED.includes(slug)) slug += "-2";
   usedSlugs.add(slug);
   const html = markdown(body);
   const text = plain(html);
@@ -227,7 +229,7 @@ mkdirSync(BLOG, { recursive: true });
 // Remove pages of posts that were deleted or renamed
 for (const d of readdirSync(BLOG)) {
   const full = join(BLOG, d);
-  if (["posts", "images"].includes(d) || !statSync(full).isDirectory()) continue;
+  if (RESERVED.includes(d) || !statSync(full).isDirectory()) continue;
   if (!posts.some(p => p.slug === d) && existsSync(join(full, "index.html"))) rmSync(full, { recursive: true, force: true });
 }
 writeFileSync(join(BLOG, "index.html"), page({
@@ -293,5 +295,5 @@ writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 ${pagesList.map(u => { const p = posts.find(x => `blog/${x.slug}/` === u); return `<url><loc>${SITE}/${u}</loc>${p ? `<lastmod>${p.date}</lastmod>` : ""}</url>`; }).join("\n")}
 </urlset>
 `);
-writeFileSync(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /app/\nDisallow: /testers/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /app/\nDisallow: /testers/\nDisallow: /blog/write/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built the blog: ${posts.length} post${posts.length === 1 ? "" : "s"}`);

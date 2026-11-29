@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Write · The After Image</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- This page only ever talks to GitHub (to save posts) and Google Fonts. Nothing else can be loaded or contacted. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#16244a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="After Image">
+<script>try{var t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{--bg:#f3f4f8;--paper:#fff;--sunk:#e8ebf2;--line:#d9deea;--ink:#141c33;--muted:#5b6479;--navy:#16244a;--amber:#f5b301;--link:#1d4ed8;--ok:#15803d;--bad:#b91c1c;
+--f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-read:"Source Serif 4",Georgia,serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1322;--paper:#171e33;--sunk:#10162a;--line:#2a3350;--ink:#e7eaf3;--muted:#9ba3ba;--link:#f5c84a;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1322;--paper:#171e33;--sunk:#10162a;--line:#2a3350;--ink:#e7eaf3;--muted:#9ba3ba;--link:#f5c84a;--ok:#4ade80;--bad:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);min-height:100dvh}
+button,input,textarea,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:env(safe-area-inset-top,0px) 0 0}
+.bar{display:flex;align-items:center;gap:10px;min-height:58px;max-width:760px;margin:0 auto;padding:0 14px}
+.bar b{font:800 1.1rem/1 var(--f-display);flex:1}
+.bar b small{display:block;font:600 .75rem var(--f-body);color:#cfd6ea;margin-top:3px}
+.hbtn{background:rgba(255,255,255,.1);border:0;color:#fff;font-weight:700;padding:9px 14px;border-radius:99px;cursor:pointer;text-decoration:none;font-size:.92rem}
+main{max-width:760px;margin:0 auto;padding:16px 14px calc(110px + env(safe-area-inset-bottom,0px))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{font:800 1.5rem/1.15 var(--f-display);margin:4px 0 10px}
+h2{font:700 1.05rem var(--f-display);margin:0 0 8px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem;margin-bottom:12px}
+.input{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px}
+.input:focus,.title:focus,.body:focus{outline:2px solid var(--amber);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#141c33}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.55;cursor:default}
+ol.steps{padding-left:1.2em;margin:0 0 14px}ol.steps li{margin:6px 0}
+.posts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.post{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.post .t{font:700 1.05rem/1.25 var(--f-display)}
+.post .m{font-size:.82rem;color:var(--muted);margin-top:3px}
+.pill{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.pill.live{background:rgba(21,128,61,.12);color:var(--ok)}.pill.draft{background:var(--sunk);color:var(--muted)}
+.title{width:100%;border:0;background:transparent;font:800 1.75rem/1.15 var(--f-display);padding:6px 2px;resize:none;overflow:hidden}
+.tools{position:sticky;top:58px;z-index:4;display:flex;gap:3px;justify-content:space-between;overflow-x:auto;scrollbar-width:none;background:var(--bg);padding:8px 0;margin:6px 0 4px;border-bottom:1px solid var(--line)}
+.tools::-webkit-scrollbar{display:none}
+.tool{flex:1 1 0;min-width:34px;max-width:52px;height:42px;border:1px solid var(--line);background:var(--paper);border-radius:10px;font-weight:800;cursor:pointer;padding:0}
+.tool[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.body{width:100%;min-height:50vh;border:0;background:transparent;font:1.12rem/1.7 var(--f-read);padding:8px 2px;resize:none;overflow:hidden}
+.preview{font:1.12rem/1.75 var(--f-read);padding:6px 2px}
+.preview h2,.preview h3{font-family:var(--f-display)}
+.preview img{max-width:100%;border-radius:10px}
+.preview figure{margin:1.2em 0}.preview figcaption{font:.85rem var(--f-body);color:var(--muted);text-align:center}
+.preview blockquote{margin:1.2em 0;padding-left:1em;border-left:4px solid var(--amber);color:var(--muted);font-style:italic}
+details.more{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.actions .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.actions .grow{flex:1}
+.status{font-size:.85rem;color:var(--muted);margin:8px 2px 0;min-height:1.2em}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+.done{text-align:center;padding:28px 18px}
+.done .big{font-size:3rem;line-height:1}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:9;max-width:90vw}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <b>The After Image<small id="who">Write</small></b>
+  <button class="hbtn" id="toList" type="button" hidden>My posts</button>
+  <button class="hbtn" id="toNew" type="button" hidden>+ New</button>
+</div></header>
+
+<main>
+  <!-- First time on this phone: connect to the website -->
+  <section id="vSetup" hidden>
+    <div class="card">
+      <h1>Connect your phone</h1>
+      <p class="muted">This is done once. It lets this page save posts to your website. Only someone with this key can publish.</p>
+      <ol class="steps">
+        <li>On GitHub, open <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b> and tap <b>Generate new token</b>.</li>
+        <li>Name it <b>After Image writer</b> and pick an expiry date.</li>
+        <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> → <b>Shelftill</b>.</li>
+        <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
+        <li>Tap <b>Generate token</b>, copy it, and paste it below.</li>
+      </ol>
+      <label class="f" for="key">Your key<input class="input" id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <button class="btn primary block" id="connect" type="button">Connect</button>
+      <p class="status" id="setupStatus"></p>
+      <p class="small muted">The key stays on this phone only and is sent to nobody but GitHub. If you lose the phone, delete the key on GitHub and make a new one.</p>
+    </div>
+  </section>
+
+  <!-- List of posts -->
+  <section id="vList" hidden>
+    <button class="btn primary block" id="newPost" type="button">✍️ Write a new post</button>
+    <div class="posts" id="posts"></div>
+    <p class="status" id="listStatus"></p>
+    <p class="small muted" style="margin-top:22px">Published posts appear on <a href="../" style="color:var(--link)">shelftill.com/blog</a> about two minutes after you publish. · <button id="disconnect" type="button" style="background:none;border:0;color:var(--link);padding:0;cursor:pointer">Disconnect this phone</button></p>
+  </section>
+
+  <!-- The editor -->
+  <section id="vEdit" hidden>
+    <textarea class="title" id="title" rows="1" placeholder="Title" aria-label="Title"></textarea>
+    <div class="tools" role="toolbar" aria-label="Formatting">
+      <button class="tool" type="button" data-t="b" aria-label="Bold"><b>B</b></button>
+      <button class="tool" type="button" data-t="i" aria-label="Italic"><i>I</i></button>
+      <label class="tool" for="photo" role="button" tabindex="0" aria-label="Add photo" style="display:grid;place-items:center">📷</label>
+      <input type="file" id="photo" accept="image/*" hidden>
+      <button class="tool" type="button" data-t="h" aria-label="Heading">H</button>
+      <button class="tool" type="button" data-t="q" aria-label="Quote">❝</button>
+      <button class="tool" type="button" data-t="ul" aria-label="Bullet list">•</button>
+      <button class="tool" type="button" data-t="ol" aria-label="Numbered list">1.</button>
+      <button class="tool" type="button" data-t="link" aria-label="Link">🔗</button>
+      <button class="tool" type="button" id="prevBtn" aria-pressed="false" aria-label="Preview" title="Preview">👁</button>
+    </div>
+    <textarea class="body" id="body" placeholder="Start writing…&#10;&#10;Press Enter once for a new line. Leave an empty line for a new paragraph." aria-label="Post"></textarea>
+    <div class="preview" id="preview" hidden></div>
+
+    <details class="more">
+      <summary>More options</summary>
+      <label class="f" for="desc">Short description <span class="muted small">(shows in Google and when shared; leave empty to use the first lines)</span><input class="input" id="desc" maxlength="200"></label>
+      <label class="f" for="tags">Tags <span class="muted small">(separate with commas)</span><input class="input" id="tags" placeholder="life, business"></label>
+      <label class="f" for="date">Date<input class="input" id="date" type="date"></label>
+      <div id="dangerZone" hidden style="padding:4px 0 16px"><button class="btn danger block" id="del" type="button">Delete this post</button></div>
+    </details>
+    <p class="status" id="editStatus"></p>
+  </section>
+
+  <section id="vDone" hidden>
+    <div class="card done">
+      <div class="big">🎉</div>
+      <h1 id="doneTitle">Published!</h1>
+      <p class="muted" id="doneText">It will be live on your blog in about two minutes.</p>
+      <p><a class="btn navy" id="doneLink" href="../" target="_blank" rel="noopener">Open the post</a></p>
+      <p><button class="btn" id="doneBack" type="button">Back to my posts</button></p>
+    </div>
+  </section>
+</main>
+
+<div class="actions" id="actions" hidden><div class="in">
+  <span class="grow small muted" id="saveNote">Not saved yet</span>
+  <button class="btn" id="saveDraft" type="button">Save draft</button>
+  <button class="btn primary" id="publish" type="button">Publish</button>
+</div></div>
+
+<script>
+(function(){
+  "use strict";
+  var OWNER = "eegbetu", REPO = "Shelftill", BRANCH = "main", DIR = "blog/posts", IMG = "blog/images", API = "https://api.github.com";
+  var $ = function(s){ return document.querySelector(s); };
+  var KEY = "ai-writer-key", LOCAL = "ai-writer-unsaved";
+  var token = ""; try { token = localStorage.getItem(KEY) || ""; } catch(e){}
+  var cur = null;          // the post being edited: {path, sha, published, meta}
+  var blobs = {};          // photos uploaded in this session, for the preview
+  var dirty = false;
+
+  /* ---------- GitHub ---------- */
+  function gh(method, path, body){
+    return fetch(API + path, { method: method, headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined })
+      .then(function(r){ if (r.status === 204) return {}; return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error(j.message || ("GitHub said " + r.status)); e.status = r.status; throw e; } return j; }); });
+  }
+  var b64 = function(str){ var bytes = new TextEncoder().encode(str), s = ""; for (var i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+  var unb64 = function(b){ var s = atob(b.replace(/\n/g, "")), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new TextDecoder().decode(a); };
+  function friendly(e){
+    if (!navigator.onLine) return "No internet connection. Your writing is kept on this phone; try again when you're online.";
+    if (e.status === 401) return "Your key has expired or was deleted. Disconnect this phone and connect with a new key.";
+    if (e.status === 403 || e.status === 404) return "The key can't write to the website. Check it has Contents: Read and write for Shelftill.";
+    if (e.status === 409) return "This post was changed somewhere else. Go back to My posts and open it again.";
+    return "Something went wrong: " + (e.message || e) + ". Try again.";
+  }
+
+  /* ---------- Post files ---------- */
+  var slugify = function(s){ return String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "post"; };
+  var today = function(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function parse(text){
+    var meta = {}, body = text.replace(/^﻿/, ""), m = body.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
+    if (m) { m[1].split("\n").forEach(function(l){ var k = l.match(/^\s*([A-Za-z_]+)\s*:\s*(.*)$/); if (k) meta[k[1].toLowerCase()] = k[2].trim().replace(/^["']|["']$/g, ""); }); body = body.slice(m[0].length); }
+    if (!meta.title) { var h = body.match(/^\s*#\s+(.+)\s*$/m); if (h) { meta.title = h[1].trim(); body = body.replace(h[0], "").replace(/^\s*\n/, ""); } }
+    return { meta: meta, body: body.replace(/^\s+/, "") };
+  }
+  var clean = function(s){ return String(s || "").replace(/[\r\n]+/g, " ").trim(); };
+  function compose(meta, body){
+    var lines = ["---", "title: " + clean(meta.title), "date: " + meta.date];
+    if (clean(meta.description)) lines.push("description: " + clean(meta.description));
+    if (clean(meta.tags)) lines.push("tags: " + clean(meta.tags));
+    if (meta.draft) lines.push("draft: true");
+    lines.push("---", "");
+    return lines.join("\n") + body.replace(/\s+$/, "") + "\n";
+  }
+  // The page address the blog gives a post (same rule as the blog builder)
+  var postSlug = function(path, meta){ var base = path.split("/").pop().replace(/\.(md|markdown|txt)$/i, ""); return slugify(meta.slug || base.replace(/^\d{4}-\d{2}-\d{2}-?/, "") || meta.title); };
+
+  /* ---------- Views ---------- */
+  function show(v){
+    ["#vSetup", "#vList", "#vEdit", "#vDone"].forEach(function(id){ $(id).hidden = id !== v; });
+    $("#actions").hidden = v !== "#vEdit"; $("#toList").hidden = v === "#vSetup" || v === "#vList"; $("#toNew").hidden = v !== "#vList" && v !== "#vDone";
+    window.scrollTo(0, 0);
+  }
+  function toast(t){ var d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = t; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2600); }
+  function status(id, text, kind){ var s = $(id); s.textContent = text || ""; s.className = "status" + (kind ? " " + kind : ""); }
+
+  /* ---------- Setup ---------- */
+  $("#connect").addEventListener("click", function(){
+    var k = $("#key").value.trim(); if (!k) { status("#setupStatus", "Paste your key first.", "bad"); return; }
+    token = k; status("#setupStatus", "Checking…");
+    gh("GET", "/repos/" + OWNER + "/" + REPO).then(function(r){
+      if (!r.permissions || !r.permissions.push) throw Object.assign(new Error("no write"), {status: 403});
+      try { localStorage.setItem(KEY, token); } catch(e){}
+      $("#key").value = ""; toast("Connected"); openList();
+    }).catch(function(e){ token = ""; status("#setupStatus", e.status === 401 ? "That key isn't right. Copy it again from GitHub." : friendly(e), "bad"); });
+  });
+  $("#disconnect").addEventListener("click", function(){ if (!confirm("Disconnect this phone? You'll need your key to write again.")) return; try { localStorage.removeItem(KEY); } catch(e){} token = ""; show("#vSetup"); });
+
+  /* ---------- My posts ---------- */
+  function openList(){
+    if (dirty && !confirm("Leave without saving? Your writing is kept on this phone until you save or start another post.")) return;
+    show("#vList"); var box = $("#posts"); box.replaceChildren(); status("#listStatus", "Loading your posts…");
+    gh("GET", "/repos/" + OWNER + "/" + REPO + "/contents/" + DIR + "?ref=" + BRANCH).then(function(files){
+      files = (files || []).filter(function(f){ return f.type === "file" && /\.(md|markdown|txt)$/i.test(f.name) && f.name.charAt(0) !== "_"; });
+      if (!files.length) { status("#listStatus", "No posts yet. Tap Write a new post to begin."); return; }
+      return Promise.all(files.map(function(f){ return gh("GET", "/repos/" + OWNER + "/" + REPO + "/contents/" + f.path + "?ref=" + BRANCH).then(function(x){ var p = parse(unb64(x.content)); return {path: f.path, sha: x.sha, meta: p.meta, body: p.body, name: f.name}; }); }))
+        .then(function(list){
+          list.forEach(function(p){ p.date = /^\d{4}-\d{2}-\d{2}$/.test(p.meta.date || "") ? p.meta.date : ((p.name.match(/^(\d{4}-\d{2}-\d{2})/) || [])[1] || ""); });
+          list.sort(function(a, b){ return (b.date || "").localeCompare(a.date || ""); });
+          status("#listStatus", "");
+          list.forEach(function(p){
+            var draft = /^(true|yes)$/i.test(p.meta.draft || "");
+            var b = document.createElement("button"); b.type = "button"; b.className = "post";
+            var t = document.createElement("div"); t.style.flex = "1";
+            var tt = document.createElement("div"); tt.className = "t"; tt.textContent = p.meta.title || p.name; t.appendChild(tt);
+            var m = document.createElement("div"); m.className = "m"; m.textContent = (p.date ? new Date(p.date + "T12:00").toLocaleDateString(undefined, {day: "numeric", month: "long", year: "numeric"}) : "") ; t.appendChild(m);
+            var pill = document.createElement("span"); pill.className = "pill " + (draft ? "draft" : "live"); pill.textContent = draft ? "Draft" : "Published";
+            b.appendChild(t); b.appendChild(pill);
+            b.addEventListener("click", function(){ openEditor(p); });
+            box.appendChild(b);
+          });
+        });
+    }).catch(function(e){ if (e.status === 404) { status("#listStatus", "No posts yet. Tap Write a new post to begin."); return; } status("#listStatus", friendly(e), "bad"); });
+  }
+  $("#toList").addEventListener("click", openList);
+  $("#doneBack").addEventListener("click", openList);
+  $("#newPost").addEventListener("click", function(){ openEditor(null); });
+  $("#toNew").addEventListener("click", function(){ openEditor(null); });
+
+  /* ---------- Editor ---------- */
+  var title = $("#title"), body = $("#body");
+  function grow(t){ t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }
+  function openEditor(p){
+    var saved = null; try { saved = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch(e){}
+    cur = p ? { path: p.path, sha: p.sha, published: !/^(true|yes)$/i.test(p.meta.draft || ""), meta: p.meta } : { path: "", sha: "", published: false, meta: {} };
+    var useSaved = saved && saved.path === cur.path && (saved.title || saved.body) && confirm("You have unsaved writing for this post on this phone. Continue where you left off?");
+    title.value = useSaved ? saved.title : (cur.meta.title || "");
+    body.value = useSaved ? saved.body : (p ? p.body : "");
+    $("#desc").value = useSaved ? (saved.desc || "") : (cur.meta.description || "");
+    $("#tags").value = useSaved ? (saved.tags || "") : (cur.meta.tags || "");
+    $("#date").value = (p && p.date) || today();
+    $("#dangerZone").hidden = !p;
+    $("#publish").textContent = cur.published ? "Update" : "Publish";
+    $("#saveDraft").textContent = cur.published ? "Unpublish" : "Save draft";
+    $("#saveNote").textContent = p ? (cur.published ? "Published" : "Draft") : "Not saved yet";
+    setPreview(false); status("#editStatus", ""); dirty = !!useSaved;
+    show("#vEdit"); grow(title); grow(body); if (!p) title.focus();
+  }
+  function keepLocal(){ dirty = true; $("#saveNote").textContent = "Unsaved changes"; try { localStorage.setItem(LOCAL, JSON.stringify({path: cur.path, title: title.value, body: body.value, desc: $("#desc").value, tags: $("#tags").value})); } catch(e){} }
+  title.addEventListener("input", function(){ grow(title); keepLocal(); });
+  title.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); body.focus(); } });
+  body.addEventListener("input", function(){ grow(body); keepLocal(); });
+  ["#desc", "#tags"].forEach(function(id){ $(id).addEventListener("input", keepLocal); });
+  window.addEventListener("beforeunload", function(e){ if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  // Formatting buttons: wrap the selected words, or start the current line with a mark
+  function wrap(before, after, placeholder){
+    var s = body.selectionStart, e = body.selectionEnd, v = body.value, sel = v.slice(s, e) || placeholder;
+    body.setRangeText(before + sel + after, s, e, "end");
+    if (s === e) { body.selectionStart = s + before.length; body.selectionEnd = s + before.length + sel.length; }
+    body.focus(); body.dispatchEvent(new Event("input"));
+  }
+  function linePrefix(prefix){
+    var s = body.selectionStart, v = body.value, start = v.lastIndexOf("\n", s - 1) + 1;
+    var end = v.indexOf("\n", body.selectionEnd); if (end < 0) end = v.length;
+    var lines = v.slice(start, end).split("\n").map(function(l, i){ var p = typeof prefix === "function" ? prefix(i) : prefix; return l.indexOf(p) === 0 ? l.slice(p.length) : p + l; });
+    body.setRangeText(lines.join("\n"), start, end, "end"); body.focus(); body.dispatchEvent(new Event("input"));
+  }
+  document.querySelectorAll("[data-t]").forEach(function(b){
+    b.addEventListener("pointerdown", function(e){ e.preventDefault(); });
+    b.addEventListener("click", function(){
+      var t = b.dataset.t;
+      if (t === "b") wrap("**", "**", "bold words");
+      else if (t === "i") wrap("*", "*", "italic words");
+      else if (t === "h") linePrefix("## ");
+      else if (t === "q") linePrefix("> ");
+      else if (t === "ul") linePrefix("- ");
+      else if (t === "ol") linePrefix(function(i){ return (i + 1) + ". "; });
+      else if (t === "link") { var s = body.selectionStart, e = body.selectionEnd, words = body.value.slice(s, e) || "link text";
+        body.setRangeText("[" + words + "](https://)", s, e, "end"); var at = s + words.length + 3; body.selectionStart = at + 8; body.selectionEnd = at + 8; body.focus(); body.dispatchEvent(new Event("input")); toast("Type or paste the web address after https://"); }
+    });
+  });
+
+  // Photos: shrunk on the phone, then saved to the website's picture folder
+  $("#photo").addEventListener("change", function(){
+    var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+    if (!/^image\//.test(f.type)) { toast("That isn't a photo"); return; }
+    if (f.size > 25 * 1024 * 1024) { toast("That photo is too big"); return; }
+    status("#editStatus", "Adding the photo…");
+    var url = URL.createObjectURL(f), im = new Image();
+    im.onload = function(){
+      URL.revokeObjectURL(url);
+      var k = Math.min(1, 1600 / im.naturalWidth), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      c.toBlob(function(blob){
+        var r = new FileReader(); r.onload = function(){
+          var data = String(r.result).split(",")[1];
+          var name = today() + "-" + slugify(title.value || "photo").slice(0, 40) + "-" + Math.random().toString(36).slice(2, 7) + ".jpg";
+          gh("PUT", "/repos/" + OWNER + "/" + REPO + "/contents/" + IMG + "/" + name, { message: "Photo for: " + (title.value || "a post"), content: data, branch: BRANCH })
+            .then(function(){
+              blobs["images/" + name] = URL.createObjectURL(blob);
+              var s = body.selectionStart, before = body.value.slice(0, s), nl = before && !/\n\n$/.test(before) ? (/\n$/.test(before) ? "\n" : "\n\n") : "";
+              var text = nl + "![Photo caption](images/" + name + ")\n\n";
+              body.setRangeText(text, s, body.selectionEnd, "end");
+              var capStart = s + nl.length + 2; body.focus(); body.selectionStart = capStart; body.selectionEnd = capStart + "Photo caption".length;
+              body.dispatchEvent(new Event("input")); status("#editStatus", "Photo added. Type a caption over the highlighted words, or delete them.", "ok");
+            }).catch(function(e){ status("#editStatus", friendly(e), "bad"); });
+        }; r.readAsDataURL(blob);
+      }, "image/jpeg", 0.82);
+    };
+    im.onerror = function(){ status("#editStatus", "That photo couldn't be opened. Try a JPG or PNG.", "bad"); };
+    im.src = url;
+  });
+
+  // Preview: the post as readers will see it
+  function setPreview(on){
+    $("#prevBtn").setAttribute("aria-pressed", on); body.hidden = on; $("#preview").hidden = !on;
+    document.querySelectorAll(".tool:not(#prevBtn)").forEach(function(t){ t.style.visibility = on ? "hidden" : ""; });
+    if (on) $("#preview").innerHTML = markdown(body.value);
+  }
+  $("#prevBtn").addEventListener("click", function(){ setPreview($("#prevBtn").getAttribute("aria-pressed") !== "true"); });
+
+  // Save as draft / publish / update / unpublish
+  function save(publish){
+    var t = title.value.trim(), text = body.value;
+    if (!t) { status("#editStatus", "Give your post a title first.", "bad"); title.focus(); return; }
+    if (publish && !text.trim()) { status("#editStatus", "Write something before publishing.", "bad"); body.focus(); return; }
+    var date = $("#date").value || today();
+    var path = cur.path || (DIR + "/" + date + "-" + slugify(t) + ".md");
+    var meta = { title: t, date: date, description: $("#desc").value, tags: $("#tags").value, draft: !publish };
+    ["#publish", "#saveDraft"].forEach(function(b){ $(b).disabled = true; });
+    status("#editStatus", publish ? "Publishing…" : "Saving…");
+    var go = function(sha){ return gh("PUT", "/repos/" + OWNER + "/" + REPO + "/contents/" + path, { message: (publish ? (cur.published ? "Update: " : "Publish: ") : "Draft: ") + t, content: b64(compose(meta, text)), branch: BRANCH, sha: sha || undefined }); };
+    // A brand-new file name could already exist (same title on the same day): then add a number.
+    var attempt = function(n){ var p = n ? path.replace(/\.md$/, "-" + (n + 1) + ".md") : path; if (cur.path) return go(cur.sha).then(function(r){ return {r: r, p: p}; });
+      return gh("PUT", "/repos/" + OWNER + "/" + REPO + "/contents/" + p, { message: (publish ? "Publish: " : "Draft: ") + t, content: b64(compose(meta, text)), branch: BRANCH }).then(function(r){ return {r: r, p: p}; })
+        .catch(function(e){ if (e.status === 422 && n < 5) return attempt(n + 1); throw e; }); };
+    attempt(0).then(function(x){
+      cur.path = x.p; cur.sha = x.r.content && x.r.content.sha; var was = cur.published; cur.published = publish; cur.meta = meta;
+      dirty = false; try { localStorage.removeItem(LOCAL); } catch(e){}
+      $("#dangerZone").hidden = false;
+      $("#publish").textContent = publish ? "Update" : "Publish"; $("#saveDraft").textContent = publish ? "Unpublish" : "Save draft";
+      if (publish) {
+        $("#doneTitle").textContent = was ? "Updated!" : "Published!";
+        $("#doneText").textContent = (was ? "Your changes" : "Your post") + " will be live on the blog in about two minutes.";
+        $("#doneLink").href = "../" + postSlug(cur.path, meta) + "/";
+        show("#vDone");
+      } else { $("#saveNote").textContent = "Draft saved"; status("#editStatus", was ? "Unpublished. It's now a draft only you can see here." : "Draft saved. Only you can see it here.", "ok"); }
+    }).catch(function(e){ status("#editStatus", friendly(e), "bad"); })
+      .then(function(){ ["#publish", "#saveDraft"].forEach(function(b){ $(b).disabled = false; }); });
+  }
+  $("#publish").addEventListener("click", function(){ save(true); });
+  $("#saveDraft").addEventListener("click", function(){ save(false); });
+
+  $("#del").addEventListener("click", function(){
+    if (!cur.path || !confirm("Delete “" + (title.value || "this post") + "” for good? This can't be undone.")) return;
+    status("#editStatus", "Deleting…");
+    gh("DELETE", "/repos/" + OWNER + "/" + REPO + "/contents/" + cur.path, { message: "Delete: " + (title.value || cur.path), sha: cur.sha, branch: BRANCH })
+      .then(function(){ dirty = false; try { localStorage.removeItem(LOCAL); } catch(e){} toast("Post deleted"); openList(); })
+      .catch(function(e){ status("#editStatus", friendly(e), "bad"); });
+  });
+
+  /* ---------- Markdown for the preview (the same rules as the blog) ---------- */
+  var esc = function(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  function safeHref(u){ u = String(u || "").trim(); if (/^(https?:|mailto:)/i.test(u)) return u; if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return ""; return u; }
+  var imgSrc = function(h){ return blobs[h] || (/^images\//.test(h) ? "../images/" + h.slice(7) : h); };
+  function inline(s){
+    var codes = []; s = s.replace(/`([^`]+)`/g, function(_, c){ codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; }); s = esc(s);
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function(_, alt, src){ var h = safeHref(src.replace(/&amp;/g, "&")); return h ? '<img src="' + esc(imgSrc(h)) + '" alt="' + alt + '">' : ""; });
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function(_, text, href){ var h = safeHref(href.replace(/&amp;/g, "&")); return h ? '<a href="' + esc(h) + '" target="_blank" rel="noopener">' + text + "</a>" : text; });
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>").replace(/~~([^~]+)~~/g, "<del>$1</del>");
+    return s.replace(/\u0000(\d+)\u0000/g, function(_, i){ return "<code>" + esc(codes[+i]) + "</code>"; });
+  }
+  function markdown(md){
+    var lines = md.replace(/\r\n?/g, "\n").split("\n"), out = [], i = 0, m, buf;
+    var blank = function(l){ return !l.trim(); };
+    while (i < lines.length) {
+      var l = lines[i];
+      if (blank(l)) { i++; continue; }
+      if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) { var n = Math.min(6, Math.max(2, m[1].length)); out.push("<h" + n + ">" + inline(m[2]) + "</h" + n + ">"); i++; continue; }
+      if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+      if (/^\s*>/.test(l)) { buf = []; while (i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, "")); out.push("<blockquote>" + markdown(buf.join("\n")) + "</blockquote>"); continue; }
+      if (/^\s*[-*+]\s+/.test(l)) { buf = []; while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) buf.push("<li>" + inline(lines[i++].replace(/^\s*[-*+]\s+/, "")) + "</li>"); out.push("<ul>" + buf.join("") + "</ul>"); continue; }
+      if (/^\s*\d+[.)]\s+/.test(l)) { buf = []; while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) buf.push("<li>" + inline(lines[i++].replace(/^\s*\d+[.)]\s+/, "")) + "</li>"); out.push("<ol>" + buf.join("") + "</ol>"); continue; }
+      if ((m = l.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) { var h = safeHref(m[2]); if (h) out.push('<figure><img src="' + esc(imgSrc(h)) + '" alt="' + esc(m[1]) + '">' + (m[1] ? "<figcaption>" + esc(m[1]) + "</figcaption>" : "") + "</figure>"); i++; continue; }
+      buf = []; while (i < lines.length && !blank(lines[i]) && !/^(#{1,6}\s|\s*>|\s*[-*+]\s+|\s*\d+[.)]\s+)/.test(lines[i])) buf.push(lines[i++]);
+      if (!buf.length) buf.push(lines[i++]);
+      out.push("<p>" + buf.map(function(x){ return inline(x.trim()); }).join("<br>") + "</p>");
+    }
+    return out.join("\n");
+  }
+
+  /* ---------- Start ---------- */
+  if (token) openList(); else show("#vSetup");
+})();
+</script>
+</body>
+</html>
