@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /app/
 Disallow: /testers/
+Disallow: /blog/write/
 
 Sitemap: https://shelftill.com/sitemap.xml
