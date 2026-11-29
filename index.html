@@ -200,7 +200,7 @@ footer a{color:var(--ink);font-weight:600}
   </section>
 
   <div class="facts"><ul class="wrap">
-    <li>Works offline</li><li>Receipts on WhatsApp</li><li>Staff accounts with permissions</li><li>Barcode scanning</li><li>Naira and 9 other currencies</li>
+    <li>Works offline</li><li>Receipts on WhatsApp</li><li>Staff accounts with permissions</li><li>Barcode scanning</li><li>Dollars, pounds, euros, naira and more</li>
   </ul></div>
 
   <section class="block" id="features">
@@ -251,11 +251,11 @@ footer a{color:var(--ink);font-weight:600}
 
   <section class="block" id="today" aria-labelledby="todayTitle">
     <div class="wrap">
-      <div class="head" style="margin-bottom:22px"><h2 id="todayTitle" style="font-size:1.6rem">Today</h2><p>Headlines, weather and naira rates. <a href="news/" style="color:var(--link);font-weight:700">Read all the news →</a></p></div>
+      <div class="head" style="margin-bottom:22px"><h2 id="todayTitle" style="font-size:1.6rem">Today</h2><p>Headlines, weather and exchange rates. <a href="news/" style="color:var(--link);font-weight:700">Read all the news →</a></p></div>
       <div class="today">
         <div class="tcard news"><h3>Top stories <a href="news/">More news →</a></h3><div id="tNews"><div class="skel"></div></div></div>
-        <div class="tcard"><h3>Lagos weather <a href="news/#weather">Other cities →</a></h3><div id="tWx"><div class="skel"></div></div></div>
-        <div class="tcard"><h3>Naira today <a href="news/#markets">Markets →</a></h3><div id="tFx"><div class="skel"></div></div></div>
+        <div class="tcard"><h3 id="tWxTitle">Weather <a href="news/#weather">Other cities →</a></h3><div id="tWx"><div class="skel"></div></div></div>
+        <div class="tcard"><h3 id="tFxTitle">Exchange rates <a href="news/#markets">Markets →</a></h3><div id="tFx"><div class="skel"></div></div></div>
       </div>
     </div>
   </section>
@@ -289,6 +289,7 @@ footer a{color:var(--ink);font-weight:600}
   </div>
 </footer>
 
+<script src="site.js"></script>
 <script>
 (function(){
   "use strict";
@@ -298,20 +299,24 @@ footer a{color:var(--ink);font-weight:600}
   function safeUrl(u){ try { var x = new URL(u); return x.protocol === "https:" || x.protocol === "http:" ? x.href : ""; } catch(e){ return ""; } }
   function ago(t){ var m = Math.max(1, Math.round((Date.now() - t) / 60000)); if (m < 60) return m + " min ago"; var h = Math.round(m / 60); return h < 24 ? h + (h === 1 ? " hour ago" : " hours ago") : Math.round(h / 24) + " days ago"; }
 
-  // Today: four top headlines and the naira, from the same hourly file as the News page
+  // Today: four top headlines and exchange rates, from the same hourly file as the News page
   fetch("news.json", {cache: "no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     var nb = $("#tNews"); nb.replaceChildren();
-    ((d && d.top) || []).slice(0, 4).forEach(function(s){ var a = el("a", "hl"); var u = safeUrl(s.link); if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    ST.sec(d, ST.edition(), "top").slice(0, 4).forEach(function(s){ var a = el("a", "hl"); var u = safeUrl(s.link); if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; }
       a.appendChild(el("small", "", s.source + " · " + ago(s.t))); a.appendChild(el("span", "", s.title)); nb.appendChild(a); });
     if (!nb.children.length) nb.appendChild(el("p", "small", "Headlines will appear here shortly."));
     var fb = $("#tFx"); fb.replaceChildren();
-    ((d && d.rates && d.rates.list) || []).slice(0, 4).forEach(function(x){ var r = el("div", "rrow"); r.appendChild(el("span", "", "1 " + x.code)); r.appendChild(el("b", "", "₦" + Number(x.ngn).toLocaleString("en-NG", {minimumFractionDigits: 2, maximumFractionDigits: 2}))); fb.appendChild(r); });
-    if (!fb.children.length) fb.appendChild(el("p", "small", "Rates will appear here shortly.")); else fb.appendChild(el("p", "small", "Approximate. Banks and BDCs may differ."));
+    var usd = d && d.rates && d.rates.usd, base = ST.currency(); if (usd && !usd[base]) base = "USD";
+    if (usd) { ST.majors(base).forEach(function(c){ var v = ST.convert(1, c, base, usd); if (v == null) return; var u = ST.unit(v); var r = el("div", "rrow"); r.appendChild(el("span", "", u.toLocaleString() + " " + c)); r.appendChild(el("b", "", ST.money(v * u, base, 2))); fb.appendChild(r); });
+      var tt = $("#tFxTitle"); tt.firstChild.textContent = "Exchange rates in " + base + " "; }
+    if (!fb.children.length) fb.appendChild(el("p", "small", "Rates will appear here shortly.")); else fb.appendChild(el("p", "small", "Approximate. Banks and money changers may differ."));
   }).catch(function(){});
 
   var WX = function(c){ return c === 0 ? ["☀️","Clear"] : c <= 2 ? ["🌤️","Partly cloudy"] : c === 3 ? ["☁️","Cloudy"] : c <= 48 ? ["🌫️","Haze"] : c <= 67 ? ["🌧️","Rain"] : c <= 82 ? ["🌦️","Showers"] : ["⛈️","Thunderstorm"]; };
-  var city = ["Lagos", 6.5244, 3.3792];
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=" + city[1] + "&longitude=" + city[2] + "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1")
+  var place = ST.city();
+  (place.lat != null ? Promise.resolve(place) : ST.findPlace(place.name).then(function(p){ return p || {name: "Lagos", lat: 6.5244, lon: 3.3792}; }))
+    .then(function(p){ $("#tWxTitle").firstChild.textContent = "Weather in " + p.name + " ";
+      return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + p.lat + "&longitude=" + p.lon + "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1"); })
     .then(function(r){ return r.ok ? r.json() : null; }).then(function(w){
       var b = $("#tWx"); b.replaceChildren(); if (!w || !w.current) { b.appendChild(el("p", "small", "Weather isn't available right now.")); return; }
       var k = WX(w.current.weather_code); var row = el("div"); row.style.cssText = "display:flex;align-items:center;gap:12px";

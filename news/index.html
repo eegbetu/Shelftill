@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>News · Shelf &amp; Till</title>
-<meta name="description" content="Today's Nigerian and world news: politics, business, sports, entertainment and tech, plus weather, naira rates and tips for shop owners. Sign in to Shelf &amp; Till to run your sales, stock, debtors and invoices from any phone or computer.">
+<meta name="description" content="Today's news from Nigeria and around the world: politics, business, sports, entertainment and tech, plus weather, exchange rates and crypto prices. Sign in to Shelf &amp; Till to run your sales, stock, debtors and invoices from any phone or computer.">
 <link rel="canonical" href="https://eegbetu.github.io/Shelftill/news/">
 <meta property="og:title" content="Shelf &amp; Till">
-<meta property="og:description" content="Business news, naira rates and tips for shop owners, plus your shop's till, stock and debtors in one place.">
+<meta property="og:description" content="News, weather, exchange rates and crypto prices, from Shelf &amp; Till.">
 <meta property="og:image" content="https://eegbetu.github.io/Shelftill/icon.png">
 <meta name="theme-color" content="#16244a">
 <link rel="icon" href="../icon.png">
@@ -145,6 +145,9 @@ ol.tips li::before{content:counter(t);flex:none;width:26px;height:26px;border-ra
 .wxdays div{background:var(--sunk);border-radius:10px;padding:8px 2px;font-size:.82rem}
 .wxdays b{display:block;font-size:.78rem;color:var(--muted)}
 .wxdays span{display:block;font-size:1.3rem;line-height:1.4}
+.ed{margin-left:auto;display:flex;gap:2px;background:var(--sunk);padding:3px;border-radius:99px}
+.ed button{border:0;background:transparent;color:var(--muted);font:700 .82rem var(--f-body);padding:6px 11px;border-radius:99px;cursor:pointer}
+.ed button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:900px){.strips{grid-template-columns:1fr}}
 nav.sections a:nth-child(n+7){display:none}
@@ -194,6 +197,7 @@ footer a{color:var(--ink);font-weight:600}
     <section id="newsCol" aria-labelledby="newsTitle">
       <div class="news-head" id="news">
         <h2 id="newsTitle">Top stories</h2>
+        <div class="ed" role="group" aria-label="News edition"><button type="button" data-ed="intl">International</button><button type="button" data-ed="ng">Nigeria</button></div>
       </div>
       <div class="tabs" role="tablist" aria-label="News sections" id="tabs"></div>
       <div id="stories" role="tabpanel" aria-live="polite">
@@ -216,16 +220,17 @@ footer a{color:var(--ink);font-weight:600}
 
       <section class="card weatherCard" id="weather" aria-labelledby="wxTitle">
         <div class="wxhead"><h2 id="wxTitle">Weather</h2>
-          <label class="sr" for="wxCity">City</label><select id="wxCity" class="wxsel"></select></div>
+          <button type="button" class="wxsel" id="wxChange">Change city</button></div>
+        <form id="wxForm" hidden style="display:flex;gap:6px;margin-bottom:10px"><label class="sr" for="wxQ">City</label><input id="wxQ" class="wxsel" style="flex:1;max-width:none" placeholder="Type a city, e.g. Nairobi" autocomplete="off"><button class="wxsel" type="submit">Show</button></form>
         <div id="wxBody"><div class="skel" style="height:96px"></div></div>
       </section>
 
       <section class="card ratesCard" id="markets" aria-labelledby="ratesTitle">
         <h2 id="ratesTitle">Markets</h2>
-        <h3 class="sub">Naira exchange rates</h3>
+        <div class="wxhead" style="margin:-2px 0 6px"><h3 class="sub" style="flex:1;margin:0">Exchange rates</h3><label class="sr" for="curSel">Your currency</label><select id="curSel" class="wxsel" aria-label="Your currency"></select></div>
         <div class="rates" id="rateList"><div class="skel" style="height:120px"></div></div>
         <p class="small" id="ratesNote" style="margin:8px 0 0">Approximate mid-market rates. Banks and BDCs may differ.</p>
-        <h3 class="sub" style="margin-top:16px">Crypto in naira</h3>
+        <h3 class="sub" style="margin-top:16px" id="cryptoTitle">Crypto</h3>
         <div class="rates" id="cryptoList"><div class="skel" style="height:80px"></div></div>
         <p class="small" id="cryptoNote" style="margin:8px 0 0"></p>
       </section>
@@ -254,11 +259,12 @@ footer a{color:var(--ink);font-weight:600}
   </div>
 </footer>
 
+<script src="../site.js"></script>
 <script>
 (function(){
   "use strict";
   var $ = function(s){ return document.querySelector(s); };
-  var data = null, region = "top";
+  var data = null, region = "top", edition = ST.edition(), base = ST.currency();
   var SECTIONS = [["top","Top stories"],["politics","Politics"],["nigeria","Business"],["world","World"],["sports","Sports"],["entertainment","Entertainment"],["tech","Tech"]];
   var NAME = {}; SECTIONS.forEach(function(x){ NAME[x[0]] = x[1]; });
 
@@ -280,7 +286,7 @@ footer a{color:var(--ink);font-weight:600}
   function link(s, cls){ var a = el("a", cls); var u = safeUrl(s.link); if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; } return a; }
 
   function drawNews(){
-    var box = $("#stories"), list = (data && data[region]) || [];
+    var box = $("#stories"), list = ST.sec(data, edition, region);
     box.replaceChildren();
     if (!list.length) { box.appendChild(el("div", "card", "The latest headlines will appear here shortly.")); return; }
     var lead = link(list[0], "lead"); lead.appendChild(meta(list[0])); lead.appendChild(el("h3", "", list[0].title)); if (list[0].summary) lead.appendChild(el("p", "", list[0].summary)); box.appendChild(lead);
@@ -290,10 +296,16 @@ footer a{color:var(--ink);font-weight:600}
     var rest = list.slice(5);
     if (rest.length) { var more = el("div", "more"); rest.forEach(function(s){ var a = link(s, "row"); a.appendChild(meta(s)); a.appendChild(el("h3", "", s.title)); more.appendChild(a); }); box.appendChild(more); }
   }
+  // Edition: International or Nigeria (guessed from the device, changeable, remembered)
+  function drawEdition(){ document.querySelectorAll("[data-ed]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.ed === edition); });
+    NAME.world = edition === "ng" ? "World" : "Around the world"; var wt = document.querySelector('#tabs [data-k="world"]'); if (wt) wt.textContent = NAME.world; }
+  document.querySelectorAll("[data-ed]").forEach(function(b){ b.addEventListener("click", function(){ edition = b.dataset.ed; ST.setEdition(edition); drawEdition(); show(region, false); }); });
+
   // Section tabs above the stories
   var tabs = $("#tabs");
   SECTIONS.forEach(function(x){ var b = el("button", "", x[1]); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.k = x[0]; b.setAttribute("aria-selected", x[0] === region); b.setAttribute("aria-controls", "stories");
     b.addEventListener("click", function(){ show(x[0], false); }); tabs.appendChild(b); });
+  drawEdition();
   function show(k, scroll){
     region = k; $("#newsTitle").textContent = NAME[k];
     tabs.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-selected", x.dataset.k === k); if (x.dataset.k === k && x.scrollIntoView) x.scrollIntoView({block:"nearest", inline:"center"}); });
@@ -306,7 +318,7 @@ footer a{color:var(--ink);font-weight:600}
   function drawStrips(){
     var box = $("#strips"); box.replaceChildren(); if (!data) return;
     SECTIONS.forEach(function(x){
-      if (x[0] === region) return; var list = (data[x[0]] || []).slice(0, 3); if (!list.length) return;
+      if (x[0] === region) return; var list = ST.sec(data, edition, x[0]).slice(0, 3); if (!list.length) return;
       var c = el("section", "strip"); c.appendChild(el("h3", "", x[1]));
       list.forEach(function(st){ var a = link(st, "row"); a.appendChild(meta(st)); a.appendChild(el("h3", "", st.title)); c.appendChild(a); });
       var all = el("button", "all", "More " + x[1].toLowerCase() + " →"); all.type = "button"; all.addEventListener("click", function(){ show(x[0], true); }); c.appendChild(all);
@@ -314,26 +326,34 @@ footer a{color:var(--ink);font-weight:600}
     });
   }
 
-  var NAMES = {USD:"US dollar", GBP:"British pound", EUR:"Euro", CNY:"Chinese yuan", GHS:"Ghana cedi"};
+  // Exchange rates and crypto in the visitor's own currency (guessed from the device, changeable)
+  var sel = $("#curSel");
+  function fillCurrencies(){
+    var codes = data && data.rates && data.rates.usd ? Object.keys(data.rates.usd) : [base];
+    if (codes.indexOf(base) < 0) base = "USD";
+    sel.replaceChildren(); codes.slice().sort(function(a, b){ return ST.curName(a).localeCompare(ST.curName(b)); }).forEach(function(c){ var o = el("option", "", ST.curName(c) + " (" + c + ")"); o.value = c; if (c === base) o.selected = true; sel.appendChild(o); });
+  }
+  sel.addEventListener("change", function(){ base = sel.value; ST.setCurrency(base); drawRates(); drawCrypto(); });
   function drawRates(){
-    var box = $("#rateList"), r = data && data.rates;
-    box.replaceChildren();
-    if (!r || !r.list || !r.list.length) { box.appendChild(el("p", "small", "Rates will appear here shortly.")); return; }
-    r.list.forEach(function(x){
-      var row = el("div", "rate"); row.appendChild(el("span", "code", x.code)); row.appendChild(el("span", "nm", NAMES[x.code] || x.code));
-      row.appendChild(el("span", "v", "₦" + Number(x.ngn).toLocaleString("en-NG", {minimumFractionDigits: 2, maximumFractionDigits: 2}))); box.appendChild(row);
+    var box = $("#rateList"), r = data && data.rates; box.replaceChildren();
+    if (!r || !r.usd) { box.appendChild(el("p", "small", "Rates will appear here shortly.")); return; }
+    ST.majors(base).forEach(function(c){
+      var v = ST.convert(1, c, base, r.usd); if (v == null) return; var u = ST.unit(v); v = v * u;
+      var row = el("div", "rate"); row.appendChild(el("span", "code", c)); row.appendChild(el("span", "nm", u.toLocaleString() + " " + ST.curName(c)));
+      row.appendChild(el("span", "v", ST.money(v, base, 2))); box.appendChild(row);
     });
-    var on = ""; try { on = new Date(r.asOf).toLocaleDateString("en-NG", {day:"numeric", month:"short"}); } catch(e){}
-    $("#ratesNote").textContent = "Approximate mid-market rates for 1 unit" + (on ? ", as of " + on : "") + ". Banks and BDCs may differ.";
+    var on = ""; try { on = new Date(r.asOf).toLocaleDateString(undefined, {day:"numeric", month:"short"}); } catch(e){}
+    $("#ratesNote").textContent = "Approximate mid-market rates" + (on ? ", as of " + on : "") + ". Banks and money changers may differ.";
     var c = $("#ratesCredit"); c.replaceChildren(document.createTextNode("Exchange rates by ")); var a = el("a", "", "ExchangeRate-API"); a.href = "https://www.exchangerate-api.com"; a.rel = "noopener"; c.appendChild(a); c.appendChild(document.createTextNode("."));
   }
-
   function drawCrypto(){
-    var box = $("#cryptoList"), c = data && data.crypto; box.replaceChildren();
+    var box = $("#cryptoList"), c = data && data.crypto, usd = data && data.rates && data.rates.usd; box.replaceChildren();
+    $("#cryptoTitle").textContent = "Crypto prices in " + base;
     if (!c || !c.list || !c.list.length) { box.appendChild(el("p", "small", "Prices will appear here shortly.")); return; }
     c.list.forEach(function(x){
+      var val = ST.convert(x.usd, "USD", base, usd); if (val == null) val = x.usd;
       var row = el("div", "rate"); row.appendChild(el("span", "code", x.code)); row.appendChild(el("span", "nm", x.name));
-      var v = el("span", "v", "₦" + Number(x.ngn).toLocaleString("en-NG", {maximumFractionDigits: x.ngn < 10000 ? 2 : 0}));
+      var v = el("span", "v", ST.money(val, usd && usd[base] ? base : "USD"));
       if (typeof x.change === "number") v.appendChild(el("span", "chg " + (x.change >= 0 ? "up" : "down"), (x.change >= 0 ? "▲ " : "▼ ") + Math.abs(x.change).toFixed(1) + "%"));
       row.appendChild(v); box.appendChild(row);
     });
@@ -341,23 +361,24 @@ footer a{color:var(--ink);font-weight:600}
   }
 
   // Weather from Open-Meteo, for a city the visitor picks (remembered on this device)
-  var CITIES = [["Lagos",6.5244,3.3792],["Abuja",9.0765,7.3986],["Port Harcourt",4.8156,7.0498],["Kano",12.0022,8.592],["Ibadan",7.3775,3.947],["Benin City",6.335,5.6037],["Enugu",6.4584,7.5464],["Kaduna",10.5105,7.4165],["Onitsha",6.1413,6.8027],["Aba",5.1066,7.3667],["Jos",9.8965,8.8583],["Ilorin",8.4966,4.5421],["Owerri",5.4836,7.0333],["Warri",5.5167,5.75],["Calabar",4.9757,8.3417],["Uyo",5.0377,7.9128],["Abeokuta",7.1475,3.3619],["Akure",7.2571,5.2058],["Maiduguri",11.8333,13.15],["Sokoto",13.0059,5.2476],["Accra",5.6037,-0.187],["Nairobi",-1.2921,36.8219],["Johannesburg",-26.2041,28.0473],["London",51.5072,-0.1276]];
-  var WX = function(c){ return c === 0 ? ["☀️","Clear sky"] : c <= 2 ? ["🌤️","Partly cloudy"] : c === 3 ? ["☁️","Cloudy"] : c <= 48 ? ["🌫️","Fog or haze"] : c <= 57 ? ["🌦️","Drizzle"] : c <= 67 ? ["🌧️","Rain"] : c <= 77 ? ["🌨️","Snow"] : c <= 82 ? ["🌧️","Rain showers"] : c <= 86 ? ["🌨️","Snow showers"] : ["⛈️","Thunderstorm"]; };
-  var sel = $("#wxCity"), cityName = "Lagos";
-  try { var saved = localStorage.getItem("st-home-city"); if (saved && CITIES.some(function(c){ return c[0] === saved; })) cityName = saved; } catch(e){}
-  CITIES.forEach(function(c){ var o = el("option", "", c[0]); o.value = c[0]; if (c[0] === cityName) o.selected = true; sel.appendChild(o); });
-  sel.addEventListener("change", function(){ cityName = sel.value; try { localStorage.setItem("st-home-city", cityName); } catch(e){} loadWeather(); });
+  var place = ST.city();
+  $("#wxChange").addEventListener("click", function(){ var f = $("#wxForm"); f.hidden = !f.hidden; f.style.display = f.hidden ? "none" : "flex"; if (!f.hidden) $("#wxQ").focus(); });
+  $("#wxForm").style.display = "none";
+  $("#wxForm").addEventListener("submit", function(e){ e.preventDefault(); var q = $("#wxQ").value.trim(); if (!q) return;
+    ST.findPlace(q).then(function(p){ if (!p) { $("#wxQ").value = ""; $("#wxQ").placeholder = "Couldn't find that. Try another city"; return; }
+      place = p; ST.setCity(p); $("#wxForm").style.display = "none"; $("#wxForm").hidden = true; loadWeather(); }).catch(function(){}); });
   function loadWeather(){
-    var c = CITIES.filter(function(x){ return x[0] === cityName; })[0], box = $("#wxBody");
-    box.replaceChildren(el("div", "skel")); box.firstChild.style.height = "96px";
-    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + c[1] + "&longitude=" + c[2] + "&current=temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=4";
-    fetch(url).then(function(r){ return r.ok ? r.json() : null; }).then(function(w){
+    var box = $("#wxBody"); box.replaceChildren(el("div", "skel")); box.firstChild.style.height = "96px";
+    var ready = place.lat != null ? Promise.resolve(place) : ST.findPlace(place.name).then(function(p){ return p || {name: "Lagos", country: "Nigeria", lat: 6.5244, lon: 3.3792}; });
+    ready.then(function(p){ place = p; $("#wxTitle").textContent = "Weather in " + p.name;
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + p.lat + "&longitude=" + p.lon + "&current=temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=4";
+      return fetch(url).then(function(r){ return r.ok ? r.json() : null; }); }).then(function(w){
       box.replaceChildren(); if (!w || !w.current) { box.appendChild(el("p", "small", "Weather isn't available right now.")); return; }
       var cur = WX(w.current.weather_code), now = el("div", "wxnow");
       now.appendChild(el("span", "wxicon", cur[0])); var t = el("div"); t.appendChild(el("div", "wxtemp", Math.round(w.current.temperature_2m) + "°C"));
       t.appendChild(el("div", "wxdesc", cur[1] + " · humidity " + Math.round(w.current.relative_humidity_2m) + "% · wind " + Math.round(w.current.wind_speed_10m) + " km/h")); now.appendChild(t); box.appendChild(now);
       var days = el("div", "wxdays");
-      (w.daily.time || []).forEach(function(d, i){ var dd = el("div"); var nm = i === 0 ? "Today" : new Date(d + "T12:00").toLocaleDateString("en-NG", {weekday: "short"});
+      (w.daily.time || []).forEach(function(d, i){ var dd = el("div"); var nm = i === 0 ? "Today" : new Date(d + "T12:00").toLocaleDateString(undefined, {weekday: "short"});
         dd.appendChild(el("b", "", nm)); dd.appendChild(el("span", "", WX(w.daily.weather_code[i])[0]));
         dd.appendChild(document.createTextNode(Math.round(w.daily.temperature_2m_max[i]) + "° / " + Math.round(w.daily.temperature_2m_min[i]) + "°"));
         var rain = w.daily.precipitation_probability_max && w.daily.precipitation_probability_max[i]; if (rain != null) { var r = el("b", "", "💧 " + rain + "%"); r.style.marginTop = "2px"; dd.appendChild(r); }
@@ -394,7 +415,7 @@ footer a{color:var(--ink);font-weight:600}
   (function(){ var day = Math.floor(Date.now() / 864e5), box = $("#tipList");
     for (var i = 0; i < 3; i++) box.appendChild(el("li", "", TIPS[(day * 3 + i) % TIPS.length])); })();
 
-  fetch("../news.json", {cache: "no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ data = j; drawNews(); drawStrips(); drawRates(); drawCrypto(); })
+  fetch("../news.json", {cache: "no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ data = j; fillCurrencies(); drawEdition(); drawNews(); drawStrips(); drawRates(); drawCrypto(); })
     .catch(function(){ data = null; drawNews(); drawRates(); drawCrypto(); });
 
   // Already signed in on this device? Then the buttons open the shop straight away.

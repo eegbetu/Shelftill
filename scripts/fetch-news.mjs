@@ -132,7 +132,15 @@ async function readFeed([source, url]) {
 async function section(list) {
   const all = (await Promise.all(list.map(readFeed))).flat();
   const seen = new Set();
-  return all.sort((a, b) => b.t - a.t).filter(i => { const k = i.title.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, PER_SECTION);
+  const fresh = all.sort((a, b) => b.t - a.t).filter(i => { const k = i.title.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; });
+  // Newest first, but mix the publishers: never the same one twice in a row when another is available.
+  const out = [];
+  while (fresh.length && out.length < PER_SECTION) {
+    const prev = out[out.length - 1]?.source;
+    const n = fresh.findIndex(i => i.source !== prev);
+    out.push(fresh.splice(n < 0 ? 0 : n, 1)[0]);
+  }
+  return out;
 }
 
 async function rates() {
