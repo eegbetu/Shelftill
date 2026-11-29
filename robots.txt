@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /testers/
+
+Sitemap: https://shelftill.com/sitemap.xml
