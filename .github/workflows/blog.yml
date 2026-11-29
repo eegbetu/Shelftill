@@ -1,0 +1,35 @@
+name: Build blog
+# Whenever a post or picture is added, changed or removed, rebuild the blog pages, feed and sitemap.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "blog/posts/**"
+      - "blog/images/**"
+      - "blog/config.json"
+      - "scripts/build-blog.mjs"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-bot
+  cancel-in-progress: false
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build the blog
+        run: node scripts/build-blog.mjs
+      - name: Save the pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A blog sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Update blog"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1

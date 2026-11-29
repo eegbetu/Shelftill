@@ -1,0 +1,297 @@
+// Builds the blog from the posts in blog/posts (one Markdown text file per post).
+// Runs on GitHub whenever a post is added or changed (see .github/workflows/blog.yml), and makes:
+//   blog/index.html          the list of posts
+//   blog/<post-name>/        one page per post
+//   blog/feed.xml            a feed readers can subscribe to
+//   blog/posts.json          the latest posts, for the News page
+//   sitemap.xml, robots.txt  so search engines find every page
+// No extra software is needed: the Markdown reader is below.
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const SITE = "https://shelftill.com";
+const ROOT = process.cwd();
+const BLOG = join(ROOT, "blog");
+const POSTS = join(BLOG, "posts");
+const cfg = { title: "Blog", tagline: "Stories, ideas and notes on anything and everything.", author: "Eegbetu", ...readJson(join(BLOG, "config.json"), {}) };
+
+function readJson(p, d) { try { return JSON.parse(readFileSync(p, "utf8")); } catch (e) { return d; } }
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attr = esc;
+
+/* ---------------- Markdown (the simple kind people write on a phone) ---------------- */
+// Links and pictures may only point to web pages, our own files or email: nothing that could run code.
+function safeHref(u) {
+  u = String(u || "").trim();
+  if (/^(https?:|mailto:)/i.test(u)) return u;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return "";
+  return u; // a relative link, e.g. images/photo.jpg or /news/
+}
+function inline(s) {
+  // Pull out `code` first so nothing inside it is changed
+  const codes = [];
+  s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
+  s = esc(s);
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, alt, src, title) => {
+    const h = safeHref(src.replace(/&amp;/g, "&")); if (!h) return "";
+    return `<img src="${attr(fixImg(h))}" alt="${alt}" loading="lazy"${title ? ` title="${title}"` : ""}>`;
+  });
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => {
+    const h = safeHref(href.replace(/&amp;/g, "&")); if (!h) return text;
+    const ext = /^https?:/i.test(h) && !h.startsWith(SITE);
+    return `<a href="${attr(h)}"${ext ? ' rel="noopener" target="_blank"' : ""}>${text}</a>`;
+  });
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+[^\s<).,!?;:'"])/g, (_, pre, url) => `${pre}<a href="${url}" rel="noopener" target="_blank">${url}</a>`);
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/__([^_]+)__/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>").replace(/(^|\s)_([^_\s][^_]*?)_(?=\s|$|[.,!?;:])/g, "$1<em>$2</em>");
+  s = s.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(codes[+i])}</code>`);
+}
+// Pictures in a post are written as images/name.jpg (in blog/images). Post pages live one folder down.
+const fixImg = h => /^images\//.test(h) ? "../images/" + h.slice(7) : h;
+
+function markdown(md) {
+  const lines = md.replace(/\r\n?/g, "\n").split("\n");
+  const out = []; let i = 0;
+  const isBlank = l => !l.trim();
+  while (i < lines.length) {
+    const l = lines[i];
+    if (isBlank(l)) { i++; continue; }
+    let m;
+    if (/^```/.test(l)) { const buf = []; i++; while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++; out.push(`<pre><code>${esc(buf.join("\n"))}</code></pre>`); continue; }
+    if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) { const n = Math.min(6, Math.max(2, m[1].length)); out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+    if (/^\s*>/.test(l)) { const buf = []; while (i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, "")); out.push(`<blockquote>${markdown(buf.join("\n"))}</blockquote>`); continue; }
+    if (/^\s*[-*+]\s+/.test(l)) { const items = []; while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*[-*+]\s+/, "")); out.push(`<ul>${items.map(t => `<li>${inline(t)}</li>`).join("")}</ul>`); continue; }
+    if (/^\s*\d+[.)]\s+/.test(l)) { const items = []; while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*\d+[.)]\s+/, "")); out.push(`<ol>${items.map(t => `<li>${inline(t)}</li>`).join("")}</ol>`); continue; }
+    if ((m = l.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) { const h = safeHref(m[2]); if (h) out.push(`<figure><img src="${attr(fixImg(h))}" alt="${esc(m[1])}" loading="lazy">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ""}</figure>`); i++; continue; }
+    // A paragraph: lines until a blank line. Pressing Enter once starts a new line, as people expect when typing on a phone.
+    const buf = [];
+    while (i < lines.length && !isBlank(lines[i]) && !/^(```|#{1,6}\s|\s*>|\s*[-*+]\s+|\s*\d+[.)]\s+)/.test(lines[i])) buf.push(lines[i++]);
+    if (!buf.length) { buf.push(lines[i++]); }
+    out.push(`<p>${buf.map(x => inline(x.trim())).join("<br>\n")}</p>`);
+  }
+  return out.join("\n");
+}
+
+/* ---------------- Posts ---------------- */
+function frontMatter(text) {
+  const m = text.replace(/^\uFEFF/, "").match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
+  if (!m) return { meta: {}, body: text };
+  const meta = {};
+  m[1].split("\n").forEach(l => { const k = l.match(/^\s*([A-Za-z_]+)\s*:\s*(.*)$/); if (k) meta[k[1].toLowerCase()] = k[2].trim().replace(/^["']|["']$/g, ""); });
+  return { meta, body: text.slice(m[0].length) };
+}
+const slugify = s => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "post";
+const plain = html => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+const cut = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n) > 40 ? s.lastIndexOf(" ", n) : n).replace(/[,.;:\s]+$/, "") + "…";
+
+const known = readJson(join(BLOG, "posts.json"), { posts: [] });
+const firstSeen = Object.fromEntries((known.posts || []).map(p => [p.file, p.date]));
+const today = new Date().toISOString().slice(0, 10);
+
+const files = existsSync(POSTS) ? readdirSync(POSTS).filter(f => /\.(md|markdown|txt)$/i.test(f) && !f.startsWith("_")) : [];
+const posts = [];
+const usedSlugs = new Set();
+for (const file of files) {
+  const raw = readFileSync(join(POSTS, file), "utf8");
+  let { meta, body } = frontMatter(raw);
+  if (/^(true|yes)$/i.test(meta.draft || "")) continue;
+  let title = meta.title;
+  if (!title) { const h = body.match(/^\s*#\s+(.+)\s*$/m); if (h) { title = h[1].trim(); body = body.replace(h[0], ""); } }
+  const base = file.replace(/\.(md|markdown|txt)$/i, "");
+  const fileDate = (base.match(/^(\d{4}-\d{2}-\d{2})/) || [])[1];
+  if (!title) title = base.replace(/^\d{4}-\d{2}-\d{2}-?/, "").replace(/[-_]+/g, " ").replace(/^./, c => c.toUpperCase()) || "Untitled";
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(meta.date || "") ? meta.date : fileDate || firstSeen[file] || today;
+  let slug = slugify(meta.slug || base.replace(/^\d{4}-\d{2}-\d{2}-?/, "") || title);
+  while (usedSlugs.has(slug) || ["posts", "images"].includes(slug)) slug += "-2";
+  usedSlugs.add(slug);
+  const html = markdown(body);
+  const text = plain(html);
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const imgMatch = meta.image ? safeHref(meta.image) : (body.match(/!\[[^\]]*\]\(([^)\s]+)\)/) || [])[1];
+  const image = imgMatch ? (/^https?:/i.test(imgMatch) ? imgMatch : `${SITE}/blog/${imgMatch.replace(/^\.?\/?/, "")}`) : "";
+  posts.push({ file, slug, title, date, html, words, minutes: Math.max(1, Math.round(words / 200)),
+    description: meta.description || cut(text, 180), image, tags: (meta.tags || "").split(",").map(t => t.trim()).filter(Boolean) });
+}
+posts.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+
+/* ---------------- Page pieces ---------------- */
+const fmtDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const LOGO = `<svg viewBox="96 80 320 340"><path d="M136 96h240a16 16 0 0 1 16 16v300l-32-20-32 20-32-20-32 20-32-20-32 20-32-20-32 20V112a16 16 0 0 1 16-16z" fill="#fff"/><g fill="#16244a"><rect x="172" y="150" width="12" height="120"/><rect x="194" y="150" width="6" height="120"/><rect x="210" y="150" width="16" height="120"/><rect x="236" y="150" width="6" height="120"/><rect x="252" y="150" width="10" height="120"/><rect x="272" y="150" width="6" height="120"/><rect x="288" y="150" width="14" height="120"/><rect x="312" y="150" width="6" height="120"/><rect x="328" y="150" width="12" height="120"/></g><rect x="176" y="306" width="160" height="14" rx="7" fill="#f5b301"/><rect x="176" y="336" width="104" height="14" rx="7" fill="#f5b301"/></svg>`;
+const CSS = `
+:root{--bg:#f3f4f8;--paper:#fff;--sunk:#e8ebf2;--line:#d9deea;--ink:#141c33;--muted:#5b6479;--navy:#16244a;--amber:#f5b301;--link:#1d4ed8;
+--f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-read:"Source Serif 4",Georgia,"Times New Roman",serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1322;--paper:#171e33;--sunk:#10162a;--line:#2a3350;--ink:#e7eaf3;--muted:#9ba3ba;--link:#f5c84a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1322;--paper:#171e33;--sunk:#10162a;--line:#2a3350;--ink:#e7eaf3;--muted:#9ba3ba;--link:#f5c84a;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body)}
+a{color:var(--link)}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:18px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.mark{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center}.mark svg{width:24px;height:24px}
+.brand b{font:800 1.2rem/1 var(--f-display)}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{color:#cfd6ea;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:99px}
+nav.main a:hover,nav.main a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;font:700 .95rem var(--f-body);text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#141c33}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hero{padding:44px 0 18px}
+.hero h1{margin:0;font:800 clamp(2rem,5vw,3rem)/1.05 var(--f-display);letter-spacing:-.02em}
+.hero p{margin:10px 0 0;color:var(--muted);font-size:1.1rem}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:18px 0 56px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--sunk)}
+.card .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{margin:0;font:700 1.3rem/1.2 var(--f-display);letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.card:hover h2{text-decoration:underline;text-underline-offset:3px}
+.card.first{grid-column:1/-1}
+@media (min-width:760px){.card.first{flex-direction:row}.card.first img{width:55%;aspect-ratio:auto;min-height:300px}.card.first .in{justify-content:center;padding:28px 32px}.card.first h2{font-size:2rem}}
+.meta{font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:18px;padding:40px;text-align:center;color:var(--muted);margin:18px 0 60px}
+article{max-width:700px;margin:0 auto;padding:40px 0 20px}
+article h1{font:800 clamp(2rem,5.2vw,3rem)/1.08 var(--f-display);letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
+article .lede{color:var(--muted);font-size:1.15rem;margin:0 0 18px}
+.byline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--muted);font-size:.92rem;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.body{font:1.18rem/1.75 var(--f-read);padding-top:10px}
+.body p{margin:1.1em 0}.body h2,.body h3,.body h4{font-family:var(--f-display);line-height:1.2;margin:1.6em 0 .5em}
+.body h2{font-size:1.6rem}.body h3{font-size:1.3rem}
+.body img{max-width:100%;height:auto;border-radius:12px}
+.body figure{margin:1.6em 0}.body figcaption{font:.88rem var(--f-body);color:var(--muted);text-align:center;margin-top:8px}
+.body blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.1em;border-left:4px solid var(--amber);color:var(--muted);font-style:italic}
+.body pre{background:var(--sunk);padding:14px 16px;border-radius:10px;overflow:auto;font-size:.9rem}
+.body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--sunk);padding:.1em .35em;border-radius:5px}
+.body pre code{background:none;padding:0}
+.body hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.body ul,.body ol{padding-left:1.3em}.body li{margin:.35em 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 0}.tags span{background:var(--sunk);border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:30px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.share b{margin-right:6px}
+.more{max-width:1100px;margin:10px auto 0;padding:30px 0 60px}
+.more h2{font:800 1.4rem var(--f-display);margin:0 0 14px}
+.promo{max-width:700px;margin:28px auto 0;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.promo p{margin:0;flex:1;min-width:220px;color:#cfd6ea}.promo strong{color:#fff}
+footer{border-top:1px solid var(--line);padding:26px 0 calc(32px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}footer a{color:var(--ink);font-weight:600}
+@media (max-width:640px){nav.main a.hide-sm{display:none}nav.main a{padding:8px 9px}.body{font-size:1.1rem}}
+`;
+function page({ title, description, canonical, image, depth, body, type = "website", extraHead = "" }) {
+  const up = depth ? "../".repeat(depth) : "./";
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${attr(description)}">
+<link rel="canonical" href="${attr(canonical)}">
+<meta property="og:type" content="${type}">
+<meta property="og:title" content="${attr(title)}">
+<meta property="og:description" content="${attr(description)}">
+<meta property="og:url" content="${attr(canonical)}">
+<meta property="og:image" content="${attr(image || SITE + "/icon.png")}">
+<meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
+<meta name="theme-color" content="#16244a">
+<link rel="icon" href="${up}icon.png">
+<link rel="alternate" type="application/rss+xml" title="${attr(cfg.title)} · Shelf &amp; Till" href="${SITE}/blog/feed.xml">
+<script>try{var t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>${CSS}</style>
+${extraHead}
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="${up}" aria-label="Shelf &amp; Till home"><span class="mark" aria-hidden="true">${LOGO}</span><b>Shelf &amp; Till</b></a>
+  <nav class="main" aria-label="Main"><a href="${up}" class="hide-sm">Home</a><a href="${up}blog/" aria-current="page">Blog</a><a href="${up}news/">News</a><a href="${up}app/" class="hide-sm">Sign in</a></nav>
+</div></header>
+<main class="wrap">
+${body}
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="${up}">Shelf &amp; Till</a><a href="${up}blog/">Blog</a><a href="${up}news/">News</a><a href="${up}blog/feed.xml">Subscribe (RSS)</a><a href="${up}privacy.html">Privacy</a><a href="mailto:stillunsolvedw1x@gmail.com">Contact</a></div>
+  <div>© ${new Date().getFullYear()} ${esc(cfg.author)}. All rights reserved.</div>
+</div></footer>
+</body>
+</html>
+`;
+}
+const card = (p, first) => `<a class="card${first ? " first" : ""}" href="${p.slug}/">${p.image ? `<img src="${attr(p.image.replace(SITE + "/blog/", ""))}" alt="" loading="${first ? "eager" : "lazy"}">` : ""}<div class="in"><span class="meta">${fmtDate(p.date)} · ${p.minutes} min read</span><h2>${esc(p.title)}</h2><p>${esc(p.description)}</p></div></a>`;
+
+/* ---------------- Write the blog ---------------- */
+mkdirSync(BLOG, { recursive: true });
+// Remove pages of posts that were deleted or renamed
+for (const d of readdirSync(BLOG)) {
+  const full = join(BLOG, d);
+  if (["posts", "images"].includes(d) || !statSync(full).isDirectory()) continue;
+  if (!posts.some(p => p.slug === d) && existsSync(join(full, "index.html"))) rmSync(full, { recursive: true, force: true });
+}
+writeFileSync(join(BLOG, "index.html"), page({
+  title: `${cfg.title} · Shelf & Till`, description: cfg.tagline, canonical: `${SITE}/blog/`, depth: 1,
+  body: `<section class="hero"><h1>${esc(cfg.title)}</h1><p>${esc(cfg.tagline)}</p></section>
+${posts.length ? `<div class="list">${posts.map((p, i) => card(p, i === 0)).join("\n")}</div>` : `<div class="empty"><b>The first post is on its way.</b><br>Check back soon.</div>`}`
+}));
+
+posts.forEach((p, i) => {
+  const url = `${SITE}/blog/${p.slug}/`;
+  const others = posts.filter(x => x !== p).slice(0, 3);
+  const enc = encodeURIComponent;
+  const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, datePublished: p.date, author: { "@type": "Person", name: cfg.author }, description: p.description, mainEntityOfPage: url, ...(p.image ? { image: p.image } : {}) };
+  mkdirSync(join(BLOG, p.slug), { recursive: true });
+  writeFileSync(join(BLOG, p.slug, "index.html"), page({
+    title: `${p.title} · ${cfg.title}`, description: p.description, canonical: url, image: p.image, depth: 2, type: "article",
+    extraHead: `<meta property="article:published_time" content="${p.date}"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
+    body: `<article>
+  <a href="../" style="font-weight:700;text-decoration:none">← ${esc(cfg.title)}</a>
+  <h1>${esc(p.title)}</h1>
+  <div class="byline"><span>By <b>${esc(cfg.author)}</b></span><span>${fmtDate(p.date)}</span><span>${p.minutes} min read</span></div>
+  <div class="body">
+${p.html}
+  </div>
+  ${p.tags.length ? `<div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+  <div class="share"><b>Share</b>
+    <a class="btn" href="https://wa.me/?text=${enc(p.title + " " + url)}" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn" href="https://x.com/intent/post?text=${enc(p.title)}&url=${enc(url)}" target="_blank" rel="noopener">X</a>
+    <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=${enc(url)}" target="_blank" rel="noopener">Facebook</a>
+    <button class="btn" type="button" id="copyLink">Copy link</button>
+  </div>
+</article>
+<div class="promo"><p><strong>Run a shop?</strong> Shelf &amp; Till keeps your sales, stock and debtors on your phone. Free to start.</p><a class="btn amber" href="../../">See how it works</a></div>
+${others.length ? `<section class="more"><h2>More from the blog</h2><div class="list" style="padding-top:0">${others.map(o => card(o, false).replace(`href="${o.slug}/"`, `href="../${o.slug}/"`).replace(/src="(?!https?:)/, 'src="../')).join("\n")}</div></section>` : ""}
+<script>(function(){var b=document.getElementById("copyLink");if(!b)return;b.addEventListener("click",function(){var u=${JSON.stringify(url)};
+if(navigator.share){navigator.share({title:${JSON.stringify(p.title)},url:u}).catch(function(){});return;}
+if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="Link copied";});}});})();</script>`
+  }));
+});
+
+// Feed for readers and other sites
+const rfc = d => new Date(d + "T12:00:00Z").toUTCString();
+writeFileSync(join(BLOG, "feed.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>${esc(cfg.title)} · Shelf &amp; Till</title>
+<link>${SITE}/blog/</link>
+<description>${esc(cfg.tagline)}</description>
+<language>en</language>
+<atom:link href="${SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>
+${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${SITE}/blog/${p.slug}/</link><guid>${SITE}/blog/${p.slug}/</guid><pubDate>${rfc(p.date)}</pubDate><description>${esc(p.description)}</description></item>`).join("\n")}
+</channel>
+</rss>
+`);
+
+// Latest posts for the News page, and the dates we've given posts (so a post keeps its date)
+writeFileSync(join(BLOG, "posts.json"), JSON.stringify({ title: cfg.title, posts: posts.map(p => ({ file: p.file, slug: p.slug, title: p.title, date: p.date, description: p.description, image: p.image, minutes: p.minutes })) }, null, 1));
+
+// Sitemap and robots.txt for search engines
+const pagesList = ["", "news/", "get/", "privacy.html", "delete.html", "blog/", ...posts.map(p => `blog/${p.slug}/`)];
+writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pagesList.map(u => { const p = posts.find(x => `blog/${x.slug}/` === u); return `<url><loc>${SITE}/${u}</loc>${p ? `<lastmod>${p.date}</lastmod>` : ""}</url>`; }).join("\n")}
+</urlset>
+`);
+writeFileSync(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /app/\nDisallow: /testers/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`Built the blog: ${posts.length} post${posts.length === 1 ? "" : "s"}`);
