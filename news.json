@@ -1,711 +1,1386 @@
 {
- "updated": 1795949203676,
- "top": [
-  {
-   "title": "Eight Dead After Drone Hits Vehicle In Sudan",
-   "link": "https://www.channelstv.com/2026/11/29/eight-dead-after-drone-hits-vehicle-in-sudan/",
-   "summary": "Witnesses said the vehicle, carrying villagers and goods for sale, was travelling from the village of Fakouki in Wad Banda locality to the market in Ghubeish when it was…",
-   "source": "Channels TV",
-   "t": 1795948980000
+ "updated": 1795962182586,
+ "editions": {
+  "ng": {
+   "top": [
+    {
+     "title": "Iran says US drone struck fishing boat in Strait of Hormuz",
+     "link": "https://www.premiumtimesng.com/news/928802-iran-says-us-drone-struck-fishing-boat-in-strait-of-hormuz.html",
+     "summary": "The incident occurred hours after the Iranian navy announced that an oil tanker violating its blockade caught fire after hitting a naval mine.",
+     "source": "Premium Times",
+     "t": 1795962010000
+    },
+    {
+     "title": "Senator Fadahunsi: The burden of leadership and grace of perspective, By Akin Fadeyi",
+     "link": "https://www.premiumtimesng.com/opinion/928788-senator-fadahunsi-the-burden-of-leadership-and-grace-of-perspective-by-akin-fadeyi.html",
+     "summary": "Leadership must leave something more enduring than political memories. It must leave people with better opportunities, stronger communities and a more credible reason to…",
+     "source": "Premium Times",
+     "t": 1795960963000
+    },
+    {
+     "title": "OPEC+ Braces For Difficult 2027 Oil Output Talks",
+     "link": "https://www.channelstv.com/2026/11/29/opec-braces-for-difficult-2027-oil-output-talks/",
+     "summary": "The Organization of the 12 Petroleum Exporting Countries and its allies (OPEC+) will address the burning issue of new baseline capacity levels for each member, which form…",
+     "source": "Channels TV",
+     "t": 1795960133000
+    },
+    {
+     "title": "NDLEA Arrests Grandfather, Grandmother For Alleged Possession Of Illicit Substances",
+     "link": "https://www.channelstv.com/2026/11/29/ndlea-arrests-grandfather-grandmother-for-alleged-possession-of-illicit-substances/",
+     "summary": "The agency said that the arrest of suspects in their seventies who had spent decades in the illicit trade underscored the danger drug merchants pose to the health of…",
+     "source": "Channels TV",
+     "t": 1795959772000
+    },
+    {
+     "title": "Adebule’s death, painful loss to Lagos, Nigeria — Sen Abiru",
+     "link": "https://www.vanguardngr.com/2026/11/adebules-death-painful-loss-to-lagos-nigeria-sen-abiru/",
+     "summary": "Abiru said Adebule’s death had created a vacuum in the political and public service landscape, stressing that she would be remembered for her dedication to the people she…",
+     "source": "Vanguard",
+     "t": 1795959000000
+    },
+    {
+     "title": "Benue declares Monday holiday for schools, directs pupils to welcome Tinubu",
+     "link": "https://www.premiumtimesng.com/regional/north-central/928796-benue-declares-monday-holiday-for-schools-directs-pupils-to-welcome-tinubu.html",
+     "summary": "Benue declares Monday a public holiday for schools ahead of President Bola Tinubu’s proposed visit and directs selected pupils in Makurdi to assemble along the airport…",
+     "source": "Premium Times",
+     "t": 1795958687000
+    },
+    {
+     "title": "Nigerians rank third in UK student visa interview refusals [see list]",
+     "link": "https://www.vanguardngr.com/2026/11/nigerians-rank-third-in-uk-student-visa-interview-refusals-see-list/",
+     "summary": "The United Kingdom has rejected 84 per cent of Nigerian students invited for student visa credibility interviews between May and October 2026, placing Nigeria third among…",
+     "source": "Vanguard",
+     "t": 1795957933000
+    },
+    {
+     "title": "INEC hails mock election in Plateau, but uneven turnout raises questions",
+     "link": "https://www.premiumtimesng.com/regional/north-central/928793-inec-hails-mock-election-in-plateau-but-uneven-turnout-raises-questions.html",
+     "summary": "The mock election was part of preparations for the 2027 general elections and was conducted in 17,676 polling units across Nigeria.",
+     "source": "Premium Times",
+     "t": 1795957925000
+    },
+    {
+     "title": "WHO Chief Urges US To Lift Sanctions On Cuba",
+     "link": "https://www.channelstv.com/2026/11/29/who-chief-urges-us-to-lift-sanctions-on-cuba/",
+     "summary": "Washington has since January launched a devastating set of new sanctions and an oil blockade against Cuba, hammering the economy and prompting widespread blackouts and…",
+     "source": "Channels TV",
+     "t": 1795955818000
+    },
+    {
+     "title": "WhatsApp to offer eSIM service for people travelling abroad",
+     "link": "https://www.vanguardngr.com/2026/11/whatsapp-to-offer-esim-service-for-people-travelling-abroad/",
+     "summary": "WhatsApp has announced plans to introduce an in-app feature allowing users to purchase and install data eSIMs for international travel without leaving the messaging…",
+     "source": "Vanguard",
+     "t": 1795955806000
+    },
+    {
+     "title": "OK Movement disowns Ughulu, reaffirms support for Obi",
+     "link": "https://www.vanguardngr.com/2026/11/ok-movement-disowns-ughulu-reaffirms-support-for-obi/",
+     "summary": "The authentic Obidient/Kwankwaso (OK) Movement has disowned John Ozyl Ughulu over his alleged decision to abandon the Peter Obi/Rabiu Musa Kwankwaso presidential ticket…",
+     "source": "Vanguard",
+     "t": 1795955088000
+    },
+    {
+     "title": "Death Toll From Myanmar Weekend Airstrikes Rises To 50",
+     "link": "https://www.channelstv.com/2026/11/29/death-toll-from-myanmar-weekend-airstrikes-rises-to-50/",
+     "summary": "The civil war in the Southeast Asian country has claimed more than 100,000 lives since a 2021 military coup that deposed Aung San Suu Kyi's democratically elected…",
+     "source": "Channels TV",
+     "t": 1795950730000
+    },
+    {
+     "title": "Can Kenya's rising political star turn popularity into a presidential bid?",
+     "link": "https://www.bbc.co.uk/news/articles/cj20v5wg3ezno?at_medium=RSS&at_campaign=rss",
+     "summary": "The 44-year-old politician has gained a youthful following for his fierce criticism of President William Ruto.",
+     "source": "BBC News",
+     "t": 1795913881000
+    },
+    {
+     "title": "Nigeria's acting legend who was loved across Africa and beyond",
+     "link": "https://www.bbc.co.uk/news/articles/cm3vg3lkrk03o?at_medium=RSS&at_campaign=rss",
+     "summary": "Before becoming a household name in the Nigerian film industry, Edochie built a career in broadcasting.",
+     "source": "BBC News",
+     "t": 1795828835000
+    }
+   ],
+   "politics": [
+    {
+     "title": "‎Why We Shunned INEC Mock Accreditation – Ondo Residents ‎",
+     "link": "https://leadership.ng/why-we-shunned-inec-mock-accreditation-ondo-residents/",
+     "summary": "Some residents of Ondo State have attributed their failure to participate in Saturday’s Independent National Electoral Commission (INEC) mock accreditation exercise to…",
+     "source": "Leadership",
+     "t": 1795962067000
+    },
+    {
+     "title": "Mock Election: Kwara Community Gives APC Reps Candidate Ajakaye Heroic Reception",
+     "link": "https://leadership.ng/mock-election-kwara-community-gives-apc-reps-candidate-ajakaye-heroic-reception/",
+     "summary": "The people of Alabe community in Ile-Ire district of Ifelodun local government area of Kwara State gave the All Progressives Congress’ (APC) candidate for…",
+     "source": "Leadership",
+     "t": 1795961898000
+    },
+    {
+     "title": "Gombe-led ADC Faction Warns Opposition Leaders Against Atiku Alliance, Insists On Party’s Independent 2027 Bid",
+     "link": "https://leadership.ng/gombe-led-adc-faction-warns-opposition-leaders-against-atiku-alliance-insists-on-partys-independent-2027-bid/",
+     "summary": "The Factional National Leadership of the African Democratic Congress (ADC), under the leadership of its National Chairman, Hon. Nafi’u Bala Gombe, has warned the G100…",
+     "source": "Leadership",
+     "t": 1795960735000
+    },
+    {
+     "title": "FULL LIST: 7 Major Things Nigerians Should Expect From Opposition Coalition Meeting On Monday",
+     "link": "https://leadership.ng/full-list-7-major-things-nigerians-should-expect-from-opposition-coalition-meeting-on-monday/",
+     "summary": "The opposition coalition meeting scheduled for Monday, November 30, 2026, at the NAF Conference Centre in Abuja could be an important political event ahead of Nigeria’s…",
+     "source": "Leadership",
+     "t": 1795958829000
+    },
+    {
+     "title": "Okai warns Kogi East youths against cybercrime, reckless social media use",
+     "link": "https://dailypost.ng/2026/11/29/okai-warns-kogi-east-youths-against-cybercrime-reckless-social-media-use/",
+     "summary": "Kogi East politician, Austin Okai Usman, has cautioned youths against the misuse of social media, warning that irresponsible online activities could expose them to…",
+     "source": "Daily Post",
+     "t": 1795958090000
+    },
+    {
+     "title": "2027: Amupitan announces improved BVAS fingerprint accreditation",
+     "link": "https://dailypost.ng/2026/11/29/2027-amupitan-announces-improved-bvas-fingerprint-accreditation/",
+     "summary": "The Independent National Electoral Commission, INEC, has reported significant improvement in fingerprint accreditation using its Bimodal Voter Accreditation System, BVAS…",
+     "source": "Daily Post",
+     "t": 1795958053000
+    },
+    {
+     "title": "Gov Alia declares Monday public holiday as Tinubu storms Benue",
+     "link": "https://dailypost.ng/2026/11/29/gov-alia-declares-monday-public-holiday-as-president-tinubu-storms-benue/",
+     "summary": "Benue State Governor, Hyacinth Alia, has declared Monday, November 30, a work-free day across the state ahead of President Bola Tinubu’s visit. The declaration was…",
+     "source": "Daily Post",
+     "t": 1795955937000
+    },
+    {
+     "title": "Moment SGF Akume was stopped from campaigning for Tinubu in Dunamis Church [VIDEO]",
+     "link": "https://dailypost.ng/2026/11/29/moment-sgf-akume-was-stopped-from-campaigning-for-tinubu-in-dunamis-church-video/",
+     "summary": "Pastor Paul Enenche, Senior Pastor of Dunamis International Gospel Centre, on Sunday stopped the Secretary to the Government of the Federation, SGF, George Akume, from…",
+     "source": "Daily Post",
+     "t": 1795955883000
+    },
+    {
+     "title": "From NDC to APC, ADC, SDP: 7 major defections rocking Obi’s party",
+     "link": "https://www.vanguardngr.com/2026/11/from-ndc-to-apc-adc-sdp-7-major-defections-rocking-obis-party/",
+     "summary": "Some defectors have cited internal disagreements, while others have announced their decisions to join rival parties alongside their supporters.",
+     "source": "Vanguard",
+     "t": 1795949460000
+    },
+    {
+     "title": "Nigerians have made up their minds to vote against APC in 2027 — Gbenga Hashim",
+     "link": "https://www.vanguardngr.com/2026/11/nigerians-have-made-up-their-minds-to-vote-against-apc-in-2027-gbenga-hashim/",
+     "summary": "Presidential candidate of the Accord Party, Dr. Gbenga Olawepo-Hashim, has declared that Nigerians have made up their minds to vote against the ruling All Progressives…",
+     "source": "Vanguard",
+     "t": 1795932900000
+    },
+    {
+     "title": "INEC mock polls record large turnouts in Edo, Osun, Nasarawa; ‘We’re satisfied’ – INEC",
+     "link": "https://www.vanguardngr.com/2026/11/inec-mock-polls-record-large-turnout-in-edo-osun-nasarawa-were-satisfied-inec/",
+     "summary": "Facial recognition took about 30 to 40 seconds, after which a dummy ballot is handed to the voter to cast a vote with the process taking about one to two minutes",
+     "source": "Vanguard",
+     "t": 1795890924000
+    },
+    {
+     "title": "2027 Elections: Shettima reduced to Tinubu’s campaign mascot – ADC",
+     "link": "https://www.vanguardngr.com/2026/11/2027-elections-shettima-reduced-to-tinubus-campaign-mascot-says-adc/",
+     "summary": "“For the holder of Nigeria’s second-highest office, his contribution to the decisions shaping ordinary lives has been remarkably hard to see”",
+     "source": "Vanguard",
+     "t": 1795888444000
+    }
+   ],
+   "business": [
+    {
+     "title": "NDLEA busts UK deportee producing cannabis laced with rat poison in Lagos",
+     "link": "https://nairametrics.com/2026/11/29/ndlea-busts-uk-deportee-producing-cannabis-laced-with-rat-poison-in-lagos/",
+     "summary": "The National Drug Law Enforcement Agency (NDLEA) has arrested a 46-year-old UK deportee and former convict, Rilwan Bankole, for allegedly producing a synthetic strain of…",
+     "source": "Nairametrics",
+     "t": 1795958337000
+    },
+    {
+     "title": "Zichis CEO seeks local supply chains to curb Nigeria’s animal feed costs",
+     "link": "https://nairametrics.com/2026/11/29/zichis-ceo-seeks-local-supply-chains-to-curb-nigerias-animal-feed-costs/",
+     "summary": "Nigeria's animal feed industry needs stronger domestic raw-material supply chains, increased investment in agricultural storage and structured partnerships with farmers…",
+     "source": "Nairametrics",
+     "t": 1795956212000
+    },
+    {
+     "title": "NCDMB commissions Monarch Alloys’ Lagos plant after $80 million investment",
+     "link": "https://nairametrics.com/2026/11/29/ncdmb-commissions-monarch-alloys-lagos-plant-after-80-million-investment/",
+     "summary": "The Nigerian Content Development and Monitoring Board (NCDMB) has commissioned a Concrete Weight Coating (CWC) plant operated by Monarch Alloys Limited in Ikorodu, Lagos…",
+     "source": "Nairametrics",
+     "t": 1795951870000
+    },
+    {
+     "title": "Nigerian FMCG stocks rally 71.4% as sector begins real growth recovery – SBG Securities",
+     "link": "https://nairametrics.com/2026/11/29/nigerian-fmcg-stocks-rally-71-4-as-sector-begins-real-growth-recovery-sbg-securities/",
+     "summary": "Nigeria’s leading fast-moving consumer goods (FMCG) stocks gained an average 71.4% in naira terms between November 2025 and November 2026, slightly outperforming the…",
+     "source": "Nairametrics",
+     "t": 1795947142000
+    },
+    {
+     "title": "NPA charges journalists to deepen data-driven reporting in maritime sector",
+     "link": "https://www.premiumtimesng.com/business/business-news/928670-npa-charges-journalists-to-deepen-data-driven-reporting-in-maritime-sector.html",
+     "summary": "NPA urged journalists to consult primary sources, compare data across equivalent periods, provide the baseline behind percentages and give all parties a fair opportunity…",
+     "source": "Premium Times",
+     "t": 1795896758000
+    },
+    {
+     "title": "Tinubu tasks Energy Commission with accelerating Nigeria’s bioenergy industry",
+     "link": "https://www.premiumtimesng.com/business/business-news/928591-tinubu-tasks-energy-commission-with-accelerating-nigerias-bioenergy-industry.html",
+     "summary": "The move is aimed at diversifying the country’s energy sources, reducing dependence on petrol and diesel, lowering energy costs and creating jobs",
+     "source": "Premium Times",
+     "t": 1795871493000
+    },
+    {
+     "title": "CBN targets $1.5bn monthly diaspora dollar inflows",
+     "link": "https://www.vanguardngr.com/2026/11/cbn-targets-1-5bn-monthly-diaspora-dollar-inflows/",
+     "summary": "Vows to deploy external reserves against FX shocks By Babajide Komolafe The Central Bank of Nigeria (CBN) is targeting $1.5 billion monthly diaspora remittance inflows by…",
+     "source": "Vanguard",
+     "t": 1795812032000
+    },
+    {
+     "title": "Naira appreciates to N1,445/$ in parallel market",
+     "link": "https://www.vanguardngr.com/2026/11/naira-appreciates-to-n1445-in-parallel-market-2/",
+     "summary": "By Elizabeth Adegbesan The naira appreciated by N10 against the dollar in the parallel market on Friday, exchanging at N1,445 per dollar, compared with N1,455 on…",
+     "source": "Vanguard",
+     "t": 1795806410000
+    },
+    {
+     "title": "Nigeria must improve production to compete under AfCFTA – Finance Minister",
+     "link": "https://www.premiumtimesng.com/business/business-news/928490-nigeria-must-improve-production-to-compete-under-afcfta-finance-minister.html",
+     "summary": "Mr Oyedele says Nigeria must strengthen production capacity, improve product quality and address financing and infrastructure challenges to benefit from continental trade",
+     "source": "Premium Times",
+     "t": 1795805047000
+    },
+    {
+     "title": "CBN urges banks to expand financing for exporters",
+     "link": "https://www.premiumtimesng.com/business/business-news/928489-cbn-urges-banks-to-expand-financing-for-exporters.html",
+     "summary": "Mr Cardoso says inadequate working capital prevents businesses from fulfilling export orders, expanding production, and competing in international markets.",
+     "source": "Premium Times",
+     "t": 1795804965000
+    },
+    {
+     "title": "FRC launches digital platform for sustainability reporting",
+     "link": "https://www.vanguardngr.com/2026/11/frc-launches-digital-platform-for-sustainability-reporting/",
+     "summary": "By Babajide Komolafe The Financial Reporting Council of Nigeria (FRC) is set to launch a National Digital Sustainability Reporting Platform on Monday as part of efforts…",
+     "source": "Vanguard",
+     "t": 1795763220000
+    },
+    {
+     "title": "Leveraging AfCFTA to enhance export a national task — Oyedele",
+     "link": "https://www.vanguardngr.com/2026/11/leveraging-afcfta-to-enhance-export-a-national-task-oyedele/",
+     "summary": "By Emma Ujah, Abuja Bureau Chief Minister of Finance and Coordinating Minister of the Economy, Mr Taiwo Oyedele, has said that leveraging the African Continental Free…",
+     "source": "Vanguard",
+     "t": 1795761984000
+    }
+   ],
+   "world": [
+    {
+     "title": "Iran’s currency hits grim new milestone of 3 million rials to the dollar",
+     "link": "https://www.aljazeera.com/economy/2026/11/29/irans-currency-hits-new-grim-milestone-of-3-million-rials-to-the-dollar?traffic_source=rss",
+     "summary": "The Iranian government has printed money to plug budget holes, amid economic crisis.",
+     "source": "Al Jazeera",
+     "t": 1795959906000
+    },
+    {
+     "title": "‘War can end tomorrow’: Saudi-led coalition urges Houthis to join UN plan",
+     "link": "https://www.aljazeera.com/news/2026/11/29/war-can-end-tomorrow-saudi-led-coalition-urges-houthis-to-join-un-plan?traffic_source=rss",
+     "summary": "Saudi-led coalition spokesman Turki al-Maliki says the 'best solution is the political solution'.",
+     "source": "Al Jazeera",
+     "t": 1795959635000
+    },
+    {
+     "title": "Arsenal vs Manchester City LIVE: Premier League",
+     "link": "https://www.aljazeera.com/sports/liveblog/2026/11/29/arsenal-vs-manchester-city-live-premier-league?traffic_source=rss",
+     "summary": "Follow updates from the Premier League clash, including the build-up, analysis and live text commentary of the game.",
+     "source": "Al Jazeera",
+     "t": 1795959000000
+    },
+    {
+     "title": "Eisenkot, Netanyahu hold talks: Can they agree on a unity government?",
+     "link": "https://www.aljazeera.com/news/2026/11/29/eisenkot-netanyahu-hold-talks-can-they-agree-on-a-unity-government?traffic_source=rss",
+     "summary": "The talks come a month after October 27 elections left neither political bloc with majority to form government.",
+     "source": "Al Jazeera",
+     "t": 1795958773000
+    },
+    {
+     "title": "Netflix's gaming strategy is maturing. Will it pay off?",
+     "link": "https://www.cnbc.com/2026/11/29/netflix-gaming-strategy.html",
+     "summary": "Netflix has narrowed its gaming push to four areas as it seeks stronger engagement, retention and a clearer payoff from games.",
+     "source": "CNBC",
+     "t": 1795957201000
+    },
+    {
+     "title": "Israeli leadership rivals seek to 'bridge substantial differences' in talks",
+     "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
+     "summary": "Caretaker Prime Minister Benjamin Netanyahu and Gadi Eisenkot have met after the former proposed a unity government.",
+     "source": "BBC News",
+     "t": 1795956716000
+    },
+    {
+     "title": "Harsh winter in Europe could drive energy prices 'even higher', agency boss warns",
+     "link": "https://www.bbc.co.uk/news/articles/cm3vgznnkdqdo?at_medium=RSS&at_campaign=rss",
+     "summary": "The International Energy Agency's Dr Fatih Birol say it is \"impossible\" to imagine the energy system will return to how it was pre-war.",
+     "source": "BBC News",
+     "t": 1795942460000
+    },
+    {
+     "title": "Spaniards vote in general election with PM Sanchez in tight race",
+     "link": "https://www.bbc.co.uk/news/articles/cxvg29m9393do?at_medium=RSS&at_campaign=rss",
+     "summary": "The prime minister called a snap election after MPs rejected planned changes to the country's housing laws.",
+     "source": "BBC News",
+     "t": 1795939468000
+    },
+    {
+     "title": "Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty",
+     "link": "https://www.bbc.co.uk/news/articles/c58j4mw1ndwyo?at_medium=RSS&at_campaign=rss",
+     "summary": "But the ruling DPP, a party which Beijing views as separatists, won in other areas considered strongholds for the opposition.",
+     "source": "BBC News",
+     "t": 1795918651000
+    },
+    {
+     "title": "'They just kept killing': Ex-president's murder trial to re-open memories of violent drug war",
+     "link": "https://www.bbc.co.uk/news/articles/cqlym41jnezgo?at_medium=RSS&at_campaign=rss",
+     "summary": "It offers thousands of victims of Rodrigo Duterte's anti-drug campaign the accountability denied since the killings began.",
+     "source": "BBC News",
+     "t": 1795907695000
+    },
+    {
+     "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
+     "link": "https://www.cnbc.com/2026/11/27/black-friday-2026-inflation-value-deals.html",
+     "summary": "Even as consumers face macroeconomic headwinds, retailers are expecting robust holiday spending through Black Friday and beyond.",
+     "source": "CNBC",
+     "t": 1795816857000
+    },
+    {
+     "title": "From £250 job to £9,000 bill: Inside the rogue trader networks scamming customers at scale",
+     "link": "https://www.bbc.co.uk/news/articles/c65yme31k7m2o?at_medium=RSS&at_campaign=rss",
+     "summary": "Networks of plumbers and electricians are scamming people on a large scale, the BBC reveals.",
+     "source": "BBC News",
+     "t": 1795741129000
+    },
+    {
+     "title": "UK to pay 'participation' fee to deliver EU deals",
+     "link": "https://www.bbc.co.uk/news/articles/ck2057x387ego?at_medium=RSS&at_campaign=rss",
+     "summary": "Details of the contribution towards EU running costs have been revealed in new legal documents.",
+     "source": "BBC News",
+     "t": 1795735032000
+    },
+    {
+     "title": "Faisal Islam: Why Trump's new tariffs are less of a threat",
+     "link": "https://www.bbc.co.uk/news/articles/c6r7g4e3yep1o?at_medium=RSS&at_campaign=rss",
+     "summary": "Other countries have rerouted trade in response to his first tariff salvo, now they are looking beyond Trump's tenure.",
+     "source": "BBC News",
+     "t": 1795722958000
+    }
+   ],
+   "sports": [
+    {
+     "title": "Everton hold Liverpool to 1-1 draw after Frimpong own goal",
+     "link": "https://www.vanguardngr.com/2026/11/everton-hold-liverpool-to-1-1-draw-after-frimpong-own-goal/",
+     "summary": "Jeremie Frimpong's own goal cost Liverpool the chance to go second in the Premier League as Everton salvaged a 1-1 draw from the Merseyside derby on Sunday.",
+     "source": "Vanguard",
+     "t": 1795961848000
+    },
+    {
+     "title": "Who had a game to forget? - player ratings for Everton v Liverpool",
+     "link": "https://www.bbc.co.uk/sport/football/articles/cv62pzkpdklgo?at_medium=RSS&at_campaign=rss",
+     "summary": "How Everton and Liverpool's players rated in their Premier League match",
+     "source": "BBC Sport",
+     "t": 1795960430000
+    },
+    {
+     "title": "WWE: Nigerian wrestler Oba Femi under fire after Bronson Reed's death",
+     "link": "https://dailypost.ng/2026/11/29/wwe-nigerian-wrestler-oba-femi-under-fire-after-bronson-reeds-death/",
+     "summary": "Nigerian WWE star Oba Femi is facing online backlash after Bronson Reed’s death on Friday. This was after footage resurfaced of a scripted Crown Jewel spot where Femi…",
+     "source": "Daily Post",
+     "t": 1795960198000
+    },
+    {
+     "title": "England hold nerve to seal T20 series victory",
+     "link": "https://www.bbc.co.uk/sport/cricket/articles/c8752qglyp5xo?at_medium=RSS&at_campaign=rss",
+     "summary": "Henry Crocombe holds his nerve at the death as England beat Australia by seven runs in a thrilling fourth T20 international to clinch the series 3-1 with one match to…",
+     "source": "BBC Sport",
+     "t": 1795956506000
+    },
+    {
+     "title": "NNL: Heartland players beg fans for support ahead of Edel FC clash",
+     "link": "https://dailypost.ng/2026/11/29/nnl-heartland-players-beg-fans-for-support-ahead-of-edel-fc-clash/",
+     "summary": "Heartland players have pleaded for support from the fans ahead of their clash against Edel FC. The Naze millionaire will be up against Edel FC at the Dan Anyiam Stadium…",
+     "source": "Daily Post",
+     "t": 1795950565000
+    },
+    {
+     "title": "NPFL: Barau FC striker Atule anticipates tough Enyimba test",
+     "link": "https://dailypost.ng/2026/11/29/npfl-barau-fc-striker-atule-anticipates-tough-enyimba-test/",
+     "summary": "Barau FC forward, Joseph Atule says he is anticipating a difficult encounter against Enyimba in the Nigeria Premier Football League, NPFL, matchday 15 encounter. Atule…",
+     "source": "Daily Post",
+     "t": 1795947484000
+    },
+    {
+     "title": "NPFL: Emergency meeting summoned over Plateau United's poor form",
+     "link": "https://dailypost.ng/2026/11/29/npfl-emergency-meeting-summoned-over-plateau-uniteds-poor-form/",
+     "summary": "Plateau State government has summoned an emergency meeting to address the recent disappointing run of form of Nigeria Premier Football League, NPFL, side Plateau United…",
+     "source": "Daily Post",
+     "t": 1795947290000
+    },
+    {
+     "title": "Preview: Arsenal, Man City set for title showdown in Super Sunday clash",
+     "link": "https://www.vanguardngr.com/2026/11/preview-arsenal-man-city-set-for-title-showdown-in-super-sunday-clash/",
+     "summary": "Arsenal will look to strengthen their Premier League title ambitions and deal a major setback to Manchester City's hopes of reclaiming the crown when both sides clash in…",
+     "source": "Vanguard",
+     "t": 1795936696000
+    },
+    {
+     "title": "Arsenal v Man City: The title showdown that probably doesn't matter",
+     "link": "https://www.bbc.co.uk/sport/football/articles/ck9q8yj9893do?at_medium=RSS&at_campaign=rss",
+     "summary": "Arsenal and Manchester City face each other in a title showdown which may end up being meaningless.",
+     "source": "BBC Sport",
+     "t": 1795933557000
+    },
+    {
+     "title": "Commonsense Prevailed, by Patrick Omorodion",
+     "link": "https://www.vanguardngr.com/2026/11/commonsense-prevailed-by-patrick-omorodion/",
+     "summary": "On February 22, 2026 the headline of my piece here was ‘Morocco as sore losers’. It was as a result of their action following the controversial 2025 AFCON which they lost…",
+     "source": "Vanguard",
+     "t": 1795915320000
+    },
+    {
+     "title": "Alaves end Real Madrid’s 10-game winning run as Bellingham sees red",
+     "link": "https://www.vanguardngr.com/2026/11/alaves-end-real-madrids-10-game-winning-run-as-bellingham-sees-red/",
+     "summary": "Real Madrid's impressive run of 10 consecutive victories came to an end on Saturday after they suffered a 2-1 home defeat to Deportivo Alaves in LaLiga, with Jude…",
+     "source": "Vanguard",
+     "t": 1795903378000
+    },
+    {
+     "title": "Pochettino's Man Utd in crisis after Brentford battering",
+     "link": "https://www.bbc.co.uk/sport/football/videos/ckj05yl2lzgmo?at_medium=RSS&at_campaign=rss",
+     "summary": "Manchester United lose back-to-back league games by four goals after being thumped by Brentford in Mauricio Pochettino's first Premier League game in charge at Old…",
+     "source": "BBC Sport",
+     "t": 1795896015000
+    },
+    {
+     "title": "A defence fit for relegation - no Man Utd honeymoon for Pochettino",
+     "link": "https://www.bbc.co.uk/sport/football/articles/cq62pz0ew2kno?at_medium=RSS&at_campaign=rss",
+     "summary": "Mauricio Pochettino has suffered a nightmare start as Manchester United manager, conceding 10 goals in three matches. Is there a way out of this mess for the club?",
+     "source": "BBC Sport",
+     "t": 1795894619000
+    }
+   ],
+   "entertainment": [
+    {
+     "title": "Beach Boys co-founder Mike Love dies at 85",
+     "link": "https://www.vanguardngr.com/2026/11/beach-boys-co-founder-mike-love-dies-at-85/",
+     "summary": "American musician Mike Love, co-founder of legendary rock band The Beach Boys, has died at the age of 85. Love, renowned for his distinctive baritone vocals, songwriting…",
+     "source": "Vanguard",
+     "t": 1795954792000
+    },
+    {
+     "title": "Huw Edwards says he sometimes regrets pleading guilty to making indecent images of children",
+     "link": "https://www.bbc.co.uk/news/articles/crp3evzxy71lo?at_medium=RSS&at_campaign=rss",
+     "summary": "The disgraced former newsreader denies his Observer interview is part of a campaign to rehab his image.",
+     "source": "BBC News",
+     "t": 1795950022000
+    },
+    {
+     "title": "The Beach Boys co-founder Mike Love dies aged 85",
+     "link": "https://www.bbc.co.uk/news/articles/cw0k6n23453jo?at_medium=RSS&at_campaign=rss",
+     "summary": "He was known for the American band's hits including California Girls, Good Vibrations and I Get Around.",
+     "source": "BBC News",
+     "t": 1795949434000
+    },
+    {
+     "title": "Mr P to hold separate birthday celebration, announces plans for car giveaway",
+     "link": "https://dailypost.ng/2026/11/29/mr-p-to-hold-separate-birthday-celebration-announces-plans-for-car-giveaway/",
+     "summary": "Nigerian singer, Peter Okoye, popularly known as Mr P, has announced plans to celebrate his birthday independently of his twin brother, Paul Okoye, also known as Rudeboy…",
+     "source": "Daily Post",
+     "t": 1795948547000
+    },
+    {
+     "title": "Goodluck Jonathan was my biology teacher, helped me sell ice cream — Patience",
+     "link": "https://www.premiumtimesng.com/entertainment/naija-fashion/928755-goodluck-jonathan-was-my-biology-teacher-helped-me-sell-ice-cream-patience.html",
+     "summary": "The former first lady also spoke about their marriage, Jonathan’s concession to Muhammadu Buhari and the mockery she endured after crying over the abducted Chibok…",
+     "source": "Premium Times",
+     "t": 1795945967000
+    },
+    {
+     "title": "'Stop worshipping Wizkid, Burna Boy, Davido, give opportunities to younger artistes' - Kaestyle tells Nigerians",
+     "link": "https://dailypost.ng/2026/11/29/stop-worshipping-wizkid-burna-boy-davido-give-opportunities-to-younger-artists-karstyle-tells-nigerians/",
+     "summary": "Afrobeats singer, Kaestyle has urged Nigerian music audiences, as well as music executives to stop relying too heavily on established artistes like Wizkid, Davido, and…",
+     "source": "Daily Post",
+     "t": 1795945778000
+    },
+    {
+     "title": "I prefer dating older women but not grannies - Falz clarifies",
+     "link": "https://dailypost.ng/2026/11/29/i-prefer-dating-older-women-but-not-grannies-falz-clarifies/",
+     "summary": "Nigerian rapper Folarin Falana, popularly known as Falz, has explained that his preference for dating \"significantly older women\" doesn't include \"grannies.\" Speaking on…",
+     "source": "Daily Post",
+     "t": 1795945018000
+    },
+    {
+     "title": "Amid bench warrant, Jimmy Odukoya leads Fountain of Life Sunday service",
+     "link": "https://www.premiumtimesng.com/entertainment/naija-fashion/928751-just-in-amid-bench-warrant-jimmy-odukoya-leads-fountain-of-life-sunday-service.html",
+     "summary": "Police officers remained at the church entrance, and worshippers underwent searches, although the security presence was lighter than the previous Sunday.",
+     "source": "Premium Times",
+     "t": 1795944833000
+    },
+    {
+     "title": "TRAVELOGUE: Oke Igbo: A Snap Visit to D.O. Fagunwa’s Hometown",
+     "link": "https://www.premiumtimesng.com/entertainment/928733-travelogue-oke-igbo-a-snap-visit-to-d-o-fagunwas-hometown.html",
+     "summary": "\"I left Oke Igbo with a favourable impression. The hills, green landscape, quiet roads and general atmosphere offered a welcome departure from the familiar commotion of…",
+     "source": "Premium Times",
+     "t": 1795933958000
+    },
+    {
+     "title": "I have become wiser with age – Nancy Isime",
+     "link": "https://www.vanguardngr.com/2026/11/i-have-become-wiser-with-age-nancy-isime/",
+     "summary": "Nollywood actress and filmmaker Nancy Isime has revealed that growing older has made her more experienced, skilled and better equipped to handle challenging situations.",
+     "source": "Vanguard",
+     "t": 1795930223000
+    },
+    {
+     "title": "Why movie marketers exploit producers – Oga Bello",
+     "link": "https://www.vanguardngr.com/2026/11/why-movie-marketers-exploit-producers-oga-bello/",
+     "summary": "Veteran Nollywood actor Adebayo Salami, popularly known as Oga Bello, has blamed the lack of unity among movie producers for the growing influence of marketers in the…",
+     "source": "Vanguard",
+     "t": 1795930097000
+    },
+    {
+     "title": "Tiwa Savage and the Grammy woes",
+     "link": "https://www.vanguardngr.com/2026/11/tiwa-savage-and-the-grammy-woes/",
+     "summary": "By Ayo Onikoyi Tiwa Savage has shown up in virtually everything that has to do with music. She’s not called “Queen of Afrobeats” for nothing. A singer, songwriter and…",
+     "source": "Vanguard",
+     "t": 1795929956000
+    },
+    {
+     "title": "'No present quite like a book,' says Queen Camilla in open letter to nation",
+     "link": "https://www.bbc.co.uk/news/articles/cqm25dee40zxo?at_medium=RSS&at_campaign=rss",
+     "summary": "The Queen shares an open letter warning that children are \"missing out on the joy and magic\" of reading.",
+     "source": "BBC News",
+     "t": 1795903394000
+    },
+    {
+     "title": "Sobowale, Okaro, others seek funds for Ngozi Nwosu’s next surgery",
+     "link": "https://www.premiumtimesng.com/entertainment/naija-fashion/928651-sobowale-okaro-others-seek-funds-for-ngozi-nwosus-next-surgery.html",
+     "summary": "The appeal comes months after Ms Nwosu disclosed that she required ₦30 million for three surgeries, and Governor Alex Otti approved financial assistance for her treatment",
+     "source": "Premium Times",
+     "t": 1795893187000
+    }
+   ],
+   "tech": [
+    {
+     "title": "The Next Wave: Vodacom wants to build Kenya’s AI infrastructure. Who will pay for it?",
+     "link": "https://techcabal.com/2026/11/29/the-next-wave-vodacom-wants-to-build-kenyas-ai-infrastructure-who-will-pay-for-it/",
+     "summary": "Vodacom's plan to build data centres in Kenya has a demand problem.",
+     "source": "TechCabal",
+     "t": 1795961988000
+    },
+    {
+     "title": "Iran reportedly used Starlink in military operations against U.S.",
+     "link": "https://techcrunch.com/2026/11/28/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
+     "summary": "Sounds like SpaceX CEO Elon Musk was not happy when he found out.",
+     "source": "TechCrunch",
+     "t": 1795904881000
+    },
+    {
+     "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+     "link": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+     "summary": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
+     "source": "TechCrunch",
+     "t": 1795898700000
+    },
+    {
+     "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+     "link": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+     "summary": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
+     "source": "TechCrunch",
+     "t": 1795888007000
+    },
+    {
+     "title": "This new sports app is designed specifically for women’s sports",
+     "link": "https://techcrunch.com/2026/11/28/this-new-sports-app-is-designed-specifically-for-womens-sports/",
+     "summary": "A new sports app is looking to change the way fans engage with women’s sports — without real-money gambling.",
+     "source": "TechCrunch",
+     "t": 1795884219000
+    },
+    {
+     "title": "Pensions and benefits services still down after 'cyber incident'",
+     "link": "https://www.bbc.co.uk/news/articles/cm1wrgqyq4d8o?at_medium=RSS&at_campaign=rss",
+     "summary": "The UK's former chief technology officer says the Department for Work and Pensions may have been hit by hackers, but the government has not confirmed that.",
+     "source": "BBC News",
+     "t": 1795881669000
+    },
+    {
+     "title": "Bolt drivers unimpressed by commission cut, demand 10% rate",
+     "link": "https://thecondia.com/bolt-commission-cut-15-percent-drivers-react/",
+     "summary": "Despite a recent reduction in the commission it charges, ride-hailing drivers who spoke to Condia insist on a 10% commission.",
+     "source": "Benjamin Dada",
+     "t": 1795878720000
+    },
+    {
+     "title": "OpenAI counter-sues Apple over alleged theft of trade secrets",
+     "link": "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss",
+     "summary": "The ChatGPT-maker alleges that tech giant Apple stole trade secrets through a former employee.",
+     "source": "BBC News",
+     "t": 1795865734000
+    },
+    {
+     "title": "How two brothers turned a brokerage business into a cross-border payments fintech",
+     "link": "https://techcabal.com/2026/11/28/80eight-day-1-1000/",
+     "summary": "80eight began as a brokerage firm and is now a cross border fintech that processes approximately $18 million in monthly transactions.",
+     "source": "TechCabal",
+     "t": 1795862544000
+    },
+    {
+     "title": "A practical guide to getting value out of tech events",
+     "link": "https://thecondia.com/how-to-get-value-from-tech-events/",
+     "summary": "Tech events are getting more expensive for sponsors and attendees alike. Marketers, founders and communications professionals explain how to choose the right ones, work…",
+     "source": "Benjamin Dada",
+     "t": 1795857037000
+    },
+    {
+     "title": "How gamers are using AI and leaked files to clone Grand Theft Auto 6",
+     "link": "https://www.bbc.co.uk/news/articles/c64gn8pe5eeqo?at_medium=RSS&at_campaign=rss",
+     "summary": "With an official PC version potentially still months away, fans are getting impatient.",
+     "source": "BBC News",
+     "t": 1795829450000
+    },
+    {
+     "title": "Bolt cuts driver commission to 15% in Lagos and Abuja",
+     "link": "https://thecondia.com/bolt-driver-commission-15-percent-lagos-abuja/",
+     "summary": "Bolt has lowered its commission to 15% in Lagos and Abuja, although it has not said whether drivers in its other Nigerian cities will get the same rate.",
+     "source": "Benjamin Dada",
+     "t": 1795783336000
+    },
+    {
+     "title": "Supercoin’s Gideon Greaves sees a business in moving money without dollars",
+     "link": "https://techcabal.com/2026/11/27/supercoin-gideon-greaves-payment-strategy/",
+     "summary": "The commercial test is whether Supercoin can trade enough rand and shillings to give payment companies a better rate and deliver the money as quickly as their existing…",
+     "source": "TechCabal",
+     "t": 1795778071000
+    },
+    {
+     "title": "Payaza settles ₦88.94 billion commercial paper obligation with investors",
+     "link": "https://thecondia.com/payaza-commercial-paper-repayment/",
+     "summary": "Payaza says it has repaid ₦88.94 billion to its commercial paper investors, a record it is pointing to as it enters Kenya with a new payment gateway licence.",
+     "source": "Benjamin Dada",
+     "t": 1795777118000
+    }
+   ]
   },
-  {
-   "title": "Taraba court orders registration, screening of artisanal miners amid safety concerns",
-   "link": "https://www.premiumtimesng.com/regional/nnorth-east/928768-taraba-court-orders-registration-screening-of-artisanal-miners-amid-safety-concerns.html",
-   "summary": "The directive comes amid growing concerns over illegal mining, public safety and repeated mining-related accidents in the state.",
-   "source": "Premium Times",
-   "t": 1795948962000
-  },
-  {
-   "title": "Lagos donates 72 renovated flats to Nigerian Army",
-   "link": "https://www.vanguardngr.com/2026/11/lagos-donates-72-renovated-flats-to-nigerian-army/",
-   "summary": "By Kingsley Omonobi The Lagos State Government has handed over two renovated blocks of residential accommodation, comprising 72 self-contained flats, to the 9 Brigade of…",
-   "source": "Vanguard",
-   "t": 1795947750000
-  },
-  {
-   "title": "NDLEA arrests UK-deported ex-convict, 78-year-old grandpa, 74-year-old grandma",
-   "link": "https://www.vanguardngr.com/2026/11/ndlea-arrests-uk-deported-ex-convict-78-year-old-grandpa-74-year-old-grandma/",
-   "summary": "Operatives of the National Drug Law Enforcement Agency (NDLEA) have arrested a 46-year-old ex-convict, Rilwan Bankole, who was deported from the United Kingdom after…",
-   "source": "Vanguard",
-   "t": 1795947548000
-  },
-  {
-   "title": "Police Arrest Three For Alleged Trafficking Of 15-Year-Old Girl In Ogun",
-   "link": "https://www.channelstv.com/2026/11/29/police-arrest-three-for-alleged-trafficking-of-15-year-old-girl-in-ogun/",
-   "summary": "The police said preliminary investigations revealed an alleged trafficking arrangement involving the movement of victims through Sokoto and the Niger Republic, with Libya…",
-   "source": "Channels TV",
-   "t": 1795947495000
-  },
-  {
-   "title": "Australia sets date for visa lottery, as countries eligible revealed [Full list]",
-   "link": "https://www.vanguardngr.com/2026/11/australia-sets-date-for-visa-lottery-as-countries-eligible-revealed-full-list/",
-   "summary": "Australia has announced five countries whose citizens are eligible to participate in its 2026–27 Work and Holiday visa ballot, with registrations for Indonesia and the…",
-   "source": "Vanguard",
-   "t": 1795947374000
-  },
-  {
-   "title": "Inuwa flags off N49bn road, commissions projects in Gombe",
-   "link": "https://www.vanguardngr.com/2026/11/inuwa-flags-off-n49bn-road-commissions-projects-in-gombe/",
-   "summary": "By Ben Ngwakwe, Gombe The Gombe State Governor, Muhammadu Inuwa Yahaya, has flagged off the construction of a N49 billion road project in Shongom Local Government Area…",
-   "source": "Vanguard",
-   "t": 1795947148000
-  },
-  {
-   "title": "Goodluck Jonathan was my biology teacher, helped me sell ice cream — Patience",
-   "link": "https://www.premiumtimesng.com/entertainment/naija-fashion/928755-goodluck-jonathan-was-my-biology-teacher-helped-me-sell-ice-cream-patience.html",
-   "summary": "The former first lady also spoke about their marriage, Jonathan’s concession to Muhammadu Buhari and the mockery she endured after crying over the abducted Chibok…",
-   "source": "Premium Times",
-   "t": 1795945967000
-  },
-  {
-   "title": "Musician And Beach Boys Co-Founder Mike Love Dies Aged 85",
-   "link": "https://www.channelstv.com/2026/11/29/us-musician-and-beach-boys-co-founder-mike-love-dies-aged-85/",
-   "summary": "His death was confirmed to several US media outlets by his publicist without providing further details on where he died or the cause.",
-   "source": "Channels TV",
-   "t": 1795945598000
-  },
-  {
-   "title": "Police Raid Drug Den In Akwa Ibom, Arrest Two",
-   "link": "https://www.channelstv.com/2026/11/29/police-raid-drug-den-in-akwa-ibom-arrest-two/",
-   "summary": "‎Items recovered during the operation included substances suspected to be hard drugs and cash amounting to approximately ₦22,000.",
-   "source": "Channels TV",
-   "t": 1795944890000
-  },
-  {
-   "title": "Amid bench warrant, Jimmy Odukoya leads Fountain of Life Sunday service",
-   "link": "https://www.premiumtimesng.com/entertainment/naija-fashion/928751-just-in-amid-bench-warrant-jimmy-odukoya-leads-fountain-of-life-sunday-service.html",
-   "summary": "Police officers remained at the church entrance, and worshippers underwent searches, although the security presence was lighter than the previous Sunday.",
-   "source": "Premium Times",
-   "t": 1795944833000
-  },
-  {
-   "title": "Abua, Emmanuel emerge champions of 39th Dala tennis championship",
-   "link": "https://www.premiumtimesng.com/sports/nigeria-sports-news/928748-abua-emmanuel-emerge-champions-of-39th-dala-tennis-championship.html",
-   "summary": "Abua secured his third title at the championship, earning N1 million in prize money, while Emmanuel, who entered the competition ranked sixth, defeated top-ranked Khadija…",
-   "source": "Premium Times",
-   "t": 1795937535000
-  },
-  {
-   "title": "Can Kenya's rising political star turn popularity into a presidential bid?",
-   "link": "https://www.bbc.co.uk/news/articles/cj20v5wg3ezno?at_medium=RSS&at_campaign=rss",
-   "summary": "The 44-year-old politician has gained a youthful following for his fierce criticism of President William Ruto.",
-   "source": "BBC News",
-   "t": 1795913881000
-  },
-  {
-   "title": "Nigeria's acting legend who was loved across Africa and beyond",
-   "link": "https://www.bbc.co.uk/news/articles/cm3vg3lkrk03o?at_medium=RSS&at_campaign=rss",
-   "summary": "Before becoming a household name in the Nigerian film industry, Edochie built a career in broadcasting.",
-   "source": "BBC News",
-   "t": 1795828835000
+  "intl": {
+   "top": [
+    {
+     "title": "Iran’s currency hits grim new milestone of 3 million rials to the dollar",
+     "link": "https://www.aljazeera.com/economy/2026/11/29/irans-currency-hits-new-grim-milestone-of-3-million-rials-to-the-dollar?traffic_source=rss",
+     "summary": "The Iranian government has printed money to plug budget holes, amid economic crisis.",
+     "source": "Al Jazeera",
+     "t": 1795959906000
+    },
+    {
+     "title": "‘War can end tomorrow’: Saudi-led coalition urges Houthis to join UN plan",
+     "link": "https://www.aljazeera.com/news/2026/11/29/war-can-end-tomorrow-saudi-led-coalition-urges-houthis-to-join-un-plan?traffic_source=rss",
+     "summary": "Saudi-led coalition spokesman Turki al-Maliki says the 'best solution is the political solution'.",
+     "source": "Al Jazeera",
+     "t": 1795959635000
+    },
+    {
+     "title": "Arsenal vs Manchester City LIVE: Premier League",
+     "link": "https://www.aljazeera.com/sports/liveblog/2026/11/29/arsenal-vs-manchester-city-live-premier-league?traffic_source=rss",
+     "summary": "Follow updates from the Premier League clash, including the build-up, analysis and live text commentary of the game.",
+     "source": "Al Jazeera",
+     "t": 1795959000000
+    },
+    {
+     "title": "Eisenkot, Netanyahu hold talks: Can they agree on a unity government?",
+     "link": "https://www.aljazeera.com/news/2026/11/29/eisenkot-netanyahu-hold-talks-can-they-agree-on-a-unity-government?traffic_source=rss",
+     "summary": "The talks come a month after October 27 elections left neither political bloc with majority to form government.",
+     "source": "Al Jazeera",
+     "t": 1795958773000
+    },
+    {
+     "title": "Israeli leadership rivals seek to 'bridge substantial differences' in talks",
+     "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
+     "summary": "Caretaker Prime Minister Benjamin Netanyahu and Gadi Eisenkot have met after the former proposed a unity government.",
+     "source": "BBC News",
+     "t": 1795956716000
+    },
+    {
+     "title": "Gov. Gavin Newsom took on homelessness. As he exits, California's crisis remains",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6053126/gov-gavin-newsom-homelessness-californias-crisis",
+     "summary": "The Democratic governor of California — and likely White House hopeful — tried to tackle homelessness. His ambitious agenda moved thousands of people indoors, yet the…",
+     "source": "NPR",
+     "t": 1795953600000
+    },
+    {
+     "title": "Israel's Netanyahu and Eisenkot met to discuss forming 'national unity government'",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6057115/israels-netanyahu-and-eisenkot-meet-to-discuss-forming-unity-government",
+     "summary": "A joint statement by their parties Sunday said they had discussed \"the formation of a national unity government,\" with \"both sides seeking to bridge the substantial…",
+     "source": "NPR",
+     "t": 1795952768000
+    },
+    {
+     "title": "Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6057111/pakistan-to-send-troops-to-saudi-arabia-to-bolster-defenses-following-houthi-attacks",
+     "summary": "Pakistan's military announced Sunday that it will send troops to help strengthen Saudi Arabia's defenses amid relentless attacks by Yemen's Iran-backed Houthi rebels.",
+     "source": "NPR",
+     "t": 1795951784000
+    },
+    {
+     "title": "5 ways states could expand voting access after Democrats' election gains",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6047662/state-voting-changes-democrats",
+     "summary": "Democratic wins in states like Arizona, Pennsylvania and Wisconsin could usher in efforts to expand voting rights and ballot access across the country.",
+     "source": "NPR",
+     "t": 1795946400000
+    },
+    {
+     "title": "Spaniards vote in general election with PM Sanchez in tight race",
+     "link": "https://www.bbc.co.uk/news/articles/cxvg29m9393do?at_medium=RSS&at_campaign=rss",
+     "summary": "The prime minister called a snap election after MPs rejected planned changes to the country's housing laws.",
+     "source": "BBC News",
+     "t": 1795939468000
+    },
+    {
+     "title": "Newborn baby who lost mum to Ebola survives disease",
+     "link": "https://news.sky.com/story/newborn-baby-who-lost-mum-to-ebola-survives-disease-13617858",
+     "summary": "A newborn baby who was diagnosed with Ebola and whose mother died from the virus has survived - with healthcare workers now trying to track down his family.",
+     "source": "Sky News",
+     "t": 1795927680000
+    },
+    {
+     "title": "Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty",
+     "link": "https://www.bbc.co.uk/news/articles/c58j4mw1ndwyo?at_medium=RSS&at_campaign=rss",
+     "summary": "But the ruling DPP, a party which Beijing views as separatists, won in other areas considered strongholds for the opposition.",
+     "source": "BBC News",
+     "t": 1795918651000
+    },
+    {
+     "title": "'They just kept killing': Ex-president's murder trial to re-open memories of violent drug war",
+     "link": "https://www.bbc.co.uk/news/articles/cqlym41jnezgo?at_medium=RSS&at_campaign=rss",
+     "summary": "It offers thousands of victims of Rodrigo Duterte's anti-drug campaign the accountability denied since the killings began.",
+     "source": "BBC News",
+     "t": 1795907695000
+    },
+    {
+     "title": "Netanyahu holds talks with rival after offer to relinquish power temporarily",
+     "link": "https://news.sky.com/story/netanyahu-offers-to-step-down-and-let-eisenkot-rule-first-13617758",
+     "summary": "Israeli Prime Minister Benjamin Netanyahu has held talks with his rival Gadi Eisenkot after offering to temporarily relinquish power in a unity government.",
+     "source": "Sky News",
+     "t": 1795889460000
+    }
+   ],
+   "politics": [
+    {
+     "title": "In search of ‘Mormon Talarico’: Utah Dems hunt for their 2028 Senate candidate",
+     "link": "https://www.politico.com/news/2026/11/29/utah-democrats-challenge-mike-lee-2028-01183565",
+     "summary": "This year’s blue wave gives Democrats in the ruby-red state hope they can oust a Trump ally. They already have ideas of who to recruit.",
+     "source": "Politico",
+     "t": 1795960800000
+    },
+    {
+     "title": "Downing Street shelves plans to strip Lord Mandelson of his peerage",
+     "link": "https://www.bbc.co.uk/news/articles/cmqj5envp778o?at_medium=RSS&at_campaign=rss",
+     "summary": "The move comes despite a pledge from ex-prime minister Sir Keir Starmer to strip the peer of his title",
+     "source": "BBC News",
+     "t": 1795960168000
+    },
+    {
+     "title": "Education secretary says curriculum shake-up will help teenagers 'find their passion'",
+     "link": "https://www.bbc.co.uk/news/articles/ckp80j72nry5o?at_medium=RSS&at_campaign=rss",
+     "summary": "The revamp means teenagers can choose creative or technical options and drop some humanities subjects.",
+     "source": "BBC News",
+     "t": 1795959516000
+    },
+    {
+     "title": "Politics chat: Is a new era of bipartisanship dawning in Congress?",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6053857/politics-chat-is-a-new-era-of-bipartisanship-dawning-in-congress",
+     "summary": "Nvidia's CEO Jensen Huang faces tough questions from lawmakers this week. And will some Republicans back Democrats who want to blunt President Trump's tariffs?",
+     "source": "NPR",
+     "t": 1795957578000
+    },
+    {
+     "title": "Netflix users 'will have to pay BBC licence fee even if they don't watch its shows'",
+     "link": "https://news.sky.com/story/streaming-service-users-will-have-to-pay-bbc-licence-fee-even-if-they-dont-watch-its-programmes-report-13617895",
+     "summary": "The education secretary has told Sky News that the BBC needs to be \"future-proofed\" amid reports viewers of some streaming services will have to pay the licence fee -…",
+     "source": "Sky News",
+     "t": 1795946520000
+    },
+    {
+     "title": "5 ways states could expand voting access after Democrats' election gains",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6047662/state-voting-changes-democrats",
+     "summary": "Democratic wins in states like Arizona, Pennsylvania and Wisconsin could usher in efforts to expand voting rights and ballot access across the country.",
+     "source": "NPR",
+     "t": 1795946400000
+    },
+    {
+     "title": "Spaniards vote in contentious election that could see far-right gains",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6054116/spain-vote-election-far-right-gains-sanchez",
+     "summary": "Embattled left-wing Prime Minister Pedro Sánchez is fighting for his political survival.",
+     "source": "NPR",
+     "t": 1795945096000
+    },
+    {
+     "title": "Week in Politics: Trump's Thanksgiving messaging; Congress' pre-holiday to-do list",
+     "link": "https://www.npr.org/2026/11/28/nx-s1-6052169/week-in-politics-trumps-thanksgiving-messaging-congress-pre-holiday-to-do-list",
+     "summary": "We look at President Trump's messaging over Thanksgiving, as well as what Congress can get done before the holidays.",
+     "source": "NPR",
+     "t": 1795869564000
+    },
+    {
+     "title": "Rayner summons housebuilding bosses for cladding remediation talks",
+     "link": "https://news.sky.com/story/rayner-summons-housebuilding-bosses-for-cladding-remediation-talks-13617436",
+     "summary": "Angela Rayner, the housing secretary, has summoned some of Britain’s top housebuilding executives to discuss the progress of their cladding remediation programmes.",
+     "source": "Sky News",
+     "t": 1795861680000
+    },
+    {
+     "title": "Millions lose access to benefits and pensions services after 'cyber incident'",
+     "link": "https://www.bbc.co.uk/news/articles/c8wy5p6pv2e2o?at_medium=RSS&at_campaign=rss",
+     "summary": "The Department for Work and Pensions says some of its services were taken offline as a precaution.",
+     "source": "BBC News",
+     "t": 1795812164000
+    },
+    {
+     "title": "Tory candidates must sign pledge to scrap net-zero targets, says Badenoch",
+     "link": "https://www.bbc.co.uk/news/articles/cmwy95295835o?at_medium=RSS&at_campaign=rss",
+     "summary": "The Tory leader says her \"candidates covenant\" would build trust in the party, but some ex-MPs have criticised the move.",
+     "source": "BBC News",
+     "t": 1795797742000
+    },
+    {
+     "title": "The nation’s cartoonists on the week in politics",
+     "link": "https://www.politico.com/gallery/2026/11/27/the-nations-cartoonists-on-the-week-in-politics-01184228",
+     "summary": "Every week political cartoonists throughout the country and across the political spectrum apply their ink-stained skills to capture the foibles, memes, hypocrisies and…",
+     "source": "Politico",
+     "t": 1795773600000
+    },
+    {
+     "title": "Cenk Uygur goes all in on Ro Khanna for 2028",
+     "link": "https://www.politico.com/news/2026/11/26/cenk-uygur-goes-all-in-on-ro-khanna-for-2028-01184321",
+     "summary": "Khanna got a \"Cenksgiving\" surprise on Hasan Piker's stream.",
+     "source": "Politico",
+     "t": 1795737600000
+    }
+   ],
+   "business": [
+    {
+     "title": "What's behind the recent stock market swings, and what's coming next?",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6054115/whats-behind-the-recent-stock-market-swings-and-whats-coming-next",
+     "summary": "NPR's Emily Feng speaks with Joseph Adinolfi of Marketwatch about the recent ups and downs in the stock market and what could be ahead for investors.",
+     "source": "NPR",
+     "t": 1795959077000
+    },
+    {
+     "title": "Thriftmas: Holiday shoppers are choosing second-hand stores to save money this year",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6054130/thriftmas-holiday-shoppers-are-choosing-second-hand-stores-to-save-money-this-year",
+     "summary": "Many shoppers are bucking high prices this holiday season by shopping at thrift stores. NPR's Emily Feng visits Fia Thomas's thrift store in Washington, D.C. with Post…",
+     "source": "NPR",
+     "t": 1795959075000
+    },
+    {
+     "title": "Why the US government is increasingly acquiring stakes in private companies",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6054064/why-the-us-government-is-increasingly-acquiring-stakes-in-private-companies",
+     "summary": "NPR's Emily Feng talks with Scott Lincicome of the Cato Institute about the US government's growing number of deals to acquire ownership stakes in private companies.",
+     "source": "NPR",
+     "t": 1795959069000
+    },
+    {
+     "title": "Netflix's gaming strategy is maturing. Will it pay off?",
+     "link": "https://www.cnbc.com/2026/11/29/netflix-gaming-strategy.html",
+     "summary": "Netflix has narrowed its gaming push to four areas as it seeks stronger engagement, retention and a clearer payoff from games.",
+     "source": "CNBC",
+     "t": 1795957201000
+    },
+    {
+     "title": "Harsh winter in Europe could drive energy prices 'even higher', agency boss warns",
+     "link": "https://www.bbc.co.uk/news/articles/cm3vgznnkdqdo?at_medium=RSS&at_campaign=rss",
+     "summary": "The International Energy Agency's Dr Fatih Birol say it is \"impossible\" to imagine the energy system will return to how it was pre-war.",
+     "source": "BBC News",
+     "t": 1795942460000
+    },
+    {
+     "title": "Federal regulators close United Fidelity in biggest U.S. bank closure since 2024",
+     "link": "https://www.npr.org/2026/11/28/nx-s1-6056410/united-fidelity-bank-failure-first-citizens",
+     "summary": "United Fidelity Bank is the seventh U.S. bank to fail this year, according to the FDIC.",
+     "source": "NPR",
+     "t": 1795917799000
+    },
+    {
+     "title": "Rayner summons housebuilding bosses for cladding remediation talks",
+     "link": "https://news.sky.com/story/rayner-summons-housebuilding-bosses-for-cladding-remediation-talks-13617436",
+     "summary": "Angela Rayner, the housing secretary, has summoned some of Britain’s top housebuilding executives to discuss the progress of their cladding remediation programmes.",
+     "source": "Sky News",
+     "t": 1795861680000
+    },
+    {
+     "title": "HMV saviour Putman plots bid for high street chain TG Jones",
+     "link": "https://news.sky.com/story/hmv-saviour-putman-plots-bid-for-high-street-chain-tg-jones-13617400",
+     "summary": "The Canadian businessman who rescued HMV seven years ago is plotting a takeover of the high street chain which traded under the WH Smith name for more than 200 years.",
+     "source": "Sky News",
+     "t": 1795848120000
+    },
+    {
+     "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
+     "link": "https://www.cnbc.com/2026/11/27/black-friday-2026-inflation-value-deals.html",
+     "summary": "Even as consumers face macroeconomic headwinds, retailers are expecting robust holiday spending through Black Friday and beyond.",
+     "source": "CNBC",
+     "t": 1795816857000
+    },
+    {
+     "title": "Poundland boss urges staff to feel pride in turnaround efforts",
+     "link": "https://news.sky.com/story/poundland-boss-urges-staff-to-feel-pride-in-turnaround-efforts-13617201",
+     "summary": "Poundland's boss has told staff to feel proud of their efforts to revitalise the discount retailer despite its collapse into administration earlier this week.",
+     "source": "Sky News",
+     "t": 1795785720000
+    },
+    {
+     "title": "Centrica warns on jobs after government snubs Rough gas storage deal",
+     "link": "https://news.sky.com/story/centrica-warns-on-jobs-after-government-snubs-rough-gas-storage-deal-13617109",
+     "summary": "The FTSE-100 utility Centrica has warned that hundreds of jobs at its Rough gas storage facility off the Yorkshire coast are at risk and claimed that ministers had…",
+     "source": "Sky News",
+     "t": 1795770780000
+    },
+    {
+     "title": "From £250 job to £9,000 bill: Inside the rogue trader networks scamming customers at scale",
+     "link": "https://www.bbc.co.uk/news/articles/c65yme31k7m2o?at_medium=RSS&at_campaign=rss",
+     "summary": "Networks of plumbers and electricians are scamming people on a large scale, the BBC reveals.",
+     "source": "BBC News",
+     "t": 1795741129000
+    },
+    {
+     "title": "UK to pay 'participation' fee to deliver EU deals",
+     "link": "https://www.bbc.co.uk/news/articles/ck2057x387ego?at_medium=RSS&at_campaign=rss",
+     "summary": "Details of the contribution towards EU running costs have been revealed in new legal documents.",
+     "source": "BBC News",
+     "t": 1795735032000
+    },
+    {
+     "title": "Faisal Islam: Why Trump's new tariffs are less of a threat",
+     "link": "https://www.bbc.co.uk/news/articles/c6r7g4e3yep1o?at_medium=RSS&at_campaign=rss",
+     "summary": "Other countries have rerouted trade in response to his first tariff salvo, now they are looking beyond Trump's tenure.",
+     "source": "BBC News",
+     "t": 1795722958000
+    }
+   ],
+   "world": [
+    {
+     "title": "Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty",
+     "link": "https://www.bbc.co.uk/news/articles/c58j4mw1ndwyo?at_medium=RSS&at_campaign=rss",
+     "summary": "But the ruling DPP, a party which Beijing views as separatists, won in other areas considered strongholds for the opposition.",
+     "source": "BBC News",
+     "t": 1795918651000
+    },
+    {
+     "title": "Can Kenya's rising political star turn popularity into a presidential bid?",
+     "link": "https://www.bbc.co.uk/news/articles/cj20v5wg3ezno?at_medium=RSS&at_campaign=rss",
+     "summary": "The 44-year-old politician has gained a youthful following for his fierce criticism of President William Ruto.",
+     "source": "BBC News",
+     "t": 1795913881000
+    },
+    {
+     "title": "'They just kept killing': Ex-president Duterte's murder trial re-opens memories of his violent drug war",
+     "link": "https://www.bbc.co.uk/news/articles/cqlym41jnezgo?at_medium=RSS&at_campaign=rss",
+     "summary": "It offers thousands of victims of Rodrigo Duterte's anti-drug campaign the accountability denied since the killings began.",
+     "source": "BBC News",
+     "t": 1795907695000
+    },
+    {
+     "title": "Costa Rica bars UN Special Rapporteur from entering country for award",
+     "link": "https://www.bbc.co.uk/news/articles/c6wy4wkkd97no?at_medium=RSS&at_campaign=rss",
+     "summary": "Francesca Albanese, an outspoken critic of Israel's conduct in Gaza, was set to receive an honorary university doctorate, but was stopped at the airport.",
+     "source": "BBC News",
+     "t": 1795899471000
+    },
+    {
+     "title": "Dozens killed in Myanmar military strikes on wedding venue and school",
+     "link": "https://www.bbc.co.uk/news/articles/cm752q30q5leo?at_medium=RSS&at_campaign=rss",
+     "summary": "Air strikes by Myanmar's military government have killed dozens of civilians across the South East Asian nation in recent days.",
+     "source": "BBC News",
+     "t": 1795884800000
+    },
+    {
+     "title": "Eight killed in Peruvian military helicopter crash",
+     "link": "https://www.bbc.co.uk/news/articles/cwp9d85mlp88o?at_medium=RSS&at_campaign=rss",
+     "summary": "The pilot was the sole survivor of the crash during a rescue mission in a remote area known for drug trafficking.",
+     "source": "BBC News",
+     "t": 1795839556000
+    },
+    {
+     "title": "Nigeria's acting legend who was loved across Africa and beyond",
+     "link": "https://www.bbc.co.uk/news/articles/cm3vg3lkrk03o?at_medium=RSS&at_campaign=rss",
+     "summary": "Before becoming a household name in the Nigerian film industry, Edochie built a career in broadcasting.",
+     "source": "BBC News",
+     "t": 1795828835000
+    },
+    {
+     "title": "Behind China's spectacular rise, voices who defied it say they are being drowned out",
+     "link": "https://www.bbc.co.uk/news/articles/cme3d4y094x7o?at_medium=RSS&at_campaign=rss",
+     "summary": "China's immense clout now also has the flex of soft power. Critics and dissidents say their voices are being drowned out.",
+     "source": "BBC News",
+     "t": 1795820555000
+    },
+    {
+     "title": "New satellite data shows how fast some African cities are sinking",
+     "link": "https://www.bbc.co.uk/news/articles/cq074p95z4llo?at_medium=RSS&at_campaign=rss",
+     "summary": "Cities including Lagos and Alexandria are sinking faster than previously thought, a new study shows.",
+     "source": "BBC News",
+     "t": 1795806198000
+    },
+    {
+     "title": "Kenyan doomsday cult leader convicted over further 123 deaths",
+     "link": "https://www.bbc.co.uk/news/articles/cmy49de4xx1zo?at_medium=RSS&at_campaign=rss",
+     "summary": "Paul Mackenzie is found guilty of killing his followers, weeks after being jailed for the mass murder of children.",
+     "source": "BBC News",
+     "t": 1795799971000
+    },
+    {
+     "title": "Brazil pushes back on Macron calling its meat 'doped'",
+     "link": "https://www.bbc.co.uk/news/articles/c6rrg28npvzeo?at_medium=RSS&at_campaign=rss",
+     "summary": "France's president made the comment while speaking to French farming representatives, months after the EU banned Brazil beef and poultry products.",
+     "source": "BBC News",
+     "t": 1795794855000
+    },
+    {
+     "title": "Inside Saudi Arabia, Houthi attacks test kingdom's image of security",
+     "link": "https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss",
+     "summary": "Despite the strikes, markets and restaurants in Riyadh remain busy as residents express trust in the government to protect them.",
+     "source": "BBC News",
+     "t": 1795759491000
+    },
+    {
+     "title": "Two Italians killed in strike in Kuwait, as Iran denies responsibility",
+     "link": "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o?at_medium=RSS&at_campaign=rss",
+     "summary": "The pair were technicians for German company Rheinmetall, according to Italy's foreign ministry.",
+     "source": "BBC News",
+     "t": 1795727873000
+    }
+   ],
+   "sports": [
+    {
+     "title": "Liverpool held by Everton in lively derby as Szoboszlai scores stunner",
+     "link": "https://www.skysports.com/football/everton-vs-liverpool/report/559557",
+     "summary": "Liverpool had their recent winning momentum halted by rivals Everton in a lively 1-1 draw at the Hill Dickinson Stadium.",
+     "source": "Sky Sports",
+     "t": 1795961700000
+    },
+    {
+     "title": "Who had a game to forget? - player ratings for Everton v Liverpool",
+     "link": "https://www.bbc.co.uk/sport/football/articles/cv62pzkpdklgo?at_medium=RSS&at_campaign=rss",
+     "summary": "How Everton and Liverpool's players rated in their Premier League match",
+     "source": "BBC Sport",
+     "t": 1795960430000
+    },
+    {
+     "title": "Swansea thrash Cardiff in South Wales derby",
+     "link": "https://www.skysports.com/football/swansea-city-vs-cardiff-city/report/560710",
+     "summary": "Swansea claimed the South Wales derby bragging rights with a 3-0 win over Cardiff to return to the Championship play-off places.",
+     "source": "Sky Sports",
+     "t": 1795960200000
+    },
+    {
+     "title": "England hold nerve to seal T20 series victory",
+     "link": "https://www.bbc.co.uk/sport/cricket/articles/c8752qglyp5xo?at_medium=RSS&at_campaign=rss",
+     "summary": "Henry Crocombe holds his nerve at the death as England beat Australia by seven runs in a thrilling fourth T20 international to clinch the series 3-1 with one match to…",
+     "source": "BBC Sport",
+     "t": 1795956506000
+    },
+    {
+     "title": "Crocombe delivers England series win as Marsh ton in vain for Australia",
+     "link": "https://www.skysports.com/cricket/news/12040/13617898/england-clinch-t20-series-win-vs-australia-mitch-marsh-hundred-in-vain-for-hosts-as-henry-crocombe-delivers-decisive-blow",
+     "summary": "England clinched a series win over Australia courtesy of a thrilling seven-run victory in the fourth T20I in Sydney, despite a magnificent hundred from Australia captain…",
+     "source": "Sky Sports",
+     "t": 1795947600000
+    },
+    {
+     "title": "Marsh's 'piano playing' comes in losing cause as Australia beaten again",
+     "link": "https://www.skysports.com/cricket/live-blog/12040/13617441/australia-vs-england-fourth-t20-live-latest-cricket-score-and-updates-from-the-sydney-cricket-ground-as-harry-brooks-side-target-series-win",
+     "summary": "",
+     "source": "Sky Sports",
+     "t": 1795938900000
+    },
+    {
+     "title": "Arsenal v Man City: The title showdown that probably doesn't matter",
+     "link": "https://www.bbc.co.uk/sport/football/articles/ck9q8yj9893do?at_medium=RSS&at_campaign=rss",
+     "summary": "Arsenal and Manchester City face each other in a title showdown which may end up being meaningless.",
+     "source": "BBC Sport",
+     "t": 1795933557000
+    },
+    {
+     "title": "Pochettino's Man Utd in crisis after Brentford battering",
+     "link": "https://www.bbc.co.uk/sport/football/videos/ckj05yl2lzgmo?at_medium=RSS&at_campaign=rss",
+     "summary": "Manchester United lose back-to-back league games by four goals after being thumped by Brentford in Mauricio Pochettino's first Premier League game in charge at Old…",
+     "source": "BBC Sport",
+     "t": 1795896015000
+    }
+   ],
+   "entertainment": [
+    {
+     "title": "Jed Mercurio discusses his new Netflix show 'Trinity'",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6032581/jed-mercurio-discusses-his-new-netflix-show-trinity",
+     "summary": "In the new Netflix thriller, \"Trinity\", a top-secret program threatens global security. NPR's Emily Feng talks to the show's creator, Jed Mercurio, who also created…",
+     "source": "NPR",
+     "t": 1795959063000
+    },
+    {
+     "title": "Sunday Puzzle: Take two",
+     "link": "https://www.npr.org/2026/11/29/g-s1-155701/sunday-puzzle-take-two",
+     "summary": "NPR's Emily Feng plays the puzzle along with Weekend Edition Puzzlemaster Will Shortz and WUNC listener Danny Erickson.",
+     "source": "NPR",
+     "t": 1795957200000
+    },
+    {
+     "title": "'Horizontal Crocodile' is a kids' book that is loooong on both jokes and heart",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-5907875/picture-this-horizontal-crocodile-scott-rothman-brian-won",
+     "summary": "Author Scott Rothman and illustrator Brian Won had so much fun working on their first picture book that they wanted to do it again! \"Horizontal Crocodile\" is their new…",
+     "source": "NPR",
+     "t": 1795953600000
+    },
+    {
+     "title": "India’s IFFI and WAVES Film Bazaar Takeaways: Ashutosh Gowariker’s First Edition, Myth-Powered Winners and a 20-Year-Old Market in a New Home",
+     "link": "https://variety.com/2026/film/markets-festivals/iffi-waves-film-bazaar-takeaways-gowariker-ramayana-kantara-1236960340/",
+     "summary": "The 57th International Film Festival of India (IFFI) closed in Goa on Nov. 28, four days after its market, WAVES Film Bazaar, wrapped its 20th edition. Ashutosh…",
+     "source": "Variety",
+     "t": 1795951281000
+    },
+    {
+     "title": "Huw Edwards says he sometimes regrets pleading guilty to making indecent images of children",
+     "link": "https://www.bbc.co.uk/news/articles/crp3evzxy71lo?at_medium=RSS&at_campaign=rss",
+     "summary": "The disgraced former newsreader denies his Observer interview is part of a campaign to rehab his image.",
+     "source": "BBC News",
+     "t": 1795950022000
+    },
+    {
+     "title": "The Beach Boys co-founder Mike Love dies aged 85",
+     "link": "https://www.bbc.co.uk/news/articles/cw0k6n23453jo?at_medium=RSS&at_campaign=rss",
+     "summary": "He was known for the American band's hits including California Girls, Good Vibrations and I Get Around.",
+     "source": "BBC News",
+     "t": 1795949434000
+    },
+    {
+     "title": "‘Jumbo’ Studio Founder Angga Dwimas Sasongko Warns of ‘Very Bad Signal’ as Indonesian Film Stocks Trail 38% Market Slide: ‘There Is No Silver Bullet’",
+     "link": "https://variety.com/2026/film/markets-festivals/jumbo-studio-angga-dwimas-sasongko-warns-indonesian-film-slump-1236960337/",
+     "summary": "Indonesia’s film industry is flashing warning signs, according to Angga Dwimas Sasongko, founder of Visinema, the studio behind 10 million-admission animated hit “Jumbo.”…",
+     "source": "Variety",
+     "t": 1795947518000
+    },
+    {
+     "title": "Fund Indonesian Films as Portfolios, Not One by One, Former Trade Minister Tom Lembong Tells JAFF Market",
+     "link": "https://variety.com/2026/film/markets-festivals/fund-indonesian-films-portfolios-tom-lembong-jaff-market-1236960329/",
+     "summary": "Indonesian films should be financed as portfolios rather than one project at a time, former trade minister Tom Lembong told a JAFF Market panel on what it takes to draw…",
+     "source": "Variety",
+     "t": 1795946479000
+    },
+    {
+     "title": "Inside the Smithsonian's oldest (and newest) museum",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-5999509/inside-the-smithsonians-oldest-and-newest-museum",
+     "summary": "We take a tour of the Smithsonian's Arts and Industries Building — its oldest museum building, which will soon house its newest museum, the National Museum of the…",
+     "source": "NPR",
+     "t": 1795946400000
+    },
+    {
+     "title": "Yosep Anggi Noen’s ‘Tiket Satu Arah,’ Anggita Puri’s ‘Satu per Satu’ Are First Films for Indonesia’s Sinerona",
+     "link": "https://variety.com/2026/film/markets-festivals/yosep-anggi-noen-tiket-satu-arah-sinerona-slate-1236960325/",
+     "summary": "Yosep Anggi Noen’s “Tiket Satu Arah,” about people who move to Jakarta to make a living, and Anggita Puri’s “Satu per Satu,” about a teenage girl’s recovery from trauma…",
+     "source": "Variety",
+     "t": 1795942863000
+    },
+    {
+     "title": "'No present quite like a book,' says Queen Camilla in open letter to nation",
+     "link": "https://www.bbc.co.uk/news/articles/cqm25dee40zxo?at_medium=RSS&at_campaign=rss",
+     "summary": "The Queen shares an open letter warning that children are \"missing out on the joy and magic\" of reading.",
+     "source": "BBC News",
+     "t": 1795903394000
+    },
+    {
+     "title": "Carly Rae Jepsen's viral hit proves what fans knew all along",
+     "link": "https://www.bbc.co.uk/news/articles/cq3dgp88p744o?at_medium=RSS&at_campaign=rss",
+     "summary": "The Call Me Maybe star returns to the UK Top 40 as her single Run Away With Me gets a GTA VI boost.",
+     "source": "BBC News",
+     "t": 1795835016000
+    }
+   ],
+   "tech": [
+    {
+     "title": "The tech blogger’s portable espresso grinder of choice is on sale",
+     "link": "https://www.theverge.com/gadgets/1045326/outin-fino-portable-espresso-grinder-cyber-monday-2026",
+     "summary": "After more than a decade of covering tech events fueled by crappy hotel coffee, last year I finally said “Enough of this.” I seriously considered shipping a whole…",
+     "source": "The Verge",
+     "t": 1795961700000
+    },
+    {
+     "title": "GTA VI’s Instagram clone is a time waster that’s worth your time",
+     "link": "https://www.theverge.com/games/1043287/gta-6-instagram-snapmatic-doomscrolling-memes-quests",
+     "summary": "I don't like Instagram. I haven't used my main account in years, and my friends know to text me their cute pet photos directly so I'll actually see them. I watch the…",
+     "source": "The Verge",
+     "t": 1795960800000
+    },
+    {
+     "title": "The AO3 outage that threw the fanfic world into chaos",
+     "link": "https://www.theverge.com/column/1042107/ao3-outage-fanfic",
+     "summary": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on internet culture, follow Stevie Bonifield. The Stepback…",
+     "source": "The Verge",
+     "t": 1795957200000
+    },
+    {
+     "title": "The best Cyber Monday deals you can already shop",
+     "link": "https://www.theverge.com/gadgets/1045423/best-early-cyber-monday-2026-deals-tech-gadgets-gift-ideas",
+     "summary": "Cyber Monday is just around the corner, giving you one last chance to save big on our favorite goods and gear before the holidays. We’ve been monitoring the deal…",
+     "source": "The Verge",
+     "t": 1795954888000
+    },
+    {
+     "title": "Iran reportedly used Starlink in military operations against U.S.",
+     "link": "https://techcrunch.com/2026/11/28/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
+     "summary": "Sounds like SpaceX CEO Elon Musk was not happy when he found out.",
+     "source": "TechCrunch",
+     "t": 1795904881000
+    },
+    {
+     "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+     "link": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+     "summary": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
+     "source": "TechCrunch",
+     "t": 1795898700000
+    },
+    {
+     "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+     "link": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+     "summary": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
+     "source": "TechCrunch",
+     "t": 1795888007000
+    },
+    {
+     "title": "This new sports app is designed specifically for women’s sports",
+     "link": "https://techcrunch.com/2026/11/28/this-new-sports-app-is-designed-specifically-for-womens-sports/",
+     "summary": "A new sports app is looking to change the way fans engage with women’s sports — without real-money gambling.",
+     "source": "TechCrunch",
+     "t": 1795884219000
+    },
+    {
+     "title": "Pensions and benefits services still down after 'cyber incident'",
+     "link": "https://www.bbc.co.uk/news/articles/cm1wrgqyq4d8o?at_medium=RSS&at_campaign=rss",
+     "summary": "The UK's former chief technology officer says the Department for Work and Pensions may have been hit by hackers, but the government has not confirmed that.",
+     "source": "BBC News",
+     "t": 1795881669000
+    },
+    {
+     "title": "2026 Kindle Paperwhite review: Page-turn buttons are back, for a price",
+     "link": "https://arstechnica.com/gadgets/2026/11/2026-kindle-paperwhite-review-page-turn-buttons-are-back-for-a-price/",
+     "summary": "Kindles are getting costlier faster than they're getting better.",
+     "source": "Ars Technica",
+     "t": 1795867220000
+    },
+    {
+     "title": "OpenAI counter-sues Apple over alleged theft of trade secrets",
+     "link": "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss",
+     "summary": "The ChatGPT-maker alleges that tech giant Apple stole trade secrets through a former employee.",
+     "source": "BBC News",
+     "t": 1795865734000
+    },
+    {
+     "title": "How gamers are using AI and leaked files to clone Grand Theft Auto 6",
+     "link": "https://www.bbc.co.uk/news/articles/c64gn8pe5eeqo?at_medium=RSS&at_campaign=rss",
+     "summary": "With an official PC version potentially still months away, fans are getting impatient.",
+     "source": "BBC News",
+     "t": 1795829450000
+    },
+    {
+     "title": "The best Black Friday deals Ars could find",
+     "link": "https://arstechnica.com/shopping/2026/11/the-best-black-friday-deals-ars-could-find/",
+     "summary": "Perhaps some commerce, to help all the Turkey Day leftovers go down easier?",
+     "source": "Ars Technica",
+     "t": 1795799137000
+    },
+    {
+     "title": "Intel faced a choice: Give Trump 10% or face the consequences",
+     "link": "https://arstechnica.com/tech-policy/2026/11/intel-faced-a-choice-give-trump-10-or-face-the-consequences/",
+     "summary": "Intel faced pressure to surrender a 10% stake to unlock billions in promised grants.",
+     "source": "Ars Technica",
+     "t": 1795781101000
+    }
+   ]
   }
- ],
- "politics": [
-  {
-   "title": "Atiku Slams Shettima, Says VP Cannot Defend Tinubu’s Record",
-   "link": "https://leadership.ng/atiku-slams-shettima-says-vp-cannot-defend-tinubus-record/",
-   "summary": "Former Vice President Atiku Abubakar has criticised Vice President Kashim Shettima over his recent remarks, accusing him of failing to defend the performance of the…",
-   "source": "Leadership",
-   "t": 1795949156000
-  },
-  {
-   "title": "2027 Election: SDP Unveils Plan To Unite Opposition, Projects Adebayo-Bugaje Ticket",
-   "link": "https://leadership.ng/2027-election-sdp-unveils-plan-to-unite-opposition-projects-adebayo-bugaje-ticket/",
-   "summary": "The Social Democratic Party (SDP) has unveiled plans to unite opposition parties under a Coalition for Democracy ahead of the 2027 general elections, as its National…",
-   "source": "Leadership",
-   "t": 1795948524000
-  },
-  {
-   "title": "2027: 'Church must stop drama' - Amadi on Paul Enenche's recognition of Peter Obi, Makinde, Melaye",
-   "link": "https://dailypost.ng/2026/11/29/2027-church-must-stop-drama-theatrics-amadi-on-paul-enenches-recognition-of-peter-obi-makinde-melaye-on-dunamis-alter/",
-   "summary": "The Director of the Abuja School of Social and Political Thought, Sam Amadi, has charged the church in Nigeria to support the right presidential candidate and stop…",
-   "source": "Daily Post",
-   "t": 1795947223000
-  },
-  {
-   "title": "Ebonyi PDP women condemn First Lady’s outburst against Odii, challenge her to debate",
-   "link": "https://dailypost.ng/2026/11/29/2027-pdp-women-wing-condemns-ebonyi-first-ladys-outburst-against-partys-guber-candidateodii/",
-   "summary": "The Directorate of Women Mobilisation of the Peoples Democratic Party, PDP, 2027 governorship campaign council, has condemned the alleged public outburst of Ebonyi State…",
-   "source": "Daily Post",
-   "t": 1795945401000
-  },
-  {
-   "title": "Tension in Imo as Wike's PDP Rainbow Coalition campaign venue set ablaze [Video]",
-   "link": "https://dailypost.ng/2026/11/29/breaking-tension-in-imo-as-wikes-pdp-rainbow-coalition-campaign-venue-set-ablaze-video/",
-   "summary": "Political tension has reportedly heightened in Imo State after the venue scheduled for the launch of the Peoples Democratic Party, PDP, Rainbow Coalition was allegedly…",
-   "source": "Daily Post",
-   "t": 1795945158000
-  },
-  {
-   "title": "Drama As Pastor Enenche Stops Akume From Campaigning For Tinubu During Church Service",
-   "link": "https://leadership.ng/drama-as-pastor-enenche-stops-akume-from-campaigning-for-tinubu-in-church/",
-   "summary": "Pastor Paul Enenche, Senior Pastor of Dunamis International Gospel Centre, has reportedly stopped the Secretary to the Government of the Federation (SGF), Senator George…",
-   "source": "Leadership",
-   "t": 1795945108000
-  },
-  {
-   "title": "Your children will soon eat from stew of wickedness you are cooking - Sowore blasts Akande",
-   "link": "https://dailypost.ng/2026/11/29/your-children-will-soon-eat-from-the-stew-of-wickedness-you-are-cooking-sowore-blasts-akande/",
-   "summary": "The presidential candidate of the African Action Congress, AAC, Omoyele Sowore, has fired back at former Osun State Governor, Bisi Akande, over his dismissal of…",
-   "source": "Daily Post",
-   "t": 1795944365000
-  },
-  {
-   "title": "From NDC to APC, ADC, SDP: 7 major defections rocking Obi’s party",
-   "link": "https://www.vanguardngr.com/2026/11/from-ndc-to-apc-adc-sdp-7-major-defections-rocking-obis-party/",
-   "summary": "Some defectors have cited internal disagreements, while others have announced their decisions to join rival parties alongside their supporters.",
-   "source": "Vanguard",
-   "t": 1795938696000
-  },
-  {
-   "title": "INEC Holds Mock Election Amid Low Turnout, BVAS Glitches, Presidential Campaigns Intensify",
-   "link": "https://leadership.ng/inec-holds-mock-election-amid-low-turnout-bvas-glitches-presidential-campaigns-intensify/",
-   "summary": "The Independent National Electoral Commission (INEC) on Saturday conducted a nationwide accreditation exercise across selected polling units in the 36 states and the…",
-   "source": "Leadership",
-   "t": 1795933626000
-  },
-  {
-   "title": "Nigerians have made up their minds to vote against APC in 2027 — Gbenga Hashim",
-   "link": "https://www.vanguardngr.com/2026/11/nigerians-have-made-up-their-minds-to-vote-against-apc-in-2027-gbenga-hashim/",
-   "summary": "Presidential candidate of the Accord Party, Dr. Gbenga Olawepo-Hashim, has declared that Nigerians have made up their minds to vote against the ruling All Progressives…",
-   "source": "Vanguard",
-   "t": 1795932900000
-  },
-  {
-   "title": "INEC mock polls record large turnouts in Edo, Osun, Nasarawa; ‘We’re satisfied’ – INEC",
-   "link": "https://www.vanguardngr.com/2026/11/inec-mock-polls-record-large-turnout-in-edo-osun-nasarawa-were-satisfied-inec/",
-   "summary": "Facial recognition took about 30 to 40 seconds, after which a dummy ballot is handed to the voter to cast a vote with the process taking about one to two minutes",
-   "source": "Vanguard",
-   "t": 1795890924000
-  },
-  {
-   "title": "2027 Elections: Shettima reduced to Tinubu’s campaign mascot – ADC",
-   "link": "https://www.vanguardngr.com/2026/11/2027-elections-shettima-reduced-to-tinubus-campaign-mascot-says-adc/",
-   "summary": "“For the holder of Nigeria’s second-highest office, his contribution to the decisions shaping ordinary lives has been remarkably hard to see”",
-   "source": "Vanguard",
-   "t": 1795888444000
-  }
- ],
- "nigeria": [
-  {
-   "title": "Nigerian FMCG stocks rally 71.4% as sector begins real growth recovery – SBG Securities",
-   "link": "https://nairametrics.com/2026/11/29/nigerian-fmcg-stocks-rally-71-4-as-sector-begins-real-growth-recovery-sbg-securities/",
-   "summary": "Nigeria’s leading fast-moving consumer goods (FMCG) stocks gained an average 71.4% in naira terms between November 2025 and November 2026, slightly outperforming the…",
-   "source": "Nairametrics",
-   "t": 1795947142000
-  },
-  {
-   "title": "Moniepoint CEO warns AI could displace millions of white-collar workers",
-   "link": "https://nairametrics.com/2026/11/29/moniepoint-ceo-warns-ai-could-displace-millions-of-white-collar-workers/",
-   "summary": "The Chief Executive Officer of Moniepoint, Tosin Eniolorunda, has raised concerns over the potential impact of artificial intelligence (AI) on white-collar employment…",
-   "source": "Nairametrics",
-   "t": 1795946108000
-  },
-  {
-   "title": "EXCLUSIVE: MA’AM Energy, FCCPC ‘clash in court’ over Geregu ‘transaction’ probe",
-   "link": "https://nairametrics.com/2026/11/29/exclusive-maam-energy-fccpc-clash-in-court-over-geregu-transaction-probe/",
-   "summary": "MA’AM Energy Limited and the Federal Competition and Consumer Protection Commission (FCCPC) have filed court processes, arguing over the Commission’s summons and…",
-   "source": "Nairametrics",
-   "t": 1795945064000
-  },
-  {
-   "title": "Why converting crypto to naira remains difficult – MyPadi AI CEO",
-   "link": "https://nairametrics.com/2026/11/29/why-converting-crypto-to-naira-remains-difficult-mypadi-ai-ceo/",
-   "summary": "In this exclusive interview with Nairametrics, Founder and CEO of MyPadi AI, Yakubu Quadri, said closing the gap requires building unified, compliant payment rails that…",
-   "source": "Nairametrics",
-   "t": 1795938048000
-  },
-  {
-   "title": "NPA charges journalists to deepen data-driven reporting in maritime sector",
-   "link": "https://www.premiumtimesng.com/business/business-news/928670-npa-charges-journalists-to-deepen-data-driven-reporting-in-maritime-sector.html",
-   "summary": "NPA urged journalists to consult primary sources, compare data across equivalent periods, provide the baseline behind percentages and give all parties a fair opportunity…",
-   "source": "Premium Times",
-   "t": 1795896758000
-  },
-  {
-   "title": "Tinubu tasks Energy Commission with accelerating Nigeria’s bioenergy industry",
-   "link": "https://www.premiumtimesng.com/business/business-news/928591-tinubu-tasks-energy-commission-with-accelerating-nigerias-bioenergy-industry.html",
-   "summary": "The move is aimed at diversifying the country’s energy sources, reducing dependence on petrol and diesel, lowering energy costs and creating jobs",
-   "source": "Premium Times",
-   "t": 1795871493000
-  },
-  {
-   "title": "CBN targets $1.5bn monthly diaspora dollar inflows",
-   "link": "https://www.vanguardngr.com/2026/11/cbn-targets-1-5bn-monthly-diaspora-dollar-inflows/",
-   "summary": "Vows to deploy external reserves against FX shocks By Babajide Komolafe The Central Bank of Nigeria (CBN) is targeting $1.5 billion monthly diaspora remittance inflows by…",
-   "source": "Vanguard",
-   "t": 1795812032000
-  },
-  {
-   "title": "Naira appreciates to N1,445/$ in parallel market",
-   "link": "https://www.vanguardngr.com/2026/11/naira-appreciates-to-n1445-in-parallel-market-2/",
-   "summary": "By Elizabeth Adegbesan The naira appreciated by N10 against the dollar in the parallel market on Friday, exchanging at N1,445 per dollar, compared with N1,455 on…",
-   "source": "Vanguard",
-   "t": 1795806410000
-  },
-  {
-   "title": "Nigeria must improve production to compete under AfCFTA – Finance Minister",
-   "link": "https://www.premiumtimesng.com/business/business-news/928490-nigeria-must-improve-production-to-compete-under-afcfta-finance-minister.html",
-   "summary": "Mr Oyedele says Nigeria must strengthen production capacity, improve product quality and address financing and infrastructure challenges to benefit from continental trade",
-   "source": "Premium Times",
-   "t": 1795805047000
-  },
-  {
-   "title": "CBN urges banks to expand financing for exporters",
-   "link": "https://www.premiumtimesng.com/business/business-news/928489-cbn-urges-banks-to-expand-financing-for-exporters.html",
-   "summary": "Mr Cardoso says inadequate working capital prevents businesses from fulfilling export orders, expanding production, and competing in international markets.",
-   "source": "Premium Times",
-   "t": 1795804965000
-  },
-  {
-   "title": "FRC launches digital platform for sustainability reporting",
-   "link": "https://www.vanguardngr.com/2026/11/frc-launches-digital-platform-for-sustainability-reporting/",
-   "summary": "By Babajide Komolafe The Financial Reporting Council of Nigeria (FRC) is set to launch a National Digital Sustainability Reporting Platform on Monday as part of efforts…",
-   "source": "Vanguard",
-   "t": 1795763220000
-  },
-  {
-   "title": "Leveraging AfCFTA to enhance export a national task — Oyedele",
-   "link": "https://www.vanguardngr.com/2026/11/leveraging-afcfta-to-enhance-export-a-national-task-oyedele/",
-   "summary": "By Emma Ujah, Abuja Bureau Chief Minister of Finance and Coordinating Minister of the Economy, Mr Taiwo Oyedele, has said that leveraging the African Continental Free…",
-   "source": "Vanguard",
-   "t": 1795761984000
-  }
- ],
- "world": [
-  {
-   "title": "Philippine families seek justice as Duterte’s ICC trial set to open",
-   "link": "https://www.aljazeera.com/news/2026/11/29/philippine-families-seek-justice-as-dutertes-icc-trial-set-to-open?traffic_source=rss",
-   "summary": "Ex-president due in court for first day of trial for crimes against humanity in relation to deadly crackdown on drugs.",
-   "source": "Al Jazeera",
-   "t": 1795947323000
-  },
-  {
-   "title": "Spain elections live: Polls open in country’s snap general election",
-   "link": "https://www.aljazeera.com/news/liveblog/2026/11/29/spain-elections-live-polls-open-in-countrys-snap-general-election?traffic_source=rss",
-   "summary": "Voters across Spain are heading to the polls to decide future of PM Sanchez's government.",
-   "source": "Al Jazeera",
-   "t": 1795945255000
-  },
-  {
-   "title": "Pakistan’s donkey trade to China puts rural livelihoods at risk",
-   "link": "https://www.aljazeera.com/news/2026/11/29/pakistans-donkey-trade-to-china-puts-rural-livelihoods-at-risk?traffic_source=rss",
-   "summary": "As demand for donkey hides and meat grows, Balochistan's poor families struggle to replace the animals they depend on.",
-   "source": "Al Jazeera",
-   "t": 1795945214000
-  },
-  {
-   "title": "Spanish journalist assaulted by Israeli settlers",
-   "link": "https://www.aljazeera.com/video/newsfeed/2026/11/29/spanish-journalist-assaulted-by-israeli-settlers?traffic_source=rss",
-   "summary": "Israeli settlers assaulted Spanish journalist Laura de Chiclana while reporting on settler violence in the West Bank.",
-   "source": "Al Jazeera",
-   "t": 1795945167000
-  },
-  {
-   "title": "Israeli leadership rivals begin talks to break election deadlock",
-   "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
-   "summary": "Caretaker Prime Minister Benjamin Netanyahu and Gadi Eisenkot are meeting after the former proposed a unity government.",
-   "source": "BBC News",
-   "t": 1795943755000
-  },
-  {
-   "title": "Harsh winter in Europe could drive energy prices 'even higher', agency boss warns",
-   "link": "https://www.bbc.co.uk/news/articles/cm3vgznnkdqdo?at_medium=RSS&at_campaign=rss",
-   "summary": "The International Energy Agency's Dr Fatih Birol say it is \"impossible\" to imagine the energy system will return to how it was pre-war.",
-   "source": "BBC News",
-   "t": 1795942460000
-  },
-  {
-   "title": "Spaniards vote in general election with PM Sanchez in tight race",
-   "link": "https://www.bbc.co.uk/news/articles/cxvg29m9393do?at_medium=RSS&at_campaign=rss",
-   "summary": "The prime minister called a snap election after MPs rejected planned changes to the country's housing laws.",
-   "source": "BBC News",
-   "t": 1795939468000
-  },
-  {
-   "title": "Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty",
-   "link": "https://www.bbc.co.uk/news/articles/c58j4mw1ndwyo?at_medium=RSS&at_campaign=rss",
-   "summary": "But the ruling DPP, a party which Beijing views as separatists, won in other areas considered strongholds for the opposition.",
-   "source": "BBC News",
-   "t": 1795918651000
-  },
-  {
-   "title": "'They just kept killing': Ex-president's murder trial to re-open memories of violent drug war",
-   "link": "https://www.bbc.co.uk/news/articles/cqlym41jnezgo?at_medium=RSS&at_campaign=rss",
-   "summary": "It offers thousands of victims of Rodrigo Duterte's anti-drug campaign the accountability denied since the killings began.",
-   "source": "BBC News",
-   "t": 1795907695000
-  },
-  {
-   "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
-   "link": "https://www.cnbc.com/2026/11/27/black-friday-2026-inflation-value-deals.html",
-   "summary": "Even as consumers face macroeconomic headwinds, retailers are expecting robust holiday spending through Black Friday and beyond.",
-   "source": "CNBC",
-   "t": 1795816857000
-  },
-  {
-   "title": "From £250 job to £9,000 bill: Inside the rogue trader networks scamming customers at scale",
-   "link": "https://www.bbc.co.uk/news/articles/c65yme31k7m2o?at_medium=RSS&at_campaign=rss",
-   "summary": "Networks of plumbers and electricians are scamming people on a large scale, the BBC reveals.",
-   "source": "BBC News",
-   "t": 1795741129000
-  },
-  {
-   "title": "UK to pay 'participation' fee to deliver EU deals",
-   "link": "https://www.bbc.co.uk/news/articles/ck2057x387ego?at_medium=RSS&at_campaign=rss",
-   "summary": "Details of the contribution towards EU running costs have been revealed in new legal documents.",
-   "source": "BBC News",
-   "t": 1795735032000
-  },
-  {
-   "title": "Faisal Islam: Why Trump's new tariffs are less of a threat",
-   "link": "https://www.bbc.co.uk/news/articles/c6r7g4e3yep1o?at_medium=RSS&at_campaign=rss",
-   "summary": "Other countries have rerouted trade in response to his first tariff salvo, now they are looking beyond Trump's tenure.",
-   "source": "BBC News",
-   "t": 1795722958000
-  },
-  {
-   "title": "Microdrama apps chase profits as Hollywood moves into short-form, vertical video",
-   "link": "https://www.cnbc.com/2026/11/26/micro-drama-apps-hollywood-vertical-video.html",
-   "summary": "The microdrama category has exploded at a time when traditional forms of media face waning interest and YouTube claims more viewing hours.",
-   "source": "CNBC",
-   "t": 1795717663000
-  }
- ],
- "sports": [
-  {
-   "title": "Mourinho reaches 197 Real Madrid matches, only four coaches ever managed more",
-   "link": "https://dailypost.ng/2026/11/29/mourinho-reaches-197-real-madrid-matches-only-four-coaches-have-ever-managed-more/",
-   "summary": "José Mourinho’s Santiago Bernabéu meeting with Alavés was his 197th match at the Real Madrid helm. It was a milestone that puts him level with Leo Beenhakker as the…",
-   "source": "Daily Post",
-   "t": 1795944476000
-  },
-  {
-   "title": "Preview: Arsenal, Man City set for title showdown in Super Sunday clash",
-   "link": "https://www.vanguardngr.com/2026/11/preview-arsenal-man-city-set-for-title-showdown-in-super-sunday-clash/",
-   "summary": "Arsenal will look to strengthen their Premier League title ambitions and deal a major setback to Manchester City's hopes of reclaiming the crown when both sides clash in…",
-   "source": "Vanguard",
-   "t": 1795936696000
-  },
-  {
-   "title": "Arsenal v Man City: The title showdown that probably doesn't matter",
-   "link": "https://www.bbc.co.uk/sport/football/articles/ck9q8yj9893do?at_medium=RSS&at_campaign=rss",
-   "summary": "Arsenal and Manchester City face each other in a title showdown which may end up being meaningless.",
-   "source": "BBC Sport",
-   "t": 1795933557000
-  },
-  {
-   "title": "Derby day arrives as Liverpool find belief again with Iraola",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cmn4k7vdqx4vo?at_medium=RSS&at_campaign=rss",
-   "summary": "With the attack finally firing and Liverpool looking more solid at the back, Andoni Iraola has got the fans believing again. Just in time for derby day.",
-   "source": "BBC Sport",
-   "t": 1795932503000
-  },
-  {
-   "title": "EPL: Pochettino names who to blame for Man Utd's relegation fight",
-   "link": "https://dailypost.ng/2026/11/29/epl-pochettino-names-who-to-blame-for-man-utds-relegation-fight-3/",
-   "summary": "Manchester United manager, Mauricio Pochettino, has claimed the whole club is to blame for their relegation woes. The Red Devils were thrashed 4-0 by Brentford in the…",
-   "source": "Daily Post",
-   "t": 1795932377000
-  },
-  {
-   "title": "EPL: Arsenal seek to end Man City's title ambitions in Super Sunday clash",
-   "link": "https://dailypost.ng/2026/11/29/epl-arsenal-seek-to-end-man-citys-title-ambitions-in-super-sunday-clash/",
-   "summary": "Arsenal are fully aware of their task against Manchester City this Sunday. If the Gunners take all three points against their Premier League rivals, the title race could…",
-   "source": "Daily Post",
-   "t": 1795932016000
-  },
-  {
-   "title": "2026 African Player of the Year: Ex-Super Eagles star, Idah picks favourite for award",
-   "link": "https://dailypost.ng/2026/11/29/2026-african-player-of-the-year-ex-super-eagles-star-idah-picks-favourite-for-award/",
-   "summary": "Former Super Eagles goalkeeper, Peterside Idah has tipped Morocco international, Achraf Hakimi to win the 2026 CAF Men's Player of the Year award. Hakimi is among the…",
-   "source": "Daily Post",
-   "t": 1795930926000
-  },
-  {
-   "title": "Commonsense Prevailed, by Patrick Omorodion",
-   "link": "https://www.vanguardngr.com/2026/11/commonsense-prevailed-by-patrick-omorodion/",
-   "summary": "On February 22, 2026 the headline of my piece here was ‘Morocco as sore losers’. It was as a result of their action following the controversial 2025 AFCON which they lost…",
-   "source": "Vanguard",
-   "t": 1795915320000
-  },
-  {
-   "title": "Alaves end Real Madrid’s 10-game winning run as Bellingham sees red",
-   "link": "https://www.vanguardngr.com/2026/11/alaves-end-real-madrids-10-game-winning-run-as-bellingham-sees-red/",
-   "summary": "Real Madrid's impressive run of 10 consecutive victories came to an end on Saturday after they suffered a 2-1 home defeat to Deportivo Alaves in LaLiga, with Jude…",
-   "source": "Vanguard",
-   "t": 1795903378000
-  },
-  {
-   "title": "Pochettino's Man Utd in crisis after Brentford battering",
-   "link": "https://www.bbc.co.uk/sport/football/videos/ckj05yl2lzgmo?at_medium=RSS&at_campaign=rss",
-   "summary": "Manchester United lose back-to-back league games by four goals after being thumped by Brentford in Mauricio Pochettino's first Premier League game in charge at Old…",
-   "source": "BBC Sport",
-   "t": 1795896015000
-  },
-  {
-   "title": "A defence fit for relegation - no Man Utd honeymoon for Pochettino",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cq62pz0ew2kno?at_medium=RSS&at_campaign=rss",
-   "summary": "Mauricio Pochettino has suffered a nightmare start as Manchester United manager, conceding 10 goals in three matches. Is there a way out of this mess for the club?",
-   "source": "BBC Sport",
-   "t": 1795894619000
-  },
-  {
-   "title": "NPFL : Shooting Stars hit with N5m fine, banned from home stadium",
-   "link": "https://www.vanguardngr.com/2026/11/npfl-shooting-stars-hit-with-n5m-fine-banned-from-home-stadium/",
-   "summary": "According to the NPFL, the Ibadan based club failed to provide adequate security, resulting in the compromise of the safety of the visiting team, match officials and…",
-   "source": "Vanguard",
-   "t": 1795893421000
-  }
- ],
- "entertainment": [
-  {
-   "title": "The Beach Boys co-founder Mike Love dies aged 85",
-   "link": "https://www.bbc.co.uk/news/articles/cw0k6n23453jo?at_medium=RSS&at_campaign=rss",
-   "summary": "He was known for the American band's hits including California Girls, Good Vibrations and I Get Around.",
-   "source": "BBC News",
-   "t": 1795947754000
-  },
-  {
-   "title": "Goodluck Jonathan was my biology teacher, helped me sell ice cream — Patience",
-   "link": "https://www.premiumtimesng.com/entertainment/naija-fashion/928755-goodluck-jonathan-was-my-biology-teacher-helped-me-sell-ice-cream-patience.html",
-   "summary": "The former first lady also spoke about their marriage, Jonathan’s concession to Muhammadu Buhari and the mockery she endured after crying over the abducted Chibok…",
-   "source": "Premium Times",
-   "t": 1795945967000
-  },
-  {
-   "title": "'Stop worshipping Wizkid, Burna Boy, Davido, give opportunities to younger artistes' - Kaestyle tells Nigerians",
-   "link": "https://dailypost.ng/2026/11/29/stop-worshipping-wizkid-burna-boy-davido-give-opportunities-to-younger-artists-karstyle-tells-nigerians/",
-   "summary": "Afrobeats singer, Kaestyle has urged Nigerian music audiences, as well as music executives to stop relying too heavily on established artistes like Wizkid, Davido, and…",
-   "source": "Daily Post",
-   "t": 1795945778000
-  },
-  {
-   "title": "I prefer dating older women but not grannies - Falz clarifies",
-   "link": "https://dailypost.ng/2026/11/29/i-prefer-dating-older-women-but-not-grannies-falz-clarifies/",
-   "summary": "Nigerian rapper Folarin Falana, popularly known as Falz, has explained that his preference for dating \"significantly older women\" doesn't include \"grannies.\" Speaking on…",
-   "source": "Daily Post",
-   "t": 1795945018000
-  },
-  {
-   "title": "Amid bench warrant, Jimmy Odukoya leads Fountain of Life Sunday service",
-   "link": "https://www.premiumtimesng.com/entertainment/naija-fashion/928751-just-in-amid-bench-warrant-jimmy-odukoya-leads-fountain-of-life-sunday-service.html",
-   "summary": "Police officers remained at the church entrance, and worshippers underwent searches, although the security presence was lighter than the previous Sunday.",
-   "source": "Premium Times",
-   "t": 1795944833000
-  },
-  {
-   "title": "TRAVELOGUE: Oke Igbo: A Snap Visit to D.O. Fagunwa’s Hometown",
-   "link": "https://www.premiumtimesng.com/entertainment/928733-travelogue-oke-igbo-a-snap-visit-to-d-o-fagunwas-hometown.html",
-   "summary": "\"I left Oke Igbo with a favourable impression. The hills, green landscape, quiet roads and general atmosphere offered a welcome departure from the familiar commotion of…",
-   "source": "Premium Times",
-   "t": 1795933958000
-  },
-  {
-   "title": "I have become wiser with age – Nancy Isime",
-   "link": "https://www.vanguardngr.com/2026/11/i-have-become-wiser-with-age-nancy-isime/",
-   "summary": "Nollywood actress and filmmaker Nancy Isime has revealed that growing older has made her more experienced, skilled and better equipped to handle challenging situations.",
-   "source": "Vanguard",
-   "t": 1795930223000
-  },
-  {
-   "title": "Why movie marketers exploit producers – Oga Bello",
-   "link": "https://www.vanguardngr.com/2026/11/why-movie-marketers-exploit-producers-oga-bello/",
-   "summary": "Veteran Nollywood actor Adebayo Salami, popularly known as Oga Bello, has blamed the lack of unity among movie producers for the growing influence of marketers in the…",
-   "source": "Vanguard",
-   "t": 1795930097000
-  },
-  {
-   "title": "Tiwa Savage and the Grammy woes",
-   "link": "https://www.vanguardngr.com/2026/11/tiwa-savage-and-the-grammy-woes/",
-   "summary": "By Ayo Onikoyi Tiwa Savage has shown up in virtually everything that has to do with music. She’s not called “Queen of Afrobeats” for nothing. A singer, songwriter and…",
-   "source": "Vanguard",
-   "t": 1795929956000
-  },
-  {
-   "title": "Huw Edwards says he sometimes regrets pleading guilty to making indecent images of children",
-   "link": "https://www.bbc.co.uk/news/articles/crp3evzxy71lo?at_medium=RSS&at_campaign=rss",
-   "summary": "The disgraced former newsreader denies his Observer interview is part of a campaign to rehab his image.",
-   "source": "BBC News",
-   "t": 1795919842000
-  },
-  {
-   "title": "Ugoccie celebrates God’s faithfulness in ‘Aka Oma’",
-   "link": "https://www.vanguardngr.com/2026/11/ugoccie-celebrates-gods-faithfulness-in-aka-oma/",
-   "summary": "Popular singer, Favour Ugochi Anosike, popularly known as Ugoccie, has described her latest single, Aka Oma, as an expression of gratitude to God for His faithfulness…",
-   "source": "Vanguard",
-   "t": 1795908480000
-  },
-  {
-   "title": "'No present quite like a book,' says Queen Camilla in open letter to nation",
-   "link": "https://www.bbc.co.uk/news/articles/cqm25dee40zxo?at_medium=RSS&at_campaign=rss",
-   "summary": "The Queen shares an open letter warning that children are \"missing out on the joy and magic\" of reading.",
-   "source": "BBC News",
-   "t": 1795903394000
-  },
-  {
-   "title": "Sobowale, Okaro, others seek funds for Ngozi Nwosu’s next surgery",
-   "link": "https://www.premiumtimesng.com/entertainment/naija-fashion/928651-sobowale-okaro-others-seek-funds-for-ngozi-nwosus-next-surgery.html",
-   "summary": "The appeal comes months after Ms Nwosu disclosed that she required ₦30 million for three surgeries, and Governor Alex Otti approved financial assistance for her treatment",
-   "source": "Premium Times",
-   "t": 1795893187000
-  },
-  {
-   "title": "Why I disowned my mother, claimed one of my dad's girlfriends as my mom - Omotola Jalade",
-   "link": "https://dailypost.ng/2026/11/28/why-i-disowned-my-mother-claimed-one-of-my-dads-girlfriends-as-my-mom-omotola-jalade/",
-   "summary": "Veteran Nollywood actress Omotola Jalade-Ekeinde has revealed that she disliked her biological mother while growing up because she physically disciplined her. Speaking in…",
-   "source": "Daily Post",
-   "t": 1795872454000
-  }
- ],
- "tech": [
-  {
-   "title": "Iran reportedly used Starlink in military operations against U.S.",
-   "link": "https://techcrunch.com/2026/11/28/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
-   "summary": "Sounds like SpaceX CEO Elon Musk was not happy when he found out.",
-   "source": "TechCrunch",
-   "t": 1795904881000
-  },
-  {
-   "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
-   "link": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
-   "summary": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
-   "source": "TechCrunch",
-   "t": 1795898700000
-  },
-  {
-   "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
-   "link": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
-   "summary": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
-   "source": "TechCrunch",
-   "t": 1795888007000
-  },
-  {
-   "title": "This new sports app is designed specifically for women’s sports",
-   "link": "https://techcrunch.com/2026/11/28/this-new-sports-app-is-designed-specifically-for-womens-sports/",
-   "summary": "A new sports app is looking to change the way fans engage with women’s sports — without real-money gambling.",
-   "source": "TechCrunch",
-   "t": 1795884219000
-  },
-  {
-   "title": "Pensions and benefits services still down after 'cyber incident'",
-   "link": "https://www.bbc.co.uk/news/articles/cm1wrgqyq4d8o?at_medium=RSS&at_campaign=rss",
-   "summary": "The UK's former chief technology officer says the Department for Work and Pensions may have been hit by hackers, but the government has not confirmed that.",
-   "source": "BBC News",
-   "t": 1795881669000
-  },
-  {
-   "title": "Bolt drivers unimpressed by commission cut, demand 10% rate",
-   "link": "https://thecondia.com/bolt-commission-cut-15-percent-drivers-react/",
-   "summary": "Despite a recent reduction in the commission it charges, ride-hailing drivers who spoke to Condia insist on a 10% commission.",
-   "source": "Benjamin Dada",
-   "t": 1795878720000
-  },
-  {
-   "title": "OpenAI counter-sues Apple over alleged theft of trade secrets",
-   "link": "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss",
-   "summary": "The ChatGPT-maker alleges that tech giant Apple stole trade secrets through a former employee.",
-   "source": "BBC News",
-   "t": 1795865734000
-  },
-  {
-   "title": "How two brothers turned a brokerage business into a cross-border payments fintech",
-   "link": "https://techcabal.com/2026/11/28/80eight-day-1-1000/",
-   "summary": "80eight began as a brokerage firm and is now a cross border fintech that processes approximately $18 million in monthly transactions.",
-   "source": "TechCabal",
-   "t": 1795862544000
-  },
-  {
-   "title": "A practical guide to getting value out of tech events",
-   "link": "https://thecondia.com/how-to-get-value-from-tech-events/",
-   "summary": "Tech events are getting more expensive for sponsors and attendees alike. Marketers, founders and communications professionals explain how to choose the right ones, work…",
-   "source": "Benjamin Dada",
-   "t": 1795857037000
-  },
-  {
-   "title": "How gamers are using AI and leaked files to clone Grand Theft Auto 6",
-   "link": "https://www.bbc.co.uk/news/articles/c64gn8pe5eeqo?at_medium=RSS&at_campaign=rss",
-   "summary": "With an official PC version potentially still months away, fans are getting impatient.",
-   "source": "BBC News",
-   "t": 1795829450000
-  },
-  {
-   "title": "Bolt cuts driver commission to 15% in Lagos and Abuja",
-   "link": "https://thecondia.com/bolt-driver-commission-15-percent-lagos-abuja/",
-   "summary": "Bolt has lowered its commission to 15% in Lagos and Abuja, although it has not said whether drivers in its other Nigerian cities will get the same rate.",
-   "source": "Benjamin Dada",
-   "t": 1795783336000
-  },
-  {
-   "title": "Supercoin’s Gideon Greaves sees a business in moving money without dollars",
-   "link": "https://techcabal.com/2026/11/27/supercoin-gideon-greaves-payment-strategy/",
-   "summary": "The commercial test is whether Supercoin can trade enough rand and shillings to give payment companies a better rate and deliver the money as quickly as their existing…",
-   "source": "TechCabal",
-   "t": 1795778071000
-  },
-  {
-   "title": "Payaza settles ₦88.94 billion commercial paper obligation with investors",
-   "link": "https://thecondia.com/payaza-commercial-paper-repayment/",
-   "summary": "Payaza says it has repaid ₦88.94 billion to its commercial paper investors, a record it is pointing to as it enters Kenya with a new payment gateway licence.",
-   "source": "Benjamin Dada",
-   "t": 1795777118000
-  },
-  {
-   "title": "After two decades in global finance, Tamer Bahgat is betting on social commerce in Nigeria",
-   "link": "https://techcabal.com/2026/11/27/how-tamer-bahgat-founded-we-yan/",
-   "summary": "How Tamer Bahgat built we.yan, a digital ecosystem that brings communication, commerce, and financial services onto a single platform.",
-   "source": "TechCabal",
-   "t": 1795776114000
-  }
- ],
+ },
  "rates": {
   "asOf": 1795910551000,
-  "list": [
-   {
-    "code": "USD",
-    "ngn": 1363.1
-   },
-   {
-    "code": "GBP",
-    "ngn": 1786.2
-   },
-   {
-    "code": "EUR",
-    "ngn": 1491.95
-   },
-   {
-    "code": "CNY",
-    "ngn": 204.21
-   },
-   {
-    "code": "GHS",
-    "ngn": 114.51
-   }
-  ]
+  "usd": {
+   "USD": 1,
+   "EUR": 0.913638,
+   "GBP": 0.76313,
+   "JPY": 159.51762,
+   "CNY": 6.674992,
+   "INR": 92.944558,
+   "CAD": 1.42427,
+   "AUD": 1.502995,
+   "NZD": 1.828136,
+   "CHF": 0.835922,
+   "SEK": 10.249962,
+   "NOK": 9.789148,
+   "DKK": 6.818362,
+   "PLN": 4.08161,
+   "TRY": 50.793836,
+   "ILS": 3.321544,
+   "AED": 3.6725,
+   "SAR": 3.75,
+   "QAR": 3.64,
+   "KWD": 0.312234,
+   "EGP": 54.822326,
+   "MAD": 10.024694,
+   "NGN": 1363.101799,
+   "GHS": 11.90377,
+   "KES": 130.066421,
+   "UGX": 4088.777265,
+   "TZS": 2679.556473,
+   "RWF": 1481.417166,
+   "ETB": 161.158052,
+   "ZAR": 17.367302,
+   "XOF": 599.305942,
+   "XAF": 599.305942,
+   "BRL": 5.586927,
+   "MXN": 19.627867,
+   "ARS": 1600.8752,
+   "CLP": 1040.345644,
+   "COP": 3574.686737,
+   "PEN": 3.464525,
+   "SGD": 1.290683,
+   "HKD": 7.828778,
+   "KRW": 1335.523444,
+   "PKR": 276.533737,
+   "BDT": 125.336727,
+   "PHP": 63.755001,
+   "IDR": 18323.389391,
+   "MYR": 4.120579,
+   "THB": 33.956269,
+   "VND": 25831.459495,
+   "LKR": 332.50319
+  }
  },
  "crypto": {
-  "asOf": 1795949202659,
+  "asOf": 1795962182310,
   "list": [
    {
     "code": "BTC",
     "name": "Bitcoin",
-    "ngn": 79601476,
-    "usd": 58370,
-    "change": -0.8
+    "usd": 59566,
+    "change": 0.7
    },
    {
     "code": "ETH",
     "name": "Ethereum",
-    "ngn": 2198187,
-    "usd": 1611.88,
-    "change": -1.7
+    "usd": 1651.31,
+    "change": 0.4
+   },
+   {
+    "code": "SOL",
+    "name": "Solana",
+    "usd": 71.53,
+    "change": 1.6
    },
    {
     "code": "USDT",
     "name": "Tether",
-    "ngn": 1362.91,
-    "usd": 0.999393,
-    "change": 0.5
+    "usd": 0.999441,
+    "change": 0
    }
   ]
  }
