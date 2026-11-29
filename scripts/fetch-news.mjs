@@ -108,7 +108,7 @@ const tidy = s => s.replace(/\s*The post .*? appeared first on .*$/i, "").replac
 const short = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n) > 40 ? s.lastIndexOf(" ", n) : n).replace(/[,.;:\s]+$/, "") + "…";
 
 async function get(url) {
-  const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; ShelfTillNews/1.0; +https://eegbetu.github.io/Shelftill/)", accept: "application/rss+xml, application/xml, text/xml, application/json, */*" }, signal: AbortSignal.timeout(20000) });
+  const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; ShelfTillNews/1.0; +https://shelftill.com/)", accept: "application/rss+xml, application/xml, text/xml, application/json, */*" }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.text();
 }
