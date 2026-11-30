@@ -221,6 +221,7 @@ function page({ title, description, canonical, image, depth, body, type = "websi
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
 <meta name="theme-color" content="#16244a">
 <link rel="icon" href="${up}icon.png">
+<link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="${attr(cfg.title)} · Shelf &amp; Till" href="${SITE}/blog/feed.xml">
 <script>try{var t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
