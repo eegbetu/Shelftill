@@ -406,6 +406,8 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
     while (i < lines.length) {
       var l = lines[i];
       if (blank(l)) { i++; continue; }
+      if (/^```/.test(l)) { buf = []; i++; while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++; out.push("<pre><code>" + esc(buf.join("\n")) + "</code></pre>"); continue; }
+      if (/^( {4}|\t)/.test(l)) { buf = []; while (i < lines.length && (/^( {4}|\t)/.test(lines[i]) || (blank(lines[i]) && /^( {4}|\t)/.test(lines[i + 1] || "")))) buf.push(lines[i++].replace(/^( {4}|\t)/, "")); out.push('<pre style="white-space:pre-wrap;background:var(--sunk);padding:12px 14px;border-radius:10px;border-left:4px solid var(--amber);font-size:.9rem">' + esc(buf.join("\n")) + "</pre>"); continue; }
       if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) { var n = Math.min(6, Math.max(2, m[1].length)); out.push("<h" + n + ">" + inline(m[2]) + "</h" + n + ">"); i++; continue; }
       if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
       if (/^\s*>/.test(l)) { buf = []; while (i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, "")); out.push("<blockquote>" + markdown(buf.join("\n")) + "</blockquote>"); continue; }
