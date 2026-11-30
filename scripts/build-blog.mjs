@@ -240,6 +240,7 @@ ${body}
   <div class="links"><a href="${up}">Shelf &amp; Till</a><a href="${up}blog/">Blog</a><a href="${up}news/">News</a><a href="${up}blog/feed.xml">Subscribe (RSS)</a><a href="${up}privacy.html">Privacy</a><a href="mailto:stillunsolvedw1x@gmail.com">Contact</a></div>
   <div>© ${new Date().getFullYear()} ${esc(cfg.author)}. All rights reserved.</div>
 </div></footer>
+<script src="/menu.js" defer></script>
 </body>
 </html>
 `;
