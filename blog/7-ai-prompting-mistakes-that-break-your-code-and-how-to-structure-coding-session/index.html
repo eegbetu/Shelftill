@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>7 AI Prompting Mistakes That Break Your Code (And How to Structure Coding Sessions Instead) · The After Image</title>
+<meta name="description" content="If you have ever tried building software with AI without a computer science background, you know the exact moment everything falls apart. The first two prompts feel like magic. You…">
+<link rel="canonical" href="https://shelftill.com/blog/7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="7 AI Prompting Mistakes That Break Your Code (And How to Structure Coding Sessions Instead) · The After Image">
+<meta property="og:description" content="If you have ever tried building software with AI without a computer science background, you know the exact moment everything falls apart. The first two prompts feel like magic. You…">
+<meta property="og:url" content="https://shelftill.com/blog/7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session/">
+<meta property="og:image" content="https://shelftill.com/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#16244a">
+<link rel="icon" href="../../icon.png">
+<link rel="alternate" type="application/rss+xml" title="The After Image · Shelf &amp; Till" href="https://shelftill.com/blog/feed.xml">
+<script>try{var t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{--bg:#f3f4f8;--paper:#fff;--sunk:#e8ebf2;--line:#d9deea;--ink:#141c33;--muted:#5b6479;--navy:#16244a;--amber:#f5b301;--link:#1d4ed8;
+--f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-read:"Source Serif 4",Georgia,"Times New Roman",serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1322;--paper:#171e33;--sunk:#10162a;--line:#2a3350;--ink:#e7eaf3;--muted:#9ba3ba;--link:#f5c84a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1322;--paper:#171e33;--sunk:#10162a;--line:#2a3350;--ink:#e7eaf3;--muted:#9ba3ba;--link:#f5c84a;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body)}
+a{color:var(--link)}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:18px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.mark{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center}.mark svg{width:24px;height:24px}
+.brand b{font:800 1.2rem/1 var(--f-display)}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{color:#cfd6ea;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:99px}
+nav.main a:hover,nav.main a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;font:700 .95rem var(--f-body);text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#141c33}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hero{padding:44px 0 18px}
+.hero h1{margin:0;font:800 clamp(2rem,5vw,3rem)/1.05 var(--f-display);letter-spacing:-.02em}
+.hero p{margin:10px 0 0;color:var(--muted);font-size:1.1rem}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:18px 0 56px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--sunk)}
+.card .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{margin:0;font:700 1.3rem/1.2 var(--f-display);letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.card:hover h2{text-decoration:underline;text-underline-offset:3px}
+.card.first{grid-column:1/-1}
+@media (min-width:760px){.card.first{flex-direction:row}.card.first img{width:55%;aspect-ratio:auto;min-height:300px}.card.first .in{justify-content:center;padding:28px 32px}.card.first h2{font-size:2rem}}
+.meta{font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:18px;padding:40px;text-align:center;color:var(--muted);margin:18px 0 60px}
+article{max-width:700px;margin:0 auto;padding:40px 0 20px}
+article h1{font:800 clamp(2rem,5.2vw,3rem)/1.08 var(--f-display);letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
+article .lede{color:var(--muted);font-size:1.15rem;margin:0 0 18px}
+.byline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--muted);font-size:.92rem;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.body{font:1.18rem/1.75 var(--f-read);padding-top:10px}
+.body p{margin:1.1em 0}.body h2,.body h3,.body h4{font-family:var(--f-display);line-height:1.2;margin:1.6em 0 .5em}
+.body h2{font-size:1.6rem}.body h3{font-size:1.3rem}
+.body img{max-width:100%;height:auto;border-radius:12px}
+.body figure{margin:1.6em 0}.body figcaption{font:.88rem var(--f-body);color:var(--muted);text-align:center;margin-top:8px}
+.body blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.1em;border-left:4px solid var(--amber);color:var(--muted);font-style:italic}
+.body pre{background:var(--sunk);padding:14px 16px;border-radius:10px;overflow:auto;font-size:.9rem}
+.body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--sunk);padding:.1em .35em;border-radius:5px}
+.body pre code{background:none;padding:0}
+.body hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.body ul,.body ol{padding-left:1.3em}.body li{margin:.35em 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 0}.tags span{background:var(--sunk);border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:30px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.share b{margin-right:6px}
+.more{max-width:1100px;margin:10px auto 0;padding:30px 0 60px}
+.more h2{font:800 1.4rem var(--f-display);margin:0 0 14px}
+.promo{max-width:700px;margin:28px auto 0;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.promo p{margin:0;flex:1;min-width:220px;color:#cfd6ea}.promo strong{color:#fff}
+footer{border-top:1px solid var(--line);padding:26px 0 calc(32px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}footer a{color:var(--ink);font-weight:600}
+@media (max-width:640px){nav.main a.hide-sm{display:none}nav.main a{padding:8px 9px}.body{font-size:1.1rem}}
+</style>
+<meta property="article:published_time" content="2026-11-30"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"7 AI Prompting Mistakes That Break Your Code (And How to Structure Coding Sessions Instead)","datePublished":"2026-11-30","author":{"@type":"Person","name":"Stranger"},"description":"If you have ever tried building software with AI without a computer science background, you know the exact moment everything falls apart. The first two prompts feel like magic. You…","mainEntityOfPage":"https://shelftill.com/blog/7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="../../" aria-label="Shelf &amp; Till home"><span class="mark" aria-hidden="true"><svg viewBox="96 80 320 340"><path d="M136 96h240a16 16 0 0 1 16 16v300l-32-20-32 20-32-20-32 20-32-20-32 20-32-20-32 20V112a16 16 0 0 1 16-16z" fill="#fff"/><g fill="#16244a"><rect x="172" y="150" width="12" height="120"/><rect x="194" y="150" width="6" height="120"/><rect x="210" y="150" width="16" height="120"/><rect x="236" y="150" width="6" height="120"/><rect x="252" y="150" width="10" height="120"/><rect x="272" y="150" width="6" height="120"/><rect x="288" y="150" width="14" height="120"/><rect x="312" y="150" width="6" height="120"/><rect x="328" y="150" width="12" height="120"/></g><rect x="176" y="306" width="160" height="14" rx="7" fill="#f5b301"/><rect x="176" y="336" width="104" height="14" rx="7" fill="#f5b301"/></svg></span><b>Shelf &amp; Till</b></a>
+  <nav class="main" aria-label="Main"><a href="../../" class="hide-sm">Home</a><a href="../../blog/" aria-current="page">Blog</a><a href="../../news/">News</a><a href="../../app/" class="hide-sm">Sign in</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+  <a href="../" style="font-weight:700;text-decoration:none">← The After Image</a>
+  <h1>7 AI Prompting Mistakes That Break Your Code (And How to Structure Coding Sessions Instead)</h1>
+  <div class="byline"><span>By <b>Stranger</b></span><span>30 November 2026</span><span>5 min read</span></div>
+  <div class="body">
+<p>If you have ever tried building software with AI without a computer science background, you know the exact moment everything falls apart.</p>
+<p>The first two prompts feel like magic. You have a working script in minutes. Then you ask for one small new feature—a save button, a date filter, a second menu—and suddenly the AI rewrites half your file, deletes logic that was already working, and leaves you staring at an endless loop of red error messages.</p>
+<p>The problem usually isn't the AI model. It is how the coding session is structured. When you prompt an AI like a search engine instead of a software engineer, it guesses—and those guesses compound into broken code.</p>
+<p>Here are the 7 prompting mistakes that wreck AI-assisted builds, along with the exact rules to keep your codebase clean from start to finish.</p>
+<hr>
+<h2>1. Asking for the Entire Application in One Prompt</h2>
+<p><strong>The Mistake:</strong> Typing <em>&quot;Build me a complete inventory and debt-tracking Telegram bot with user login, database storage, and daily reports.&quot;</em></p>
+<p><strong>Why It Breaks:</strong> When forced to generate 500+ lines of code at once, AI models take shortcuts. They leave placeholder comments (<code># TODO: add logic here</code>), invent mismatched variable names between functions, and hallucinate outdated library syntax.</p>
+<p><strong>The Fix:</strong> Build in <strong>vertical slices</strong>. Ask for a barebones skeleton first—just a bot that replies <code>&quot;Online&quot;</code> when you type <code>/start</code>. Once that runs cleanly, add one isolated feature at a time.</p>
+<hr>
+<h2>2. Stuffing Everything Into One Massive File</h2>
+<p><strong>The Mistake:</strong> Letting your entire project live inside a single <code>main.py</code> or <code>index.html</code> file until it crosses 800 lines.</p>
+<p><strong>Why It Breaks:</strong> Every time you ask for an edit on a massive file, the AI has to regenerate hundreds of lines of working code just to change five of them. Eventually, it gets lazy, truncates a section, or subtly alters a function you didn't want touched.</p>
+<p><strong>The Fix:</strong> Split your project into small, single-purpose modules right from the start:</p>
+<ul><li><code>config.py</code> — API keys and settings</li><li><code>database.py</code> — saving, reading, and updating records</li><li><code>handlers.py</code> — user commands and button clicks</li><li><code>main.py</code> — the entry point that connects them</li></ul>
+<p>When a bug happens in data storage, you only paste <code>database.py</code> into the chat. The rest of your code stays completely safe.</p>
+<hr>
+<h2>3. Summarizing Errors Instead of Pasting the Full Traceback</h2>
+<p><strong>The Mistake:</strong> Saying <em>&quot;It didn't work&quot;</em> or <em>&quot;I got a database error when I clicked save.&quot;</em></p>
+<p><strong>Why It Breaks:</strong> Without the exact line number and exception type, the AI guesses at three possible causes and changes code that wasn't even broken—creating two new bugs on top of the original one.</p>
+<p><strong>The Fix:</strong> Always copy and paste the <strong>entire terminal error log</strong> word-for-word, from the top <code>Traceback</code> line down to the final error message. The traceback tells the model the exact file, line number, and variable state that failed.</p>
+<hr>
+<h2>4. Letting the AI Guess What Your Current File Looks Like</h2>
+<p><strong>The Mistake:</strong> Having a 40-message chat thread, manually editing two lines on your device, and then asking the AI to <em>&quot;fix line 42.&quot;</em></p>
+<p><strong>Why It Breaks:</strong> The AI is looking at an outdated mental version of your file from 15 messages ago. When it outputs a fix, line numbers don't match and old bugs reappear.</p>
+<p><strong>The Fix:</strong> Whenever you start fixing a bug or adding a feature, paste the <strong>current, complete version</strong> of the specific file you are working on so both you and the AI are looking at the exact same source of truth.</p>
+<hr>
+<h2>5. Failing to Set &quot;Do Not Touch&quot; Boundaries</h2>
+<p><strong>The Mistake:</strong> Asking <em>&quot;Add a search filter to my customer list&quot;</em> without telling the AI how to behave.</p>
+<p><strong>Why It Breaks:</strong> AI models love to refactor. While adding your search filter, it might rename your database columns, change your button layout, or swap out a library you already configured.</p>
+<p><strong>The Fix:</strong> End every modification prompt with a strict guardrail:</p>
+<blockquote><p><em>&quot;Add [feature]. Keep all existing functions, database field names, and command handlers unchanged. Output only the updated code needed for this specific change.&quot;</em></p></blockquote>
+<hr>
+<h2>6. Leaving Chat Threads Running Forever</h2>
+<p><strong>The Mistake:</strong> Keeping a single AI conversation open for three days across dozens of error loops and feature additions.</p>
+<p><strong>Why It Breaks:</strong> As a conversation grows longer, the AI's active memory gets cluttered with abandoned attempts, old error logs, and outdated code snippets. Response quality degrades noticeably.</p>
+<p><strong>The Fix:</strong> Treat each feature as a <strong>fresh session</strong>. Once a feature works and is saved cleanly on your machine, start a brand-new chat for the next feature. Paste in your clean, working files as the starting context, state the single new goal, and build forward from a clean slate.</p>
+<hr>
+<h2>7. Skipping Plain-English Blueprints Before Coding</h2>
+<p><strong>The Mistake:</strong> Jumping straight into code generation before deciding how data should flow through the app.</p>
+<p><strong>Why It Breaks:</strong> If you haven't decided whether prices are stored as integers or decimals, or what happens when a user enters a duplicate name, the AI will make arbitrary assumptions that clash later.</p>
+<p><strong>The Fix:</strong> Spend two minutes writing a plain-English spec before asking for code:</p>
+<ol><li><strong>Inputs:</strong> What exact text or taps does the user provide?</li><li><strong>Rules:</strong> What happens if the input is blank, negative, or duplicated?</li><li><strong>Storage:</strong> What exact fields get saved?</li><li><strong>Output:</strong> What exact message or screen does the user see back?</li></ol>
+<hr>
+<h2>The Copy-Paste Prompt Template for Clean Coding Sessions</h2>
+<p>Next time you sit down to build or fix a feature, paste this exact structure:</p>
+<p>Context: I am building [brief 1-sentence description of your app] using [language/libraries, e.g., Python + aiogram + SQLite].</p>
+<p>Current Working File ([filename.py]):<br>
+[Paste your clean, current code here]</p>
+<p>Goal: [Describe the single small feature or exact error traceback you want fixed].</p>
+<p>Rules:</p>
+<ol><li>Identify the root cause or architectural plan in 2 sentences first.</li><li>Do NOT rename existing variables, database columns, or working functions.</li><li>Include basic error handling so invalid user input does not crash the app.</li></ol>
+<p>You don't need to memorize syntax to ship reliable software—you just need to manage the process like an architect instead of a spectator.</p>
+  </div>
+  
+  <div class="share"><b>Share</b>
+    <a class="btn" href="https://wa.me/?text=7%20AI%20Prompting%20Mistakes%20That%20Break%20Your%20Code%20(And%20How%20to%20Structure%20Coding%20Sessions%20Instead)%20https%3A%2F%2Fshelftill.com%2Fblog%2F7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session%2F" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn" href="https://x.com/intent/post?text=7%20AI%20Prompting%20Mistakes%20That%20Break%20Your%20Code%20(And%20How%20to%20Structure%20Coding%20Sessions%20Instead)&url=https%3A%2F%2Fshelftill.com%2Fblog%2F7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session%2F" target="_blank" rel="noopener">X</a>
+    <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fshelftill.com%2Fblog%2F7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session%2F" target="_blank" rel="noopener">Facebook</a>
+    <button class="btn" type="button" id="copyLink">Copy link</button>
+  </div>
+</article>
+<div class="promo"><p><strong>Run a shop?</strong> Shelf &amp; Till keeps your sales, stock and debtors on your phone. Free to start.</p><a class="btn amber" href="../../">See how it works</a></div>
+
+<script>(function(){var b=document.getElementById("copyLink");if(!b)return;b.addEventListener("click",function(){var u="https://shelftill.com/blog/7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session/";
+if(navigator.share){navigator.share({title:"7 AI Prompting Mistakes That Break Your Code (And How to Structure Coding Sessions Instead)",url:u}).catch(function(){});return;}
+if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="Link copied";});}});})();</script>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="../../">Shelf &amp; Till</a><a href="../../blog/">Blog</a><a href="../../news/">News</a><a href="../../blog/feed.xml">Subscribe (RSS)</a><a href="../../privacy.html">Privacy</a><a href="mailto:stillunsolvedw1x@gmail.com">Contact</a></div>
+  <div>© 2026 Stranger. All rights reserved.</div>
+</div></footer>
+</body>
+</html>
