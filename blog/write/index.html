@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Write · The After Image</title>
 <meta name="robots" content="noindex, nofollow">
-<!-- This page only ever talks to GitHub (to save posts) and Google Fonts. Nothing else can be loaded or contacted. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<!-- This page only talks to GitHub (to save posts), Firebase (to moderate comments) and Google Fonts. Nothing else can be loaded or contacted. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#16244a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -73,6 +73,12 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
 .status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
 .done{text-align:center;padding:28px 18px}
 .done .big{font-size:3rem;line-height:1}
+.cm{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.cm .post-t{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cm .who{margin:4px 0;font-size:.9rem;color:var(--muted)}.cm .who b{color:var(--ink);font-size:1rem}
+.cm .txt{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px;font:1rem/1.55 var(--f-body)}
+.cm .row{display:flex;gap:8px}.cm .row .btn{min-height:42px;flex:1}
+#cBadge:not(:empty){display:inline-block;margin-left:6px;background:var(--amber);color:#141c33;border-radius:99px;padding:0 7px;font-size:.78rem;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
 </style>
@@ -80,6 +86,7 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
 <body>
 <header><div class="bar">
   <b>The After Image<small id="who">Write</small></b>
+  <button class="hbtn" id="toComments" type="button" hidden>Comments<span id="cBadge"></span></button>
   <button class="hbtn" id="toList" type="button" hidden>My posts</button>
   <button class="hbtn" id="toNew" type="button" hidden>+ New</button>
 </div></header>
@@ -140,6 +147,28 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
     <p class="status" id="editStatus"></p>
   </section>
 
+  <!-- Readers' comments, waiting for approval -->
+  <section id="vComments" hidden>
+    <div id="cSignIn" class="card" hidden>
+      <h1>Sign in to moderate</h1>
+      <p class="muted">Use the email and password of your Shelf &amp; Till owner account. Only that account can approve or delete comments.</p>
+      <form id="aForm">
+        <label class="f" for="aEmail">Email<input class="input" id="aEmail" type="email" autocomplete="username" required></label>
+        <label class="f" for="aPass">Password<input class="input" id="aPass" type="password" autocomplete="current-password" required></label>
+        <button class="btn primary block" type="submit">Sign in</button>
+      </form>
+      <p class="status" id="aStatus"></p>
+    </div>
+    <div id="cMod" hidden>
+      <h1 style="margin-top:0">Comments</h1>
+      <div id="cWaiting"></div>
+      <h2 style="margin-top:24px">Approved</h2>
+      <div id="cApproved"></div>
+      <p class="status" id="cStatus"></p>
+      <p class="small muted" style="margin-top:22px">Signed in as <b id="aWho"></b> · <button id="aOut" type="button" style="background:none;border:0;color:var(--link);padding:0;cursor:pointer">Sign out</button></p>
+    </div>
+  </section>
+
   <section id="vDone" hidden>
     <div class="card done">
       <div class="big">🎉</div>
@@ -157,6 +186,7 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
   <button class="btn primary" id="publish" type="button">Publish</button>
 </div></div>
 
+<script src="../fb.js"></script>
 <script>
 (function(){
   "use strict";
@@ -206,8 +236,10 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
 
   /* ---------- Views ---------- */
   function show(v){
-    ["#vSetup", "#vList", "#vEdit", "#vDone"].forEach(function(id){ $(id).hidden = id !== v; });
-    $("#actions").hidden = v !== "#vEdit"; $("#toList").hidden = v === "#vSetup" || v === "#vList"; $("#toNew").hidden = v !== "#vList" && v !== "#vDone";
+    ["#vSetup", "#vList", "#vEdit", "#vDone", "#vComments"].forEach(function(id){ $(id).hidden = id !== v; });
+    $("#toComments").hidden = v === "#vSetup" || v === "#vEdit" || v === "#vComments";
+    $("#actions").hidden = v !== "#vEdit"; $("#toList").hidden = v === "#vSetup" || v === "#vList";
+    if (v === "#vList") refreshBadge(); $("#toNew").hidden = v !== "#vList" && v !== "#vDone";
     window.scrollTo(0, 0);
   }
   function toast(t){ var d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = t; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2600); }
@@ -420,6 +452,62 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
     }
     return out.join("\n");
   }
+
+  /* ---------- Comments: approve or delete ---------- */
+  var FB = window.BlogFB;
+  function postsList(){ return fetch("../posts.json", {cache: "no-cache"}).then(function(r){ return r.ok ? r.json() : {posts: []}; }).then(function(j){ return j.posts || []; }).catch(function(){ return []; }); }
+  function allComments(){
+    return postsList().then(function(posts){ return Promise.all(posts.map(function(p){ return FB.allComments(p.slug).then(function(l){ return l.map(function(c){ c.slug = p.slug; c.postTitle = p.title; return c; }); }); })); })
+      .then(function(groups){ return [].concat.apply([], groups); });
+  }
+  function refreshBadge(){
+    if (!FB || !FB.adminSignedIn()) { $("#cBadge").textContent = ""; return; }
+    allComments().then(function(l){ var n = l.filter(function(c){ return c.status !== "approved"; }).length; $("#cBadge").textContent = n ? String(n) : ""; }).catch(function(){});
+  }
+  function openComments(){
+    show("#vComments");
+    var signed = FB && FB.adminSignedIn();
+    $("#cSignIn").hidden = !!signed; $("#cMod").hidden = !signed;
+    if (!signed) { $("#aEmail").focus(); return; }
+    $("#aWho").textContent = signed;
+    status("#cStatus", "Loading comments…");
+    allComments().then(drawMod).catch(function(e){
+      if (e.code === "SIGNED_OUT" || e.status === 401 || e.status === 400) { FB.adminSignOut(); openComments(); return; }
+      status("#cStatus", e.status === 403 ? "This account isn't allowed to moderate. Sign in with your owner email." : friendly(e), "bad"); });
+  }
+  function card(c){
+    var d = document.createElement("div"); d.className = "cm";
+    var t = document.createElement("div"); t.className = "post-t"; t.textContent = c.postTitle; d.appendChild(t);
+    var w = document.createElement("div"); w.className = "who"; var b = document.createElement("b"); b.textContent = c.name; w.appendChild(b);
+    w.appendChild(document.createTextNode(" · " + (c.at ? new Date(c.at).toLocaleString(undefined, {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) : ""))); d.appendChild(w);
+    var x = document.createElement("div"); x.className = "txt"; x.textContent = c.text; d.appendChild(x);
+    var row = document.createElement("div"); row.className = "row";
+    if (c.status !== "approved") { var ok = document.createElement("button"); ok.type = "button"; ok.className = "btn primary"; ok.textContent = "Approve";
+      ok.addEventListener("click", function(){ ok.disabled = true; FB.approve(c.slug, c.id).then(function(){ toast("Approved. It's on the post now."); openComments(); }).catch(function(e){ ok.disabled = false; status("#cStatus", friendly(e), "bad"); }); }); row.appendChild(ok); }
+    var del = document.createElement("button"); del.type = "button"; del.className = "btn danger"; del.textContent = "Delete";
+    del.addEventListener("click", function(){ if (!confirm("Delete this comment from " + c.name + "?")) return; del.disabled = true;
+      FB.remove(c.slug, c.id).then(function(){ toast("Comment deleted"); openComments(); }).catch(function(e){ del.disabled = false; status("#cStatus", friendly(e), "bad"); }); });
+    row.appendChild(del); d.appendChild(row);
+    return d;
+  }
+  function drawMod(list){
+    status("#cStatus", "");
+    var waiting = list.filter(function(c){ return c.status !== "approved"; }).sort(function(a, b){ return a.at - b.at; });
+    var approved = list.filter(function(c){ return c.status === "approved"; }).sort(function(a, b){ return b.at - a.at; }).slice(0, 30);
+    $("#cBadge").textContent = waiting.length ? String(waiting.length) : "";
+    var wb = $("#cWaiting"); wb.replaceChildren();
+    var h = document.createElement("h2"); h.textContent = waiting.length ? "Waiting for you (" + waiting.length + ")" : "Nothing waiting"; wb.appendChild(h);
+    if (!waiting.length) { var p = document.createElement("p"); p.className = "muted"; p.textContent = "New comments from readers will appear here for you to approve."; wb.appendChild(p); }
+    waiting.forEach(function(c){ wb.appendChild(card(c)); });
+    var ab = $("#cApproved"); ab.replaceChildren();
+    if (!approved.length) { var q = document.createElement("p"); q.className = "muted"; q.textContent = "No approved comments yet."; ab.appendChild(q); }
+    approved.forEach(function(c){ ab.appendChild(card(c)); });
+  }
+  $("#toComments").addEventListener("click", function(){ if (dirty && !confirm("Leave without saving? Your writing is kept on this phone.")) return; openComments(); });
+  $("#aForm").addEventListener("submit", function(e){ e.preventDefault(); status("#aStatus", "Signing in…");
+    FB.adminSignIn($("#aEmail").value.trim(), $("#aPass").value).then(function(){ $("#aPass").value = ""; status("#aStatus", ""); openComments(); })
+      .catch(function(err){ status("#aStatus", /INVALID|PASSWORD|EMAIL_NOT_FOUND|CREDENTIAL/.test(err.code || "") ? "That email or password isn't right." : (/TOO_MANY/.test(err.code || "") ? "Too many tries. Wait a few minutes." : friendly(err)), "bad"); }); });
+  $("#aOut").addEventListener("click", function(){ FB.adminSignOut(); $("#cBadge").textContent = ""; openComments(); });
 
   /* ---------- Start ---------- */
   if (token) openList(); else show("#vSetup");
