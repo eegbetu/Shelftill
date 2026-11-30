@@ -63,6 +63,8 @@ article .lede{color:var(--muted);font-size:1.15rem;margin:0 0 18px}
 .body figure{margin:1.6em 0}.body figcaption{font:.88rem var(--f-body);color:var(--muted);text-align:center;margin-top:8px}
 .body blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.1em;border-left:4px solid var(--amber);color:var(--muted);font-style:italic}
 .body pre{background:var(--sunk);padding:14px 16px;border-radius:10px;overflow:auto;font-size:.9rem}
+.body pre.box{white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid var(--amber);font-size:.92rem;line-height:1.55}
+.body pre.box code{font-family:ui-monospace,Menlo,Consolas,monospace}
 .body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--sunk);padding:.1em .35em;border-radius:5px}
 .body pre code{background:none;padding:0}
 .body hr{border:0;border-top:1px solid var(--line);margin:2em 0}
@@ -137,12 +139,17 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}footer 
 <hr>
 <h2>The Copy-Paste Prompt Template for Clean Coding Sessions</h2>
 <p>Next time you sit down to build or fix a feature, paste this exact structure:</p>
-<p>Context: I am building [brief 1-sentence description of your app] using [language/libraries, e.g., Python + aiogram + SQLite].</p>
-<p>Current Working File ([filename.py]):<br>
-[Paste your clean, current code here]</p>
-<p>Goal: [Describe the single small feature or exact error traceback you want fixed].</p>
-<p>Rules:</p>
-<ol><li>Identify the root cause or architectural plan in 2 sentences first.</li><li>Do NOT rename existing variables, database columns, or working functions.</li><li>Include basic error handling so invalid user input does not crash the app.</li></ol>
+<pre class="box"><code>Context: I am building [brief 1-sentence description of your app] using [language/libraries, e.g., Python + aiogram + SQLite].
+
+Current Working File ([filename.py]):
+[Paste your clean, current code here]
+
+Goal: [Describe the single small feature or exact error traceback you want fixed].
+
+Rules:
+1. Identify the root cause or architectural plan in 2 sentences first.
+2. Do NOT rename existing variables, database columns, or working functions.
+3. Include basic error handling so invalid user input does not crash the app.</code></pre>
 <p>You don't need to memorize syntax to ship reliable software—you just need to manage the process like an architect instead of a spectator.</p>
   </div>
   
