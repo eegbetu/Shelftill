@@ -73,6 +73,24 @@ article .lede{color:var(--muted);font-size:1.15rem;margin:0 0 18px}
 .share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:30px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .share b{margin-right:6px}
 .more{max-width:1100px;margin:10px auto 0;padding:30px 0 60px}
+.talk{margin-top:34px}.talk h2{font:800 1.35rem var(--f-display);margin:0 0 12px}
+.reacts{display:flex;flex-wrap:wrap;gap:8px}
+.react{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font:700 .95rem var(--f-body);color:var(--ink)}
+.react .e{font-size:1.25rem;line-height:1}.react .n:empty{display:none}
+.react[aria-pressed="true"]{border-color:var(--amber);background:rgba(245,179,1,.16)}
+.cmt{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.cmt.waiting{border-style:dashed;opacity:.85}
+.cmt .who{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}.cmt .who b{color:var(--ink);font-size:1rem}
+.cmt p{margin:.5em 0 0;font:1.02rem/1.6 var(--f-body);overflow-wrap:anywhere}
+.cform{display:flex;flex-direction:column;gap:12px;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cform label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.92rem}
+.cform input,.cform textarea{font:1rem var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.cform textarea{resize:vertical;min-height:110px}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform .btn{align-self:flex-start}
+.cnote{margin:0;font-size:.9rem;min-height:1.2em}.cnote.ok{color:#15803d}.cnote.bad{color:#b91c1c}
+.small{font-size:.85rem}.muted{color:var(--muted)}
 .more h2{font:800 1.4rem var(--f-display);margin:0 0 14px}
 .promo{max-width:700px;margin:28px auto 0;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .promo p{margin:0;flex:1;min-width:220px;color:#cfd6ea}.promo strong{color:#fff}
@@ -159,9 +177,24 @@ Rules:
     <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fshelftill.com%2Fblog%2F7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session%2F" target="_blank" rel="noopener">Facebook</a>
     <button class="btn" type="button" id="copyLink">Copy link</button>
   </div>
+  <section class="talk" id="talk" data-slug="7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session" aria-labelledby="talkTitle">
+    <h2 id="talkTitle">What did you think?</h2>
+    <div class="reacts" id="reacts" role="group" aria-label="React to this post"></div>
+    <h2 id="cCount" style="margin-top:30px">Comments</h2>
+    <div id="cList"><p class="muted">Loading comments…</p></div>
+    <form id="cForm" class="cform" novalidate>
+      <label for="cName">Your name<input id="cName" maxlength="40" autocomplete="name" required></label>
+      <label for="cText">Your comment<textarea id="cText" rows="4" maxlength="2000" required></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input id="cWeb" tabindex="-1" autocomplete="off"></label>
+      <button class="btn amber" id="cSend" type="submit">Post comment</button>
+      <p class="cnote" id="cNote" role="status"></p>
+      <p class="small muted">Comments appear after they're approved. Please be kind. See our <a href="../../privacy.html">privacy policy</a>.</p>
+    </form>
+  </section>
 </article>
 <div class="promo"><p><strong>Run a shop?</strong> Shelf &amp; Till keeps your sales, stock and debtors on your phone. Free to start.</p><a class="btn amber" href="../../">See how it works</a></div>
 
+<script src="../fb.js" defer></script><script src="../comments.js" defer></script>
 <script>(function(){var b=document.getElementById("copyLink");if(!b)return;b.addEventListener("click",function(){var u="https://shelftill.com/blog/7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session/";
 if(navigator.share){navigator.share({title:"7 AI Prompting Mistakes That Break Your Code (And How to Structure Coding Sessions Instead)",url:u}).catch(function(){});return;}
 if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="Link copied";});}});})();</script>
