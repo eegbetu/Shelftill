@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Silent War Between Developers and Vibe Coders, From Someone in the Middle · The After Image</title>
+<meta name="description" content="Developers and vibe coders are quietly at war. Having listened to both sides, here's what each gets right, and wrong.">
+<link rel="canonical" href="https://shelftill.com/blog/the-silent-war-between-developers-and-vibe-coders-from-someone-in-the-middle/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Silent War Between Developers and Vibe Coders, From Someone in the Middle · The After Image">
+<meta property="og:description" content="Developers and vibe coders are quietly at war. Having listened to both sides, here's what each gets right, and wrong.">
+<meta property="og:url" content="https://shelftill.com/blog/the-silent-war-between-developers-and-vibe-coders-from-someone-in-the-middle/">
+<meta property="og:image" content="https://shelftill.com/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#16244a">
+<link rel="icon" href="../../icon.png">
+<link rel="alternate" type="application/rss+xml" title="The After Image · Shelf &amp; Till" href="https://shelftill.com/blog/feed.xml">
+<script>try{var t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{--bg:#f3f4f8;--paper:#fff;--sunk:#e8ebf2;--line:#d9deea;--ink:#141c33;--muted:#5b6479;--navy:#16244a;--amber:#f5b301;--link:#1d4ed8;
+--f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-read:"Source Serif 4",Georgia,"Times New Roman",serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1322;--paper:#171e33;--sunk:#10162a;--line:#2a3350;--ink:#e7eaf3;--muted:#9ba3ba;--link:#f5c84a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1322;--paper:#171e33;--sunk:#10162a;--line:#2a3350;--ink:#e7eaf3;--muted:#9ba3ba;--link:#f5c84a;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body)}
+a{color:var(--link)}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:18px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.mark{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center}.mark svg{width:24px;height:24px}
+.brand b{font:800 1.2rem/1 var(--f-display)}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{color:#cfd6ea;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:99px}
+nav.main a:hover,nav.main a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;font:700 .95rem var(--f-body);text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#141c33}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hero{padding:44px 0 18px}
+.hero h1{margin:0;font:800 clamp(2rem,5vw,3rem)/1.05 var(--f-display);letter-spacing:-.02em}
+.hero p{margin:10px 0 0;color:var(--muted);font-size:1.1rem}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:18px 0 56px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--sunk)}
+.card .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{margin:0;font:700 1.3rem/1.2 var(--f-display);letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.card:hover h2{text-decoration:underline;text-underline-offset:3px}
+.card.first{grid-column:1/-1}
+@media (min-width:760px){.card.first{flex-direction:row}.card.first img{width:55%;aspect-ratio:auto;min-height:300px}.card.first .in{justify-content:center;padding:28px 32px}.card.first h2{font-size:2rem}}
+.meta{font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:18px;padding:40px;text-align:center;color:var(--muted);margin:18px 0 60px}
+article{max-width:700px;margin:0 auto;padding:40px 0 20px}
+article h1{font:800 clamp(2rem,5.2vw,3rem)/1.08 var(--f-display);letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
+article .lede{color:var(--muted);font-size:1.15rem;margin:0 0 18px}
+.byline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--muted);font-size:.92rem;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.body{font:1.18rem/1.75 var(--f-read);padding-top:10px}
+.body p{margin:1.1em 0}.body h2,.body h3,.body h4{font-family:var(--f-display);line-height:1.2;margin:1.6em 0 .5em}
+.body h2{font-size:1.6rem}.body h3{font-size:1.3rem}
+.body img{max-width:100%;height:auto;border-radius:12px}
+.body figure{margin:1.6em 0}.body figcaption{font:.88rem var(--f-body);color:var(--muted);text-align:center;margin-top:8px}
+.body blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.1em;border-left:4px solid var(--amber);color:var(--muted);font-style:italic}
+.body pre{background:var(--sunk);padding:14px 16px;border-radius:10px;overflow:auto;font-size:.9rem}
+.body pre.box{white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid var(--amber);font-size:.92rem;line-height:1.55}
+.body pre.box code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--sunk);padding:.1em .35em;border-radius:5px}
+.body pre code{background:none;padding:0}
+.body hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.body ul,.body ol{padding-left:1.3em}.body li{margin:.35em 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 0}.tags span{background:var(--sunk);border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:30px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.share b{margin-right:6px}
+.more{max-width:1100px;margin:10px auto 0;padding:30px 0 60px}
+.talk{margin-top:34px}.talk h2{font:800 1.35rem var(--f-display);margin:0 0 12px}
+.reacts{display:flex;flex-wrap:wrap;gap:8px}
+.react{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font:700 .95rem var(--f-body);color:var(--ink)}
+.react .e{font-size:1.25rem;line-height:1}.react .n:empty{display:none}
+.react[aria-pressed="true"]{border-color:var(--amber);background:rgba(245,179,1,.16)}
+.cmt{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.cmt.waiting{border-style:dashed;opacity:.85}
+.cmt .who{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}.cmt .who b{color:var(--ink);font-size:1rem}
+.cmt p{margin:.5em 0 0;font:1.02rem/1.6 var(--f-body);overflow-wrap:anywhere}
+.cform{display:flex;flex-direction:column;gap:12px;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cform label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.92rem}
+.cform input,.cform textarea{font:1rem var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.cform textarea{resize:vertical;min-height:110px}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform .btn{align-self:flex-start}
+.cnote{margin:0;font-size:.9rem;min-height:1.2em}.cnote.ok{color:#15803d}.cnote.bad{color:#b91c1c}
+.small{font-size:.85rem}.muted{color:var(--muted)}
+.more h2{font:800 1.4rem var(--f-display);margin:0 0 14px}
+.promo{max-width:700px;margin:28px auto 0;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.promo p{margin:0;flex:1;min-width:220px;color:#cfd6ea}.promo strong{color:#fff}
+footer{border-top:1px solid var(--line);padding:26px 0 calc(32px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}footer a{color:var(--ink);font-weight:600}
+@media (max-width:640px){nav.main a.hide-sm{display:none}nav.main a{padding:8px 9px}.body{font-size:1.1rem}}
+</style>
+<meta property="article:published_time" content="2026-11-30"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Silent War Between Developers and Vibe Coders, From Someone in the Middle","datePublished":"2026-11-30","author":{"@type":"Person","name":"Stranger"},"description":"Developers and vibe coders are quietly at war. Having listened to both sides, here's what each gets right, and wrong.","mainEntityOfPage":"https://shelftill.com/blog/the-silent-war-between-developers-and-vibe-coders-from-someone-in-the-middle/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="../../" aria-label="Shelf &amp; Till home"><span class="mark" aria-hidden="true"><svg viewBox="96 80 320 340"><path d="M136 96h240a16 16 0 0 1 16 16v300l-32-20-32 20-32-20-32 20-32-20-32 20-32-20-32 20V112a16 16 0 0 1 16-16z" fill="#fff"/><g fill="#16244a"><rect x="172" y="150" width="12" height="120"/><rect x="194" y="150" width="6" height="120"/><rect x="210" y="150" width="16" height="120"/><rect x="236" y="150" width="6" height="120"/><rect x="252" y="150" width="10" height="120"/><rect x="272" y="150" width="6" height="120"/><rect x="288" y="150" width="14" height="120"/><rect x="312" y="150" width="6" height="120"/><rect x="328" y="150" width="12" height="120"/></g><rect x="176" y="306" width="160" height="14" rx="7" fill="#f5b301"/><rect x="176" y="336" width="104" height="14" rx="7" fill="#f5b301"/></svg></span><b>Shelf &amp; Till</b></a>
+  <nav class="main" aria-label="Main"><a href="../../" class="hide-sm">Home</a><a href="../../blog/" aria-current="page">Blog</a><a href="../../news/">News</a><a href="../../app/" class="hide-sm">Sign in</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+  <a href="../" style="font-weight:700;text-decoration:none">← The After Image</a>
+  <h1>The Silent War Between Developers and Vibe Coders, From Someone in the Middle</h1>
+  <div class="byline"><span>By <b>Stranger</b></span><span>30 November 2026</span><span>4 min read</span></div>
+  <div class="body">
+<p>There's a quiet war going on in tech, and most people outside it haven't noticed.</p>
+<p>On one side are traditional developers: people who spent years learning to write code line by line, debugging at 2am, reading documentation nobody else would touch. On the other side are vibe coders: people who build apps by describing what they want to an AI, testing what comes back, and repeating until it works.</p>
+<p>I've spent time listening to and reading both sides: on X (formerly Twitter), and in the comment sections of TikTok posts arguing for or against vibe coding. The more I listen, the more I think both sides are partly right, and both are missing something.</p>
+<h2>What vibe coding actually means</h2>
+<p>Vibe coding is building software by telling an AI what you want in plain language, letting it write the code, and steering it by what you see. You don't type every line. You describe, test, complain, and repeat.</p>
+<p>To its fans, it's freedom. To its critics, it's a shortcut that skips the part that matters and undermines the effort it took them to master software building.</p>
+<h2>What traditional developers are usually worried about</h2>
+<p>When I listen to experienced developers, the same concerns come up again and again.</p>
+<p><strong>&quot;They don't understand what they've built.&quot;</strong> An app can look perfect in a demo and still be fragile underneath. If you don't know why it works, you won't know why it breaks.</p>
+<p><strong>&quot;Security is an afterthought.&quot;</strong> Passwords stored badly. Databases open to anyone. Customer data exposed because nobody thought to lock it down. The AI builds what you ask for, and many people don't know to ask for safety.</p>
+<p><strong>&quot;We get called to clean up the mess.&quot;</strong> When a vibe-coded app breaks under real users, it's often a professional developer who gets hired to fix code nobody fully understands.</p>
+<p><strong>&quot;It cheapens the craft.&quot;</strong> Years of learning, and someone with a chatbot calls themselves a software founder overnight. That stings.</p>
+<p>Some of this is fair. Some of it, if we're being honest, is also fear: if anyone can build an app, what happens to the people who used to build it for them?</p>
+<h2>What vibe coders are worried about</h2>
+<p>Then I listen to vibe coders, and I hear a different story.</p>
+<p><strong>&quot;The gate was always closed to people like us.&quot;</strong> For decades, building software meant a computer science degree, an expensive laptop, years of free time, or money to pay someone. Most people never got through that gate.</p>
+<p><strong>&quot;We're solving our own problems.&quot;</strong> The shop owner who builds a tool for their own business wasn't going to hire a software agency anyway. They're not stealing anyone's job. They're filling a gap nobody else was filling.</p>
+<p><strong>&quot;We get mocked instead of taught.&quot;</strong> Asking a beginner question in a developer forum can feel like walking into a room that wants you to leave.</p>
+<p><strong>&quot;Your app won't work.&quot;</strong> Some say it as a genuine warning. But to many vibe coders, it doesn't sound like concern. It sounds like people who'd rather see us fail, so they can stay above us.</p>
+<h2>Where both sides are right</h2>
+<p>Developers are right that building isn't the same as understanding. An app that handles people's money, records or personal details needs to be safe, tested, and maintained, not just working on the builder's phone.</p>
+<p>Vibe coders are right that the old gatekeeping kept talented people out for no good reason. Lowering the barrier to entry isn't the same as lowering the standard.</p>
+<h2>What each side could do better</h2>
+<p><strong>Developers:</strong> most vibe coders will eventually need you, and many will become you, because building something real makes people curious about how it works. Teach instead of mocking. The next great engineer might be someone who started by vibe coding.</p>
+<p><strong>Vibe coders:</strong> shipping isn't the finish line. Ask the AI to explain things, not just fix them. Test on real devices. Take security seriously before your users pay the price. If you can't explain what your app does with people's data, you're not ready to launch.</p>
+<h2>The war nobody needs</h2>
+<p>I don't think the future is vibe coders versus real developers. I think it's builders who know what they don't know, and aren't too proud to learn, working next to experts who know a lot and aren't too proud to share.</p>
+<p>As someone who builds with AI myself, I'm trying to be the kind of builder both sides can respect.</p>
+<p>If you're a developer, tell me what vibe coders get wrong. If you're a vibe coder, tell me what you wish developers understood. I'm listening to both.</p>
+  </div>
+  <div class="tags"><span>vibe coding</span><span>AI</span><span>software development</span><span>opinion</span></div>
+  <div class="share"><b>Share</b>
+    <a class="btn" href="https://wa.me/?text=The%20Silent%20War%20Between%20Developers%20and%20Vibe%20Coders%2C%20From%20Someone%20in%20the%20Middle%20https%3A%2F%2Fshelftill.com%2Fblog%2Fthe-silent-war-between-developers-and-vibe-coders-from-someone-in-the-middle%2F" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn" href="https://x.com/intent/post?text=The%20Silent%20War%20Between%20Developers%20and%20Vibe%20Coders%2C%20From%20Someone%20in%20the%20Middle&url=https%3A%2F%2Fshelftill.com%2Fblog%2Fthe-silent-war-between-developers-and-vibe-coders-from-someone-in-the-middle%2F" target="_blank" rel="noopener">X</a>
+    <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fshelftill.com%2Fblog%2Fthe-silent-war-between-developers-and-vibe-coders-from-someone-in-the-middle%2F" target="_blank" rel="noopener">Facebook</a>
+    <button class="btn" type="button" id="copyLink">Copy link</button>
+  </div>
+  <section class="talk" id="talk" data-slug="the-silent-war-between-developers-and-vibe-coders-from-someone-in-the-middle" aria-labelledby="talkTitle">
+    <h2 id="talkTitle">What did you think?</h2>
+    <div class="reacts" id="reacts" role="group" aria-label="React to this post"></div>
+    <h2 id="cCount" style="margin-top:30px">Comments</h2>
+    <div id="cList"><p class="muted">Loading comments…</p></div>
+    <form id="cForm" class="cform" novalidate>
+      <label for="cName">Your name<input id="cName" maxlength="40" autocomplete="name" required></label>
+      <label for="cText">Your comment<textarea id="cText" rows="4" maxlength="2000" required></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input id="cWeb" tabindex="-1" autocomplete="off"></label>
+      <button class="btn amber" id="cSend" type="submit">Post comment</button>
+      <p class="cnote" id="cNote" role="status"></p>
+      <p class="small muted">Comments appear after they're approved. Please be kind. See our <a href="../../privacy.html">privacy policy</a>.</p>
+    </form>
+  </section>
+</article>
+<div class="promo"><p><strong>Run a shop?</strong> Shelf &amp; Till keeps your sales, stock and debtors on your phone. Free to start.</p><a class="btn amber" href="../../">See how it works</a></div>
+<section class="more"><h2>More from the blog</h2><div class="list" style="padding-top:0"><a class="card" href="../7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session/"><div class="in"><span class="meta">30 November 2026 · 5 min read</span><h2>7 AI Prompting Mistakes That Break Your Code (And How to Structure Coding Sessions Instead)</h2><p>If you have ever tried building software with AI without a computer science background, you know the exact moment everything falls apart. The first two prompts feel like magic. You…</p></div></a></div></section>
+<script src="../fb.js" defer></script><script src="../comments.js" defer></script>
+<script>(function(){var b=document.getElementById("copyLink");if(!b)return;b.addEventListener("click",function(){var u="https://shelftill.com/blog/the-silent-war-between-developers-and-vibe-coders-from-someone-in-the-middle/";
+if(navigator.share){navigator.share({title:"The Silent War Between Developers and Vibe Coders, From Someone in the Middle",url:u}).catch(function(){});return;}
+if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="Link copied";});}});})();</script>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="../../">Shelf &amp; Till</a><a href="../../blog/">Blog</a><a href="../../news/">News</a><a href="../../blog/feed.xml">Subscribe (RSS)</a><a href="../../privacy.html">Privacy</a><a href="mailto:stillunsolvedw1x@gmail.com">Contact</a></div>
+  <div>© 2026 Stranger. All rights reserved.</div>
+</div></footer>
+</body>
+</html>
