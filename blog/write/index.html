@@ -14,6 +14,19 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="After Image">
+<script>
+// If the phone is showing this page in "desktop site" mode (laid out ~980px wide on a ~400px screen),
+// scale it up so it fills the screen at normal size.
+(function(){
+  function fit(){
+    var r = document.documentElement; r.style.zoom = "";
+    var sw = screen.width, w = window.innerWidth;
+    var touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+    if (touch && sw && sw < 760 && w > sw * 1.35) r.style.zoom = (w / sw).toFixed(3);
+  }
+  fit(); window.addEventListener("orientationchange", function(){ setTimeout(fit, 300); }); window.addEventListener("resize", function(){ clearTimeout(fit.t); fit.t = setTimeout(fit, 200); });
+})();
+</script>
 <script>try{var t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
