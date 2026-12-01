@@ -160,6 +160,24 @@ nav.tabs button[aria-current="page"]{color:var(--accent);box-shadow:inset 0 3px 
 .itr{display:grid;padding:6px 0;border-bottom:1px solid var(--line)}
 .itr:last-of-type{border-bottom:0}
 .ith{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.itr.ith,.itr.ln{grid-template-columns:minmax(0,1fr) 64px 100px 96px 32px;gap:6px;align-items:center}
+.ln label{display:block;min-width:0;margin:0}
+.ln .lbl{display:none}
+.ln .input{width:100%}
+/* Phones (or big text): each item is a small card. Item on its own line; Qty, Price and Amount below, labelled. */
+@media (max-width:600px){
+  .itr.ith{display:none}
+  .itr.ln{grid-template-columns:76px minmax(0,1fr) minmax(0,1fr) 36px;grid-template-areas:"name name name del" "qty price amt amt";row-gap:8px;column-gap:8px;padding:12px 0;align-items:end}
+  .ln .c-name{grid-area:name}.ln .c-qty{grid-area:qty}.ln .c-price{grid-area:price}.ln .c-amt{grid-area:amt}.ln .c-del{grid-area:del;align-self:start}
+  .ln .lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+  .ln .c-amt [data-fsub]{min-height:42px;display:flex;align-items:center;justify-content:flex-end;font-size:15px}
+}
+@media (max-width:380px){
+  .itr.ln{grid-template-columns:64px minmax(0,1fr) 36px;grid-template-areas:"name name del" "qty price price" "amt amt amt"}
+  .ln .c-amt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ln .c-amt .lbl{margin:0}
+  .ln .c-amt [data-fsub]{min-height:0}
+}
 .qty button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:18px}
 .qty span{min-width:26px;text-align:center}
 
@@ -200,7 +218,7 @@ body.authing header.top, body.authing main, body.authing nav.tabs, body.authing 
 .auth-err{color:var(--bad);font-size:14px;margin:0}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);font-weight:600;text-decoration:underline;cursor:pointer}
 </style>
-  <script type="module" crossorigin src="./assets/index-CtEQ8pMh.js"></script>
+  <script type="module" crossorigin src="./assets/index-BklfzFEL.js"></script>
 </head>
 <body class="authing">
 <div id="auth"></div>
