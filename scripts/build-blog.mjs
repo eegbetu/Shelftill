@@ -64,6 +64,14 @@ function markdown(md) {
     // A box of text indented by 4 spaces (or a tab), e.g. a prompt or code sample: shown exactly as written
     if (/^( {4}|\t)/.test(l)) { const buf = []; while (i < lines.length && (/^( {4}|\t)/.test(lines[i]) || (isBlank(lines[i]) && /^( {4}|\t)/.test(lines[i + 1] || "")))) buf.push(lines[i++].replace(/^( {4}|\t)/, "")); out.push(`<pre class="box"><code>${esc(buf.join("\n"))}</code></pre>`); continue; }
     if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) { const n = Math.min(6, Math.max(2, m[1].length)); out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
+    // A table: lines starting with "|", the second one being |---|---|.
+    if (/^\s*\|/.test(l) && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1] || "")) {
+      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const headRow = cells(l); i += 2; const rows = [];
+      while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(cells(lines[i++]));
+      out.push(`<div class="tblwrap"><table><thead><tr>${headRow.map(c => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      continue;
+    }
     if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
     if (/^\s*>/.test(l)) { const buf = []; while (i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, "")); out.push(`<blockquote>${markdown(buf.join("\n"))}</blockquote>`); continue; }
     if (/^\s*[-*+]\s+/.test(l)) { const items = []; while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*[-*+]\s+/, "")); out.push(`<ul>${items.map(t => `<li>${inline(t)}</li>`).join("")}</ul>`); continue; }
@@ -169,6 +177,10 @@ article .lede{color:var(--muted);font-size:1.15rem;margin:0 0 18px}
 .body blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.1em;border-left:4px solid var(--amber);color:var(--muted);font-style:italic}
 .body pre{background:var(--sunk);padding:14px 16px;border-radius:10px;overflow:auto;font-size:.9rem}
 .body pre.box{white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid var(--amber);font-size:.92rem;line-height:1.55}
+.body .tblwrap{overflow-x:auto;margin:1.4em 0;-webkit-overflow-scrolling:touch}
+.body table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.45}
+.body th,.body td{border:1px solid var(--line);padding:.55em .7em;text-align:left;vertical-align:top}
+.body th{background:var(--sunk);font-weight:700}
 .body pre.box code{font-family:ui-monospace,Menlo,Consolas,monospace}
 .body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--sunk);padding:.1em .35em;border-radius:5px}
 .body pre code{background:none;padding:0}
