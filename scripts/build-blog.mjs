@@ -258,6 +258,7 @@ ${body}
   <div>© ${new Date().getFullYear()} ${esc(cfg.author)}. All rights reserved.</div>
 </div></footer>
 <script src="/menu.js" defer></script>
+<!-- Cloudflare Web Analytics: counts visits without cookies --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9be0e72364d247eaa6387ae0c4b80c9b"}'></script>
 </body>
 </html>
 `;
