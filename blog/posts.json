@@ -2,6 +2,15 @@
  "title": "The After Image",
  "posts": [
   {
+   "file": "2026-12-03-how-i-fix-ai-written-code-when-it-breaks-without-a-computer-science-degree.md",
+   "slug": "how-i-fix-ai-written-code-when-it-breaks-without-a-computer-science-degree",
+   "title": "How I Fix AI-Written Code When It Breaks (Without a Computer Science Degree)",
+   "date": "2026-12-03",
+   "description": "What actually happens when an app built with AI breaks, and the simple routine I use to find the problem, fix it and stop it coming back.",
+   "image": "",
+   "minutes": 6
+  },
+  {
    "file": "2026-11-30-7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session.md",
    "slug": "7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session",
    "title": "7 AI Prompting Mistakes That Break Your Code (And How to Structure Coding Sessions Instead)",
