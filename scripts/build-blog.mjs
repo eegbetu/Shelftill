@@ -25,6 +25,10 @@ const attr = esc;
 // Links and pictures may only point to web pages, our own files or email: nothing that could run code.
 function safeHref(u) {
   u = String(u || "").trim();
+  // "https:///blog/x/" (an address of this site pasted after the Link button's https://) means "/blog/x/".
+  u = u.replace(/^https?:\/{3,}/i, "/");
+  // Our own site written in full: keep it on this site.
+  u = u.replace(/^https?:\/\/(www\.)?shelftill\.com(?=\/|$)/i, "") || "/";
   if (/^(https?:|mailto:)/i.test(u)) return u;
   if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return "";
   return u; // a relative link, e.g. images/photo.jpg or /news/

@@ -359,7 +359,7 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
       else if (t === "ul") linePrefix("- ");
       else if (t === "ol") linePrefix(function(i){ return (i + 1) + ". "; });
       else if (t === "link") { var s = body.selectionStart, e = body.selectionEnd, words = body.value.slice(s, e) || "link text";
-        body.setRangeText("[" + words + "](https://)", s, e, "end"); var at = s + words.length + 3; body.selectionStart = at + 8; body.selectionEnd = at + 8; body.focus(); body.dispatchEvent(new Event("input")); toast("Type or paste the web address after https://"); }
+        body.setRangeText("[" + words + "](https://)", s, e, "end"); var at = s + words.length + 3; body.selectionStart = at; body.selectionEnd = at + 8; body.focus(); body.dispatchEvent(new Event("input")); toast("Paste the address now. It replaces the highlighted https://"); }
     });
   });
 
