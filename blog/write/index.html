@@ -71,7 +71,9 @@ ol.steps{padding-left:1.2em;margin:0 0 14px}ol.steps li{margin:6px 0}
 .tools::-webkit-scrollbar{display:none}
 .tool{flex:1 1 0;min-width:34px;max-width:52px;height:42px;border:1px solid var(--line);background:var(--paper);border-radius:10px;font-weight:800;cursor:pointer;padding:0}
 .tool[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.body{width:100%;min-height:50vh;border:0;background:transparent;font:1.12rem/1.7 var(--f-read);padding:8px 2px;resize:none;overflow:hidden}
+/* The post box keeps a fixed height and scrolls inside itself, so the phone always keeps the cursor in view
+   (a box that grows with the text made the page jump while editing long posts). */
+.body{width:100%;height:calc(100vh - 210px);height:calc(100dvh - 210px);min-height:260px;border:0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);background:transparent;font:1.12rem/1.7 var(--f-read);padding:8px 2px;resize:none;overflow-y:auto;overscroll-behavior:contain}
 .preview{font:1.12rem/1.75 var(--f-read);padding:6px 2px}
 .preview h2,.preview h3{font-family:var(--f-display)}
 .preview img{max-width:100%;border-radius:10px}
@@ -326,12 +328,22 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
     $("#saveDraft").textContent = cur.published ? "Unpublish" : "Save draft";
     $("#saveNote").textContent = p ? (cur.published ? "Published" : "Draft") : "Not saved yet";
     setPreview(false); status("#editStatus", ""); dirty = !!useSaved;
-    show("#vEdit"); grow(title); grow(body); if (!p) title.focus();
+    show("#vEdit"); grow(title); sizeBody(); if (!p) title.focus();
   }
   function keepLocal(){ dirty = true; $("#saveNote").textContent = "Unsaved changes"; try { localStorage.setItem(LOCAL, JSON.stringify({path: cur.path, title: title.value, body: body.value, desc: $("#desc").value, tags: $("#tags").value})); } catch(e){} }
   title.addEventListener("input", function(){ grow(title); keepLocal(); });
   title.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); body.focus(); } });
-  body.addEventListener("input", function(){ grow(body); keepLocal(); });
+  body.addEventListener("input", function(){ keepLocal(); });
+  // Size the post box to the screen in JavaScript too: when the page is scaled up for "desktop site" mode,
+  // CSS screen heights come out several times too tall.
+  function sizeBody(){ var z = parseFloat(document.documentElement.style.zoom) || 1;
+    if (z !== 1) body.style.height = Math.max(260, Math.round(window.innerHeight / z - 210)) + "px"; else body.style.height = ""; }
+  window.addEventListener("resize", function(){ clearTimeout(sizeBody.t); sizeBody.t = setTimeout(sizeBody, 250); }); sizeBody();
+  // When you tap into the post, line the box up just under the toolbar so all of it is on screen.
+  body.addEventListener("focus", function(){ setTimeout(function(){
+    var top = document.querySelector(".tools").getBoundingClientRect().bottom;
+    var r = body.getBoundingClientRect(); if (Math.abs(r.top - top) > 4) window.scrollBy(0, r.top - top);
+  }, 250); });
   ["#desc", "#tags"].forEach(function(id){ $(id).addEventListener("input", keepLocal); });
   window.addEventListener("beforeunload", function(e){ if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
