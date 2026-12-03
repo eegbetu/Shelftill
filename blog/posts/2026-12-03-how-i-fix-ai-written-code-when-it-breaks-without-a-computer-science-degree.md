@@ -3,6 +3,7 @@ title: How I Fix AI-Written Code When It Breaks (Without a Computer Science Degr
 date: 2026-12-03
 description: What actually happens when an app built with AI breaks, and the simple routine I use to find the problem, fix it and stop it coming back.
 tags: vibe coding, AI, software development, AI coding, debugging
+draft: true
 ---
 The first time something I built with AI broke in front of a real user, I panicked.
 
