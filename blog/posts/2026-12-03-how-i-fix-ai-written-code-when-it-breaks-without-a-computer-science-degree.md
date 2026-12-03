@@ -80,7 +80,7 @@ Some of these rules came from my own mistakes, and some from the 7 AI prompting 
 
 What I've learned
 
-The people who say "you don't understand your own code" have a point, and I wrote about that tension in The Silent War Between Developers and Vibe Coders. But understanding grows. Every bug I've fixed has taught me something about how the thing I'm building actually works: how pages fit different screens, how a database decides who can save what, why one small change can break something far away.
+The people who say "you don't understand your own code" have a point, and I wrote about that tension in [The Silent War Between Developers and Vibe Coders](https://shelftill.com/blog/the-silent-war-between-developers-and-vibe-coders-from-someone-in-the-middle/ ). But understanding grows. Every bug I've fixed has taught me something about how the thing I'm building actually works: how pages fit different screens, how a database decides who can save what, why one small change can break something far away.
 
 I still don't know every line of my code. But I know how to find the line that matters, and I know how to check that the fix really worked.
 
