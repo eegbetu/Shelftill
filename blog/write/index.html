@@ -303,7 +303,15 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
 
   /* ---------- Editor ---------- */
   var title = $("#title"), body = $("#body");
-  function grow(t){ t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }
+  // Fit the box to its text. Measuring briefly shrinks it, which made the page jump to the top while
+  // editing a long post, so hold the page height and scroll position steady while we measure.
+  function grow(t){
+    var y = window.scrollY, hold = document.documentElement.scrollHeight;
+    document.body.style.minHeight = hold + "px";
+    t.style.height = "auto"; t.style.height = t.scrollHeight + "px";
+    document.body.style.minHeight = "";
+    if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+  }
   function openEditor(p){
     var saved = null; try { saved = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch(e){}
     cur = p ? { path: p.path, sha: p.sha, published: !/^(true|yes)$/i.test(p.meta.draft || ""), meta: p.meta } : { path: "", sha: "", published: false, meta: {} };
