@@ -2,6 +2,15 @@
  "title": "The After Image",
  "posts": [
   {
+   "file": "2026-12-04-from-idea-to-play-store-without-a-computer-science-degree-every-step-i-took.md",
+   "slug": "from-idea-to-play-store-without-a-computer-science-degree-every-step-i-took",
+   "title": "From Idea to Play Store Without a Computer Science Degree: Every Step I Took",
+   "date": "2026-12-04",
+   "description": "Building the app with AI was the easy part. Here is everything that came after: saving it, putting it online, a real domain, Google Play's tester rule, and why iPhone is a different story.",
+   "image": "",
+   "minutes": 8
+  },
+  {
    "file": "2026-12-03-how-i-fix-ai-written-code-when-it-breaks-without-a-computer-science-degree.md",
    "slug": "how-i-fix-ai-written-code-when-it-breaks-without-a-computer-science-degree",
    "title": "How I Fix AI-Written Code When It Breaks (Without a Computer Science Degree)",

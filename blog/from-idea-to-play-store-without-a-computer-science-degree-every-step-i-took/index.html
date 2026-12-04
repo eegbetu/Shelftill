@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>From Idea to Play Store Without a Computer Science Degree: Every Step I Took · The After Image</title>
+<meta name="description" content="Building the app with AI was the easy part. Here is everything that came after: saving it, putting it online, a real domain, Google Play's tester rule, and why iPhone is a different story.">
+<link rel="canonical" href="https://shelftill.com/blog/from-idea-to-play-store-without-a-computer-science-degree-every-step-i-took/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From Idea to Play Store Without a Computer Science Degree: Every Step I Took · The After Image">
+<meta property="og:description" content="Building the app with AI was the easy part. Here is everything that came after: saving it, putting it online, a real domain, Google Play's tester rule, and why iPhone is a different story.">
+<meta property="og:url" content="https://shelftill.com/blog/from-idea-to-play-store-without-a-computer-science-degree-every-step-i-took/">
+<meta property="og:image" content="https://shelftill.com/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#16244a">
+<link rel="icon" href="../../icon.png">
+<link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="The After Image · Shelf &amp; Till" href="https://shelftill.com/blog/feed.xml">
+<script>try{var t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"></noscript>
+<style>
+:root{--bg:#f3f4f8;--paper:#fff;--sunk:#e8ebf2;--line:#d9deea;--ink:#141c33;--muted:#5b6479;--navy:#16244a;--amber:#f5b301;--link:#1d4ed8;
+--f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-read:"Source Serif 4",Georgia,"Times New Roman",serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1322;--paper:#171e33;--sunk:#10162a;--line:#2a3350;--ink:#e7eaf3;--muted:#9ba3ba;--link:#f5c84a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1322;--paper:#171e33;--sunk:#10162a;--line:#2a3350;--ink:#e7eaf3;--muted:#9ba3ba;--link:#f5c84a;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body)}
+a{color:var(--link)}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:18px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.mark{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center}.mark svg{width:24px;height:24px}
+.brand b{font:800 1.2rem/1 var(--f-display)}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{color:#cfd6ea;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:99px}
+nav.main a:hover,nav.main a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;font:700 .95rem var(--f-body);text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#141c33}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hero{padding:44px 0 18px}
+.hero h1{margin:0;font:800 clamp(2rem,5vw,3rem)/1.05 var(--f-display);letter-spacing:-.02em}
+.hero p{margin:10px 0 0;color:var(--muted);font-size:1.1rem}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:18px 0 56px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--sunk)}
+.card .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{margin:0;font:700 1.3rem/1.2 var(--f-display);letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.card:hover h2{text-decoration:underline;text-underline-offset:3px}
+.card.first{grid-column:1/-1}
+@media (min-width:760px){.card.first{flex-direction:row}.card.first img{width:55%;aspect-ratio:auto;min-height:300px}.card.first .in{justify-content:center;padding:28px 32px}.card.first h2{font-size:2rem}}
+.meta{font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:18px;padding:40px;text-align:center;color:var(--muted);margin:18px 0 60px}
+article{max-width:700px;margin:0 auto;padding:40px 0 20px}
+article h1{font:800 clamp(2rem,5.2vw,3rem)/1.08 var(--f-display);letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
+article .lede{color:var(--muted);font-size:1.15rem;margin:0 0 18px}
+.byline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--muted);font-size:.92rem;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.body{font:1.18rem/1.75 var(--f-read);padding-top:10px}
+.body p{margin:1.1em 0}.body h2,.body h3,.body h4{font-family:var(--f-display);line-height:1.2;margin:1.6em 0 .5em}
+.body h2{font-size:1.6rem}.body h3{font-size:1.3rem}
+.body img{max-width:100%;height:auto;border-radius:12px}
+.body figure{margin:1.6em 0}.body figcaption{font:.88rem var(--f-body);color:var(--muted);text-align:center;margin-top:8px}
+.body blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.1em;border-left:4px solid var(--amber);color:var(--muted);font-style:italic}
+.body pre{background:var(--sunk);padding:14px 16px;border-radius:10px;overflow:auto;font-size:.9rem}
+.body pre.box{white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid var(--amber);font-size:.92rem;line-height:1.55}
+.body .tblwrap{overflow-x:auto;margin:1.4em 0;-webkit-overflow-scrolling:touch}
+.body table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.45}
+.body th,.body td{border:1px solid var(--line);padding:.55em .7em;text-align:left;vertical-align:top}
+.body th{background:var(--sunk);font-weight:700}
+.body pre.box code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--sunk);padding:.1em .35em;border-radius:5px}
+.body pre code{background:none;padding:0}
+.body hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.body ul,.body ol{padding-left:1.3em}.body li{margin:.35em 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 0}.tags span{background:var(--sunk);border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:30px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.share b{margin-right:6px}
+.more{max-width:1100px;margin:10px auto 0;padding:30px 0 60px}
+.talk{margin-top:34px}.talk h2{font:800 1.35rem var(--f-display);margin:0 0 12px}
+.reacts{display:flex;flex-wrap:wrap;gap:8px}
+.react{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font:700 .95rem var(--f-body);color:var(--ink)}
+.react .e{font-size:1.25rem;line-height:1}.react .n:empty{display:none}
+.react[aria-pressed="true"]{border-color:var(--amber);background:rgba(245,179,1,.16)}
+.cmt{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.cmt.waiting{border-style:dashed;opacity:.85}
+.cmt .who{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}.cmt .who b{color:var(--ink);font-size:1rem}
+.cmt p{margin:.5em 0 0;font:1.02rem/1.6 var(--f-body);overflow-wrap:anywhere}
+.cform{display:flex;flex-direction:column;gap:12px;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cform label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.92rem}
+.cform input,.cform textarea{font:1rem var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.cform textarea{resize:vertical;min-height:110px}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform .btn{align-self:flex-start}
+.cnote{margin:0;font-size:.9rem;min-height:1.2em}.cnote.ok{color:#15803d}.cnote.bad{color:#b91c1c}
+.small{font-size:.85rem}.muted{color:var(--muted)}
+.more h2{font:800 1.4rem var(--f-display);margin:0 0 14px}
+.promo{max-width:700px;margin:28px auto 0;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.promo p{margin:0;flex:1;min-width:220px;color:#cfd6ea}.promo strong{color:#fff}
+footer{border-top:1px solid var(--line);padding:26px 0 calc(32px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}footer a{color:var(--ink);font-weight:600}
+@media (max-width:640px){nav.main a.hide-sm{display:none}nav.main a{padding:8px 9px}.body{font-size:1.1rem}}
+</style>
+<meta property="article:published_time" content="2026-12-04"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"From Idea to Play Store Without a Computer Science Degree: Every Step I Took","datePublished":"2026-12-04","author":{"@type":"Person","name":"Stranger"},"description":"Building the app with AI was the easy part. Here is everything that came after: saving it, putting it online, a real domain, Google Play's tester rule, and why iPhone is a different story.","mainEntityOfPage":"https://shelftill.com/blog/from-idea-to-play-store-without-a-computer-science-degree-every-step-i-took/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="../../" aria-label="Shelf &amp; Till home"><span class="mark" aria-hidden="true"><svg viewBox="96 80 320 340"><path d="M136 96h240a16 16 0 0 1 16 16v300l-32-20-32 20-32-20-32 20-32-20-32 20-32-20-32 20V112a16 16 0 0 1 16-16z" fill="#fff"/><g fill="#16244a"><rect x="172" y="150" width="12" height="120"/><rect x="194" y="150" width="6" height="120"/><rect x="210" y="150" width="16" height="120"/><rect x="236" y="150" width="6" height="120"/><rect x="252" y="150" width="10" height="120"/><rect x="272" y="150" width="6" height="120"/><rect x="288" y="150" width="14" height="120"/><rect x="312" y="150" width="6" height="120"/><rect x="328" y="150" width="12" height="120"/></g><rect x="176" y="306" width="160" height="14" rx="7" fill="#f5b301"/><rect x="176" y="336" width="104" height="14" rx="7" fill="#f5b301"/></svg></span><b>Shelf &amp; Till</b></a>
+  <nav class="main" aria-label="Main"><a href="../../" class="hide-sm">Home</a><a href="../../blog/" aria-current="page">Blog</a><a href="../../news/">News</a><a href="../../app/" class="hide-sm">Sign in</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+  <a href="../" style="font-weight:700;text-decoration:none">← The After Image</a>
+  <h1>From Idea to Play Store Without a Computer Science Degree: Every Step I Took</h1>
+  <div class="byline"><span>By <b>Stranger</b></span><span>4 December 2026</span><span>8 min read</span></div>
+  <div class="body">
+<p>Most &quot;build an app with AI&quot; videos end at the same moment: the app works on someone's laptop, everybody claps, the video ends.</p>
+<p>That's where my real work started.</p>
+<p>Getting AI to build something that works is honestly the easy part now. Getting it to a place where a stranger can find it, install it and trust it with their information is a longer road, and nobody told me about half the stops on it. This is every step I took, in order, including the one that confused me the most.</p>
+<p>To keep things simple, I'll use an example the whole way through: say you're building a booking app for a barber shop. Customers pick a time, the barber sees the bookings, and everybody gets a reminder.</p>
+<h2>Step 1: Plan it before anything gets built</h2>
+<p>The biggest mistake I made early on was asking for everything at once. &quot;Build me a booking app with payments, reminders, a dashboard and reviews&quot; gets you a big, confusing pile of code that half works.</p>
+<p>What works better is describing the app in plain words, asking the AI to write a plan first, and reading that plan before anything is built. For the barber app, the plan might be: a list of services with prices, a calendar of free times, a booking form, and a page where the barber sees today's bookings. That's it for version one.</p>
+<p>Then build one piece at a time, and test each piece before moving to the next. I wrote more about this in <a href="/blog/how-i-fix-ai-written-code-when-it-breaks-without-a-computer-science-degree/">How I Fix AI-Written Code When It Breaks</a>, because the way you build decides how painful the bugs are later.</p>
+<h2>Step 2: Test it like a customer, on more than one device</h2>
+<p>Before anything is public, use it the way a stranger would. Book an appointment. Cancel it. Type nonsense into the form. Then do it all again on a different phone.</p>
+<p>This is where I learned that &quot;it works on my phone&quot; means very little. Things that looked perfect on my phone were broken on an iPhone and squashed on a small Samsung. Borrow phones. Ask friends for screenshots. It's much cheaper to find these problems now than in a one-star review.</p>
+<h2>Step 3: Save everything on GitHub</h2>
+<p>GitHub is where your app's code lives online. Think of it as a save point: every change is recorded, so when something breaks, you can see exactly what changed and go back to the version that worked.</p>
+<p>It became much more than a backup for me. GitHub can also <strong>build things for you automatically</strong>. Every time I saved a change, it built a fresh copy of the Android app, numbered it, and kept it ready to download. I never had to install heavy Android tools on my own laptop. That alone made the whole process possible for someone like me.</p>
+<h2>Step 4: Put the website online</h2>
+<p>If your app also runs in a web browser, you need somewhere to host it. There are several good free options for this, like GitHub Pages, Vercel or Netlify. I used GitHub Pages because my code was already on GitHub, and every change I saved went live on its own a minute later.</p>
+<p>At first the address looks something like <code>yourname.github.io</code>. It works, but it doesn't look like a business.</p>
+<h2>Step 5: Get a real domain</h2>
+<p>A proper address like <code>barberbook.com</code> makes people take you seriously. I bought mine from a domain company for about the price of a meal, then connected it to my hosting by copying a few settings (called DNS records) from one site to the other.</p>
+<p>Two things I wish I'd known:</p>
+<ul><li>After connecting a domain, it can take a while to work everywhere. Mine worked on my laptop before my phone.</li><li>Make sure the padlock appears in the address bar (HTTPS). Most hosts switch it on for you, but check, because browsers warn people away from sites without it.</li></ul>
+<h2>Step 6: Decide where your data lives, and lock it down</h2>
+<p>The moment real people sign up, you're holding their information: names, phone numbers, bookings. That needs a proper database with proper login. I used Firebase, Google's service for this, which handles accounts and data without you running your own server.</p>
+<p>But here's the part nobody mentions in the quick videos: <strong>a database comes with security rules</strong>, and they matter more than anything else on this list. They decide who can read and change what. Without them, one customer could read another customer's details. Get these right before anyone signs up, not after. And whenever you add a new feature that saves something new, remember the rules may need updating too. I learned that one the hard way.</p>
+<h2>Step 7: Turn it into an Android app</h2>
+<p>A web app can become a real Android app without rewriting it. Tools like Capacitor wrap your web app in an Android shell, so it can be installed from Google Play and use phone features like the camera.</p>
+<p>Once that was set up, GitHub built the app file for me every time I made a change. All I had to do was download it and upload it to Google Play.</p>
+<h2>Step 8: Google Play, and the tester rule that confused me</h2>
+<p>Opening a Google Play developer account is straightforward. There's a one-time registration fee of 25 US dollars, some identity checks, and a lot of forms about your app: what it does, what data it collects, who it's for.</p>
+<p>Then I hit the part that confused me the most. I uploaded my app, tested it carefully on my own phone, and expected to publish it. Instead, Google told me I needed testers. Other people. Lots of them.</p>
+<p>My first reaction was: why? I'm testing it myself, every single day.</p>
+<p>It turns out it's a rule for new accounts. Google's help page says that developers with personal accounts created after November 13, 2023, “must run a closed test for their app with a minimum of 12 testers who have been opted in continuously for at least 14 days.” Your own testing doesn't count towards it, no matter how thorough it is. Google wants proof that real people have used the app before it reaches everyone.</p>
+<p>Once I stopped being annoyed, I started to see the point. My testers found things I never would have: a screen that looked wrong on a smaller phone, a button they didn't understand, a step they skipped because the wording confused them.</p>
+<p>If you're about to go through this, here's what helped me:</p>
+<ul><li><strong>Find more than 12 people,</strong> because someone always forgets or leaves early. &quot;Continuously&quot; means 14 days in a row with at least 12 people opted in.</li><li><strong>Tell them exactly what to do:</strong> open the invite link on their phone, tap to become a tester, install the app, and stay in the test.</li><li><strong>Actually ask for feedback.</strong> When you apply for production access afterwards, Google asks how the test went and what you changed.</li><li><strong>If you're a registered business,</strong> check the organisation account option. The tester rule is aimed at personal accounts.</li></ul>
+<p>After the test, you apply for production, Google reviews the app, and then it's live for everyone. Every update after that goes through a short review too. My habit now: upload to the closed test first, check it on my own phone, then promote it to everyone.</p>
+<h2>Step 9: Why iPhone is a different story</h2>
+<p>After Android, I assumed iPhone would be the same process with a different logo. It isn't.</p>
+<div class="tblwrap"><table><thead><tr><th></th><th>Android (Google Play)</th><th>iPhone (App Store)</th></tr></thead><tbody><tr><td>Account cost</td><td>25 US dollars, once</td><td>99 US dollars, every year</td></tr><tr><td>Building the app</td><td>Can be done online, even from a phone</td><td>Needs Apple's Xcode, which runs on a Mac</td></tr><tr><td>Testing</td><td>Closed test with testers first (new personal accounts)</td><td>TestFlight beta testing, then App Store review</td></tr><tr><td>Review</td><td>Usually a few hours to a few days</td><td>Known for being stricter about design and rules</td></tr></tbody></table></div>
+<p>Apple's own page says membership “is 99 USD (or in local currency where available) per membership year”, and its building tool, Xcode, runs on Mac computers. If you don't own a Mac, there are cloud services that rent you one by the hour, but it's another cost and another thing to learn.</p>
+<p>So for now I've done what many small builders do: Android gets the real app, and iPhone users use the website. On an iPhone, you can open a website in Safari, tap the Share button and choose &quot;Add to Home Screen&quot;. It gets its own icon and opens full screen, like an app. It isn't quite the same as being in the App Store, but it means nobody gets left out while I save up and learn the Apple side.</p>
+<h2>What I'd tell myself at the start</h2>
+<p>Building the app was maybe a third of the work. The rest was saving it properly, putting it online, protecting people's data, finding testers, and learning each store's rules. None of it needed a computer science degree, but all of it needed patience.</p>
+<p>If you're at the &quot;it works on my laptop&quot; stage right now, congratulations, that's real. Just know there's a road after it, and every step on that road is learnable. Take them one at a time.</p>
+  </div>
+  <div class="tags"><span>ai</span><span>apps</span><span>google play</span><span>ios</span><span>beginners</span></div>
+  <div class="share"><b>Share</b>
+    <a class="btn" href="https://wa.me/?text=From%20Idea%20to%20Play%20Store%20Without%20a%20Computer%20Science%20Degree%3A%20Every%20Step%20I%20Took%20https%3A%2F%2Fshelftill.com%2Fblog%2Ffrom-idea-to-play-store-without-a-computer-science-degree-every-step-i-took%2F" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn" href="https://x.com/intent/post?text=From%20Idea%20to%20Play%20Store%20Without%20a%20Computer%20Science%20Degree%3A%20Every%20Step%20I%20Took&url=https%3A%2F%2Fshelftill.com%2Fblog%2Ffrom-idea-to-play-store-without-a-computer-science-degree-every-step-i-took%2F" target="_blank" rel="noopener">X</a>
+    <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fshelftill.com%2Fblog%2Ffrom-idea-to-play-store-without-a-computer-science-degree-every-step-i-took%2F" target="_blank" rel="noopener">Facebook</a>
+    <button class="btn" type="button" id="copyLink">Copy link</button>
+  </div>
+  <section class="talk" id="talk" data-slug="from-idea-to-play-store-without-a-computer-science-degree-every-step-i-took" aria-labelledby="talkTitle">
+    <h2 id="talkTitle">What did you think?</h2>
+    <div class="reacts" id="reacts" role="group" aria-label="React to this post"></div>
+    <h2 id="cCount" style="margin-top:30px">Comments</h2>
+    <div id="cList"><p class="muted">Loading comments…</p></div>
+    <form id="cForm" class="cform" novalidate>
+      <label for="cName">Your name<input id="cName" maxlength="40" autocomplete="name" required></label>
+      <label for="cText">Your comment<textarea id="cText" rows="4" maxlength="2000" required></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input id="cWeb" tabindex="-1" autocomplete="off"></label>
+      <button class="btn amber" id="cSend" type="submit">Post comment</button>
+      <p class="cnote" id="cNote" role="status"></p>
+      <p class="small muted">Comments appear after they're approved. Please be kind. See our <a href="../../privacy.html">privacy policy</a>.</p>
+    </form>
+  </section>
+</article>
+<div class="promo"><p><strong>Run a shop?</strong> Shelf &amp; Till keeps your sales, stock and debtors on your phone. Free to start.</p><a class="btn amber" href="../../">See how it works</a></div>
+<section class="more"><h2>More from the blog</h2><div class="list" style="padding-top:0"><a class="card" href="../how-i-fix-ai-written-code-when-it-breaks-without-a-computer-science-degree/"><div class="in"><span class="meta">3 December 2026 · 6 min read</span><h2>How I Fix AI-Written Code When It Breaks (Without a Computer Science Degree)</h2><p>What actually happens when an app built with AI breaks, and the simple routine I use to find the problem, fix it and stop it coming back.</p></div></a>
+<a class="card" href="../7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session/"><div class="in"><span class="meta">30 November 2026 · 5 min read</span><h2>7 AI Prompting Mistakes That Break Your Code (And How to Structure Coding Sessions Instead)</h2><p>If you have ever tried building software with AI without a computer science background, you know the exact moment everything falls apart. The first two prompts feel like magic. You…</p></div></a>
+<a class="card" href="../the-silent-war-between-developers-and-vibe-coders-from-someone-in-the-middle/"><div class="in"><span class="meta">30 November 2026 · 4 min read</span><h2>The Silent War Between Developers and Vibe Coders, From Someone in the Middle</h2><p>Developers and vibe coders are quietly at war. Having listened to both sides, here's what each gets right, and wrong.</p></div></a></div></section>
+<script src="../fb.js" defer></script><script src="../comments.js" defer></script>
+<script>(function(){var b=document.getElementById("copyLink");if(!b)return;b.addEventListener("click",function(){var u="https://shelftill.com/blog/from-idea-to-play-store-without-a-computer-science-degree-every-step-i-took/";
+if(navigator.share){navigator.share({title:"From Idea to Play Store Without a Computer Science Degree: Every Step I Took",url:u}).catch(function(){});return;}
+if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="Link copied";});}});})();</script>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="../../">Shelf &amp; Till</a><a href="../../blog/">Blog</a><a href="../../news/">News</a><a href="../../blog/feed.xml">Subscribe (RSS)</a><a href="../../privacy.html">Privacy</a><a href="mailto:stillunsolvedw1x@gmail.com">Contact</a></div>
+  <div>© 2026 Stranger. All rights reserved.</div>
+</div></footer>
+<script src="/menu.js" defer></script>
+<!-- Cloudflare Web Analytics: counts visits without cookies --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9be0e72364d247eaa6387ae0c4b80c9b"}'></script>
+</body>
+</html>
