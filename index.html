@@ -15,7 +15,7 @@
 <script>try{var t=localStorage.getItem("st-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
 <style>
 :root{
   --bg:#f3f4f8; --paper:#ffffff; --sunk:#e8ebf2; --line:#d9deea; --ink:#141c33; --muted:#5b6479;
@@ -300,30 +300,38 @@ footer a{color:var(--ink);font-weight:600}
   function safeUrl(u){ try { var x = new URL(u); return x.protocol === "https:" || x.protocol === "http:" ? x.href : ""; } catch(e){ return ""; } }
   function ago(t){ var m = Math.max(1, Math.round((Date.now() - t) / 60000)); if (m < 60) return m + " min ago"; var h = Math.round(m / 60); return h < 24 ? h + (h === 1 ? " hour ago" : " hours ago") : Math.round(h / 24) + " days ago"; }
 
-  // Today: four top headlines and exchange rates, from the same hourly file as the News page
-  fetch("news.json", {cache: "no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-    var nb = $("#tNews"); nb.replaceChildren();
-    ST.sec(d, ST.edition(), "top").slice(0, 4).forEach(function(s){ var a = el("a", "hl"); var u = safeUrl(s.link); if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; }
-      a.appendChild(el("small", "", s.source + " · " + ago(s.t))); a.appendChild(el("span", "", s.title)); nb.appendChild(a); });
-    if (!nb.children.length) nb.appendChild(el("p", "small", "Headlines will appear here shortly."));
-    var fb = $("#tFx"); fb.replaceChildren();
-    var usd = d && d.rates && d.rates.usd, base = ST.currency(); if (usd && !usd[base]) base = "USD";
-    if (usd) { ST.majors(base).forEach(function(c){ var v = ST.convert(1, c, base, usd); if (v == null) return; var u = ST.unit(v); var r = el("div", "rrow"); r.appendChild(el("span", "", u.toLocaleString() + " " + c)); r.appendChild(el("b", "", ST.money(v * u, base, 2))); fb.appendChild(r); });
-      var tt = $("#tFxTitle"); tt.firstChild.textContent = "Exchange rates in " + base + " "; }
-    if (!fb.children.length) fb.appendChild(el("p", "small", "Rates will appear here shortly.")); else fb.appendChild(el("p", "small", "Approximate. Banks and money changers may differ."));
-  }).catch(function(){});
-
-  var WX = function(c){ return c === 0 ? ["☀️","Clear"] : c <= 2 ? ["🌤️","Partly cloudy"] : c === 3 ? ["☁️","Cloudy"] : c <= 48 ? ["🌫️","Haze"] : c <= 67 ? ["🌧️","Rain"] : c <= 82 ? ["🌦️","Showers"] : ["⛈️","Thunderstorm"]; };
-  var place = ST.city();
-  (place.lat != null ? Promise.resolve(place) : ST.findPlace(place.name).then(function(p){ return p || {name: "Lagos", lat: 6.5244, lon: 3.3792}; }))
-    .then(function(p){ $("#tWxTitle").firstChild.textContent = "Weather in " + p.name + " ";
-      return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + p.lat + "&longitude=" + p.lon + "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1"); })
-    .then(function(r){ return r.ok ? r.json() : null; }).then(function(w){
-      var b = $("#tWx"); b.replaceChildren(); if (!w || !w.current) { b.appendChild(el("p", "small", "Weather isn't available right now.")); return; }
-      var k = WX(w.current.weather_code); var row = el("div"); row.style.cssText = "display:flex;align-items:center;gap:12px";
-      row.appendChild(el("span", "", k[0])).style.fontSize = "2.2rem"; row.appendChild(el("span", "big", Math.round(w.current.temperature_2m) + "°C")); b.appendChild(row);
-      b.appendChild(el("p", "muted", k[1] + " · high " + Math.round(w.daily.temperature_2m_max[0]) + "°, low " + Math.round(w.daily.temperature_2m_min[0]) + "° · rain " + (w.daily.precipitation_probability_max[0] ?? 0) + "%")).style.margin = "8px 0 0";
-    }).catch(function(){ $("#tWx").replaceChildren(el("p", "small", "Weather isn't available right now.")); });
+  // The Today strip (headlines, rates, weather) is below the fold, so its downloads wait
+  // until it is about to come into view. That keeps the first screen fast on slow data.
+  function loadToday(){
+    // Today: four top headlines and exchange rates, from the same hourly file as the News page
+    fetch("news.json", {cache: "no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      var nb = $("#tNews"); nb.replaceChildren();
+      ST.sec(d, ST.edition(), "top").slice(0, 4).forEach(function(s){ var a = el("a", "hl"); var u = safeUrl(s.link); if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        a.appendChild(el("small", "", s.source + " · " + ago(s.t))); a.appendChild(el("span", "", s.title)); nb.appendChild(a); });
+      if (!nb.children.length) nb.appendChild(el("p", "small", "Headlines will appear here shortly."));
+      var fb = $("#tFx"); fb.replaceChildren();
+      var usd = d && d.rates && d.rates.usd, base = ST.currency(); if (usd && !usd[base]) base = "USD";
+      if (usd) { ST.majors(base).forEach(function(c){ var v = ST.convert(1, c, base, usd); if (v == null) return; var u = ST.unit(v); var r = el("div", "rrow"); r.appendChild(el("span", "", u.toLocaleString() + " " + c)); r.appendChild(el("b", "", ST.money(v * u, base, 2))); fb.appendChild(r); });
+        var tt = $("#tFxTitle"); tt.firstChild.textContent = "Exchange rates in " + base + " "; }
+      if (!fb.children.length) fb.appendChild(el("p", "small", "Rates will appear here shortly.")); else fb.appendChild(el("p", "small", "Approximate. Banks and money changers may differ."));
+    }).catch(function(){});
+  
+    var WX = function(c){ return c === 0 ? ["☀️","Clear"] : c <= 2 ? ["🌤️","Partly cloudy"] : c === 3 ? ["☁️","Cloudy"] : c <= 48 ? ["🌫️","Haze"] : c <= 67 ? ["🌧️","Rain"] : c <= 82 ? ["🌦️","Showers"] : ["⛈️","Thunderstorm"]; };
+    var place = ST.city();
+    (place.lat != null ? Promise.resolve(place) : ST.findPlace(place.name).then(function(p){ return p || {name: "Lagos", lat: 6.5244, lon: 3.3792}; }))
+      .then(function(p){ $("#tWxTitle").firstChild.textContent = "Weather in " + p.name + " ";
+        return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + p.lat + "&longitude=" + p.lon + "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1"); })
+      .then(function(r){ return r.ok ? r.json() : null; }).then(function(w){
+        var b = $("#tWx"); b.replaceChildren(); if (!w || !w.current) { b.appendChild(el("p", "small", "Weather isn't available right now.")); return; }
+        var k = WX(w.current.weather_code); var row = el("div"); row.style.cssText = "display:flex;align-items:center;gap:12px";
+        row.appendChild(el("span", "", k[0])).style.fontSize = "2.2rem"; row.appendChild(el("span", "big", Math.round(w.current.temperature_2m) + "°C")); b.appendChild(row);
+        b.appendChild(el("p", "muted", k[1] + " · high " + Math.round(w.daily.temperature_2m_max[0]) + "°, low " + Math.round(w.daily.temperature_2m_min[0]) + "° · rain " + (w.daily.precipitation_probability_max[0] ?? 0) + "%")).style.margin = "8px 0 0";
+      }).catch(function(){ $("#tWx").replaceChildren(el("p", "small", "Weather isn't available right now.")); });
+  }
+  (function(){ var t = $("#today"); if (!t) return;
+    if (!("IntersectionObserver" in window)) { addEventListener("load", loadToday); return; }
+    var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting) { io.disconnect(); loadToday(); } }, {rootMargin: "400px"});
+    io.observe(t); })();
 
   // Signed in on this device already? Then "Open my shop" instead of sign-in buttons.
   try {
