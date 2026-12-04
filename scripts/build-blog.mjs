@@ -83,7 +83,7 @@ function markdown(md) {
     if ((m = l.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) { const h = safeHref(m[2]); if (h) out.push(`<figure><img src="${attr(fixImg(h))}" alt="${esc(m[1])}" loading="lazy">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ""}</figure>`); i++; continue; }
     // A paragraph: lines until a blank line. Pressing Enter once starts a new line, as people expect when typing on a phone.
     const buf = [];
-    while (i < lines.length && !isBlank(lines[i]) && !/^(```|#{1,6}\s|\s*>|\s*[-*+]\s+|\s*\d+[.)]\s+)/.test(lines[i])) buf.push(lines[i++]);
+    while (i < lines.length && !isBlank(lines[i]) && !/^(```|#{1,6}\s|\s*>|\s*[-*+]\s+|\s*\d+[.)]\s+|\s*\|)/.test(lines[i])) buf.push(lines[i++]);
     if (!buf.length) { buf.push(lines[i++]); }
     out.push(`<p>${buf.map(x => inline(x.trim())).join("<br>\n")}</p>`);
   }

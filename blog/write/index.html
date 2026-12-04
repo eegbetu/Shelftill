@@ -79,6 +79,10 @@ ol.steps{padding-left:1.2em;margin:0 0 14px}ol.steps li{margin:6px 0}
 .preview img{max-width:100%;border-radius:10px}
 .preview figure{margin:1.2em 0}.preview figcaption{font:.85rem var(--f-body);color:var(--muted);text-align:center}
 .preview blockquote{margin:1.2em 0;padding-left:1em;border-left:4px solid var(--amber);color:var(--muted);font-style:italic}
+.preview .tblwrap{overflow-x:auto;margin:1.4em 0}
+.preview table{border-collapse:collapse;width:100%;font:.95rem/1.45 var(--f-body)}
+.preview th,.preview td{border:1px solid var(--line);padding:.55em .7em;text-align:left;vertical-align:top}
+.preview th{background:var(--sunk);font-weight:700}
 details.more{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 14px}
 details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
 .actions{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
@@ -474,12 +478,21 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
       if (/^```/.test(l)) { buf = []; i++; while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++; out.push("<pre><code>" + esc(buf.join("\n")) + "</code></pre>"); continue; }
       if (/^( {4}|\t)/.test(l)) { buf = []; while (i < lines.length && (/^( {4}|\t)/.test(lines[i]) || (blank(lines[i]) && /^( {4}|\t)/.test(lines[i + 1] || "")))) buf.push(lines[i++].replace(/^( {4}|\t)/, "")); out.push('<pre style="white-space:pre-wrap;background:var(--sunk);padding:12px 14px;border-radius:10px;border-left:4px solid var(--amber);font-size:.9rem">' + esc(buf.join("\n")) + "</pre>"); continue; }
       if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) { var n = Math.min(6, Math.max(2, m[1].length)); out.push("<h" + n + ">" + inline(m[2]) + "</h" + n + ">"); i++; continue; }
+      // A table: lines starting with "|", the second one being |---|---|
+      if (/^\s*\|/.test(l) && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1] || "")) {
+        var cells = function(r){ return r.trim().replace(/^\||\|$/g, "").split("|").map(function(c){ return c.trim(); }); };
+        var hr = cells(l); i += 2; var rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(cells(lines[i++]));
+        out.push('<div class="tblwrap"><table><thead><tr>' + hr.map(function(c){ return "<th>" + inline(c) + "</th>"; }).join("") + "</tr></thead><tbody>"
+          + rows.map(function(r){ return "<tr>" + r.map(function(c){ return "<td>" + inline(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>");
+        continue;
+      }
       if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
       if (/^\s*>/.test(l)) { buf = []; while (i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, "")); out.push("<blockquote>" + markdown(buf.join("\n")) + "</blockquote>"); continue; }
       if (/^\s*[-*+]\s+/.test(l)) { buf = []; while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) buf.push("<li>" + inline(lines[i++].replace(/^\s*[-*+]\s+/, "")) + "</li>"); out.push("<ul>" + buf.join("") + "</ul>"); continue; }
       if (/^\s*\d+[.)]\s+/.test(l)) { buf = []; while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) buf.push("<li>" + inline(lines[i++].replace(/^\s*\d+[.)]\s+/, "")) + "</li>"); out.push("<ol>" + buf.join("") + "</ol>"); continue; }
       if ((m = l.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) { var h = safeHref(m[2]); if (h) out.push('<figure><img src="' + esc(imgSrc(h)) + '" alt="' + esc(m[1]) + '">' + (m[1] ? "<figcaption>" + esc(m[1]) + "</figcaption>" : "") + "</figure>"); i++; continue; }
-      buf = []; while (i < lines.length && !blank(lines[i]) && !/^(#{1,6}\s|\s*>|\s*[-*+]\s+|\s*\d+[.)]\s+)/.test(lines[i])) buf.push(lines[i++]);
+      buf = []; while (i < lines.length && !blank(lines[i]) && !/^(#{1,6}\s|\s*>|\s*[-*+]\s+|\s*\d+[.)]\s+|\s*\|)/.test(lines[i])) buf.push(lines[i++]);
       if (!buf.length) buf.push(lines[i++]);
       out.push("<p>" + buf.map(function(x){ return inline(x.trim()); }).join("<br>") + "</p>");
     }
