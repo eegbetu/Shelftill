@@ -1,0 +1,57 @@
+# Checks once a day for posts with a scheduled_date that has arrived, and publishes them.
+# It removes the draft: true and scheduled_date lines from the frontmatter, then commits the change.
+# The blog.yml workflow picks up the commit and rebuilds the site automatically.
+name: Publish scheduled posts
+
+on:
+  schedule:
+    # Runs at 00:05 UTC every day (1:05 AM Lagos time)
+    - cron: "5 0 * * *"
+  workflow_dispatch: # lets you trigger it manually from the GitHub Actions tab
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish posts whose date has arrived
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          CHANGED=0
+
+          for f in blog/posts/*.md blog/posts/*.txt blog/posts/*.markdown; do
+            [ -f "$f" ] || continue
+
+            # Read the frontmatter block (between the first pair of ---)
+            FRONT=$(awk '/^---/{c++;if(c==2)exit} c==1' "$f")
+
+            # Must be a draft
+            echo "$FRONT" | grep -qiE '^draft:\s*(true|yes)' || continue
+
+            # Must have a scheduled_date that is today or earlier
+            SCHED=$(echo "$FRONT" | grep -i '^scheduled_date:' | head -1 | sed 's/.*: *//')
+            [ -z "$SCHED" ] && continue
+            [[ "$SCHED" > "$TODAY" ]] && continue
+
+            echo "Publishing: $f (scheduled_date: $SCHED)"
+
+            # Remove draft: true and scheduled_date: lines from the file
+            sed -i '/^draft:\s*true/Id' "$f"
+            sed -i '/^draft:\s*yes/Id' "$f"
+            sed -i '/^scheduled_date:/Id' "$f"
+
+            CHANGED=1
+          done
+
+          if [ "$CHANGED" -eq 1 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add blog/posts/
+            git commit -m "Auto-publish scheduled posts for $TODAY"
+            git push
+          else
+            echo "No posts to publish today."
+          fi

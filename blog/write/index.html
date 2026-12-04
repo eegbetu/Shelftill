@@ -65,7 +65,7 @@ ol.steps{padding-left:1.2em;margin:0 0 14px}ol.steps li{margin:6px 0}
 .post .t{font:700 1.05rem/1.25 var(--f-display)}
 .post .m{font-size:.82rem;color:var(--muted);margin-top:3px}
 .pill{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:3px 9px;white-space:nowrap}
-.pill.live{background:rgba(21,128,61,.12);color:var(--ok)}.pill.draft{background:var(--sunk);color:var(--muted)}
+.pill.live{background:rgba(21,128,61,.12);color:var(--ok)}.pill.draft{background:var(--sunk);color:var(--muted)}.pill.scheduled{background:rgba(29,78,216,.1);color:var(--link)}
 .title{width:100%;border:0;background:transparent;font:800 1.75rem/1.15 var(--f-display);padding:6px 2px;resize:none;overflow:hidden}
 .tools{position:sticky;top:58px;z-index:4;display:flex;gap:3px;justify-content:space-between;overflow-x:auto;scrollbar-width:none;background:var(--bg);padding:8px 0;margin:6px 0 4px;border-bottom:1px solid var(--line)}
 .tools::-webkit-scrollbar{display:none}
@@ -199,11 +199,26 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
   </section>
 </main>
 
-<div class="actions" id="actions" hidden><div class="in">
-  <span class="grow small muted" id="saveNote">Not saved yet</span>
+<div class="actions" id="actions" hidden><div class="in" style="flex-wrap:wrap;gap:8px">
+  <span class="grow small muted" id="saveNote" style="width:100%;margin-bottom:2px">Not saved yet</span>
   <button class="btn" id="saveDraft" type="button">Save draft</button>
+  <button class="btn" id="scheduleBtn" type="button">📅 Schedule</button>
   <button class="btn primary" id="publish" type="button">Publish</button>
 </div></div>
+
+<!-- Schedule picker sheet -->
+<div id="scheduleSheet" style="display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);align-items:flex-end" onclick="if(event.target===this)closeSchedule()">
+  <div style="background:var(--paper);border-radius:20px 20px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));max-width:600px;width:100%;margin:0 auto">
+    <h2 style="margin:0 0 14px;font:700 1.1rem var(--f-display)">Schedule this post</h2>
+    <p class="small muted" style="margin:0 0 14px">The post is saved as a draft. GitHub will publish it automatically when this date arrives (usually within a few minutes of midnight).</p>
+    <label class="f">Publish on<input class="input" id="scheduleDate" type="date" style="font-size:1rem"></label>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="btn" style="flex:1" onclick="closeSchedule()">Cancel</button>
+      <button class="btn primary" style="flex:1" id="scheduleConfirm">Schedule</button>
+    </div>
+    <p class="status" id="scheduleStatus" style="text-align:center;min-height:1.4em"></p>
+  </div>
+</div>
 
 <script src="../fb.js"></script>
 <script>
@@ -247,6 +262,7 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
     if (clean(meta.description)) lines.push("description: " + clean(meta.description));
     if (clean(meta.tags)) lines.push("tags: " + clean(meta.tags));
     if (meta.draft) lines.push("draft: true");
+    if (meta.scheduled_date) lines.push("scheduled_date: " + meta.scheduled_date);
     lines.push("---", "");
     return lines.join("\n") + body.replace(/\s+$/, "") + "\n";
   }
@@ -290,11 +306,15 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
           status("#listStatus", "");
           list.forEach(function(p){
             var draft = /^(true|yes)$/i.test(p.meta.draft || "");
+            var scheduled = draft && p.meta.scheduled_date;
             var b = document.createElement("button"); b.type = "button"; b.className = "post";
             var t = document.createElement("div"); t.style.flex = "1";
             var tt = document.createElement("div"); tt.className = "t"; tt.textContent = p.meta.title || p.name; t.appendChild(tt);
-            var m = document.createElement("div"); m.className = "m"; m.textContent = (p.date ? new Date(p.date + "T12:00").toLocaleDateString(undefined, {day: "numeric", month: "long", year: "numeric"}) : "") ; t.appendChild(m);
-            var pill = document.createElement("span"); pill.className = "pill " + (draft ? "draft" : "live"); pill.textContent = draft ? "Draft" : "Published";
+            var dateLabel = scheduled ? ("Scheduled: " + new Date(p.meta.scheduled_date + "T12:00").toLocaleDateString(undefined, {day: "numeric", month: "long", year: "numeric"})) : (p.date ? new Date(p.date + "T12:00").toLocaleDateString(undefined, {day: "numeric", month: "long", year: "numeric"}) : "");
+            var m = document.createElement("div"); m.className = "m"; m.textContent = dateLabel; t.appendChild(m);
+            var pillClass = scheduled ? "scheduled" : (draft ? "draft" : "live");
+            var pillText = scheduled ? "Scheduled" : (draft ? "Draft" : "Published");
+            var pill = document.createElement("span"); pill.className = "pill " + pillClass; pill.textContent = pillText;
             b.appendChild(t); b.appendChild(pill);
             b.addEventListener("click", function(){ openEditor(p); });
             box.appendChild(b);
@@ -320,6 +340,7 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
   }
   function openEditor(p){
     var saved = null; try { saved = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch(e){}
+    var isScheduled = p && /^(true|yes)$/i.test(p.meta.draft || "") && p.meta.scheduled_date;
     cur = p ? { path: p.path, sha: p.sha, published: !/^(true|yes)$/i.test(p.meta.draft || ""), meta: p.meta } : { path: "", sha: "", published: false, meta: {} };
     var useSaved = saved && saved.path === cur.path && (saved.title || saved.body) && confirm("You have unsaved writing for this post on this phone. Continue where you left off?");
     title.value = useSaved ? saved.title : (cur.meta.title || "");
@@ -329,8 +350,8 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
     $("#date").value = (p && p.date) || today();
     $("#dangerZone").hidden = !p;
     $("#publish").textContent = cur.published ? "Update" : "Publish";
-    $("#saveDraft").textContent = cur.published ? "Unpublish" : "Save draft";
-    $("#saveNote").textContent = p ? (cur.published ? "Published" : "Draft") : "Not saved yet";
+    $("#saveDraft").textContent = cur.published ? "Unpublish" : (isScheduled ? "Remove schedule" : "Save draft");
+    $("#saveNote").textContent = p ? (cur.published ? "Published" : (isScheduled ? "Scheduled for " + p.meta.scheduled_date : "Draft")) : "Not saved yet";
     setPreview(false); status("#editStatus", ""); dirty = !!useSaved;
     show("#vEdit"); grow(title); sizeBody(); if (!p) title.focus();
   }
@@ -437,7 +458,7 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
       cur.path = x.p; cur.sha = x.r.content && x.r.content.sha; var was = cur.published; cur.published = publish; cur.meta = meta;
       dirty = false; try { localStorage.removeItem(LOCAL); } catch(e){}
       $("#dangerZone").hidden = false;
-      $("#publish").textContent = publish ? "Update" : "Publish"; $("#saveDraft").textContent = publish ? "Unpublish" : "Save draft";
+      $("#publish").textContent = publish ? "Update" : "Publish"; $("#saveDraft").textContent = publish ? "Unpublish" : "Save draft"; $("#scheduleBtn").textContent = "📅 Schedule";
       if (publish) {
         $("#doneTitle").textContent = was ? "Updated!" : "Published!";
         $("#doneText").textContent = (was ? "Your changes" : "Your post") + " will be live on the blog in about two minutes.";
@@ -449,6 +470,52 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0}
   }
   $("#publish").addEventListener("click", function(){ save(true); });
   $("#saveDraft").addEventListener("click", function(){ save(false); });
+
+  /* ---------- Schedule ---------- */
+  function openSchedule(){
+    var t = title.value.trim(); if (!t) { alert("Give the post a title first."); title.focus(); return; }
+    if (!body.value.trim()) { alert("Write something before scheduling."); body.focus(); return; }
+    // Default to tomorrow
+    var d = new Date(); d.setDate(d.getDate() + 1);
+    var iso = d.toISOString().slice(0, 10);
+    // If already scheduled, pre-fill that date
+    if (cur.meta && cur.meta.scheduled_date) iso = cur.meta.scheduled_date;
+    $("#scheduleDate").value = iso;
+    $("#scheduleDate").min = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    status("#scheduleStatus", "");
+    var el = $("#scheduleSheet"); el.style.display = "flex";
+  }
+  function closeSchedule(){ $("#scheduleSheet").style.display = "none"; }
+  window.closeSchedule = closeSchedule;
+
+  function saveScheduled(){
+    var t = title.value.trim(), text = body.value;
+    var schedDate = $("#scheduleDate").value;
+    if (!schedDate) { status("#scheduleStatus", "Pick a date.", "bad"); return; }
+    if (schedDate <= today()) { status("#scheduleStatus", "Pick a future date.", "bad"); return; }
+    var date = $("#date").value || today();
+    var path = cur.path || (DIR + "/" + date + "-" + slugify(t) + ".md");
+    var meta = { title: t, date: date, description: $("#desc").value, tags: $("#tags").value, draft: true, scheduled_date: schedDate };
+    status("#scheduleStatus", "Saving…");
+    $("#scheduleConfirm").disabled = true;
+    var go = function(sha){ return gh("PUT", "/repos/" + OWNER + "/" + REPO + "/contents/" + path, { message: "Schedule: " + t + " → " + schedDate, content: b64(compose(meta, text)), branch: BRANCH, sha: sha || undefined }); };
+    var attempt = function(n){ var p = n ? path.replace(/\.md$/, "-" + (n + 1) + ".md") : path; if (cur.path) return go(cur.sha).then(function(r){ return {r: r, p: p}; });
+      return gh("PUT", "/repos/" + OWNER + "/" + REPO + "/contents/" + p, { message: "Schedule: " + t + " → " + schedDate, content: b64(compose(meta, text)), branch: BRANCH }).then(function(r){ return {r: r, p: p}; })
+        .catch(function(e){ if (e.status === 422 && n < 5) return attempt(n + 1); throw e; }); };
+    attempt(0).then(function(x){
+      cur.path = x.p; cur.sha = x.r.content && x.r.content.sha; cur.published = false; cur.meta = meta;
+      dirty = false; try { localStorage.removeItem(LOCAL); } catch(e){}
+      $("#dangerZone").hidden = false;
+      $("#saveNote").textContent = "Scheduled for " + schedDate;
+      $("#saveDraft").textContent = "Remove schedule";
+      $("#scheduleBtn").textContent = "✏️ Change date";
+      closeSchedule();
+      status("#editStatus", "Scheduled! It will go live on " + new Date(schedDate + "T12:00").toLocaleDateString(undefined, {day:"numeric",month:"long",year:"numeric"}) + ".", "ok");
+    }).catch(function(e){ status("#scheduleStatus", friendly(e), "bad"); })
+      .then(function(){ $("#scheduleConfirm").disabled = false; });
+  }
+  $("#scheduleBtn").addEventListener("click", openSchedule);
+  $("#scheduleConfirm").addEventListener("click", saveScheduled);
 
   $("#del").addEventListener("click", function(){
     if (!cur.path || !confirm("Delete “" + (title.value || "this post") + "” for good? This can't be undone.")) return;
