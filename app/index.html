@@ -150,6 +150,25 @@ nav.tabs button{min-width:0;padding:0 1px}nav.tabs button span{max-width:100%;ov
 @media (max-width:400px){nav.tabs button{font-size:10px;letter-spacing:-.1px}nav.tabs button svg{width:21px;height:21px}}
 @media (max-width:380px){nav.tabs button{font-size:9.5px;letter-spacing:-.2px;padding:0}}
 @media (max-width:340px){nav.tabs button{font-size:9px;letter-spacing:-.35px}nav.tabs button svg{width:20px;height:20px}}
+/* On a computer with a mouse: the tabs become a side rail and the page uses the width,
+   instead of showing a phone-sized column in the middle of a big screen. */
+@media (min-width:900px) and (pointer:fine){
+  :root{--rail:232px}
+  nav.tabs{top:0;bottom:0;right:auto;width:var(--rail);border-top:0;border-right:1px solid var(--line);padding-bottom:0;overflow-y:auto}
+  nav.tabs .wrap{flex-direction:column;height:auto;max-width:none;gap:4px;padding:14px 12px}
+  nav.tabs button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;height:46px;padding:0 14px;border-radius:12px;font-size:14.5px;letter-spacing:0}
+  nav.tabs button svg{width:21px;height:21px;flex-shrink:0}
+  nav.tabs button span{max-width:none}
+  nav.tabs button[aria-current="page"]{box-shadow:none;background:var(--accent-soft)}
+  body.paged nav.tabs{display:block!important}
+  header.top,main,.dock,#pageRoot{margin-left:var(--rail)}
+  main{padding-bottom:72px}
+  .dock{bottom:0}
+  body .toast{left:calc(50% + var(--rail)/2);bottom:96px}
+  .wrap{max-width:1040px;padding-left:24px;padding-right:24px}
+  body .sheet{max-width:860px;border-radius:18px;max-height:88%}
+  body .scrim{left:var(--rail);align-items:center}
+}
 /* phone turned sideways: little height, so a slimmer top bar that scrolls away and a short tab bar with icon beside label */
 @media (orientation:landscape) and (max-height:500px){
   :root{--tabh:46px}
@@ -281,7 +300,7 @@ body.authing header.top, body.authing main, body.authing nav.tabs, body.authing 
 .auth-err{color:var(--bad);font-size:14px;margin:0}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);font-weight:600;text-decoration:underline;cursor:pointer}
 </style>
-  <script type="module" crossorigin src="./assets/index-BRBPw-pu.js"></script>
+  <script type="module" crossorigin src="./assets/index-DnfU_yS1.js"></script>
 </head>
 <body class="authing">
 <div id="auth"></div>
