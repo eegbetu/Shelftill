@@ -254,7 +254,7 @@ ${extraHead}
 ${body}
 </main>
 <footer><div class="wrap">
-  <div class="links"><a href="${up}">Shelf &amp; Till</a><a href="${up}blog/">Blog</a><a href="${up}news/">News</a><a href="${up}blog/feed.xml">Subscribe (RSS)</a><a href="${up}privacy.html">Privacy</a><a href="mailto:stillunsolvedw1x@gmail.com">Contact</a></div>
+  <div class="links"><a href="${up}">Shelf &amp; Till</a><a href="${up}blog/">Blog</a><a href="${up}news/">News</a><a href="${up}blog/feed.xml">Subscribe (RSS)</a><a href="${up}about.html">About</a><a href="${up}contact.html">Contact</a><a href="${up}privacy.html">Privacy</a></div>
   <div>© ${new Date().getFullYear()} ${esc(cfg.author)}. All rights reserved.</div>
 </div></footer>
 <script src="/menu.js" defer></script>
@@ -345,7 +345,7 @@ ${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${SITE}
 writeFileSync(join(BLOG, "posts.json"), JSON.stringify({ title: cfg.title, posts: posts.map(p => ({ file: p.file, slug: p.slug, title: p.title, date: p.date, description: p.description, image: p.image, minutes: p.minutes })) }, null, 1));
 
 // Sitemap and robots.txt for search engines
-const pagesList = ["", "news/", "get/", "privacy.html", "delete.html", "blog/", ...posts.map(p => `blog/${p.slug}/`)];
+const pagesList = ["", "news/", "get/", "about.html", "contact.html", "privacy.html", "delete.html", "blog/", ...posts.map(p => `blog/${p.slug}/`)];
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pagesList.map(u => { const p = posts.find(x => `blog/${x.slug}/` === u); return `<url><loc>${SITE}/${u}</loc>${p ? `<lastmod>${p.date}</lastmod>` : ""}</url>`; }).join("\n")}
