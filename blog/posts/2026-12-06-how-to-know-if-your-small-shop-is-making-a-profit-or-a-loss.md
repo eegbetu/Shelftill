@@ -4,6 +4,7 @@ date: 2026-12-06
 description: A simple three-number method to find out if your small shop is really making money, with a worked example and the five mistakes that hide the truth
 tags: small business, profit, shop management, bookkeeping, retail
 draft: true
+scheduled_date: 2026-12-06
 ---
 You can tell if your shop is making a profit by working out one number: what you sold, minus what the goods you sold cost you, minus what it cost to keep the shop open. If that number is above zero for the month, you made a profit. If it is below zero, you made a loss. The money sitting in your till does not tell you this, and that is where most small shop owners go wrong.
 
