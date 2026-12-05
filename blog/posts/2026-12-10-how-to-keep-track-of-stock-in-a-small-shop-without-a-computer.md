@@ -118,7 +118,9 @@ Slow stock ties up your money. A product that sits for three months is money you
  
 ## When a notebook stops being enough
  
-A notebook works well for a shop with a few dozen products. Once you have hundreds of products, several staff, or more than one shop, the daily writing becomes the bottleneck, and mistakes creep in because the work is too slow. That is the point at which moving the same system to a spreadsheet or a stock app saves real time. The method stays the same: count once, record every movement, set reorder levels, and count to compare.
+A notebook works well for a shop with a few dozen products. Once you have hundreds of products, several staff, or more than one shop, the daily writing becomes the bottleneck, and mistakes creep in because the work is too slow. That is the point at which moving the same method to an app saves real time. The method stays the same: count once, record every movement, set reorder levels, and count to compare.
+ 
+Full disclosure: I build [Shelf & Till](/), a stock, sales and debtors app for small shops, so I am not neutral here. It follows the method above. Every sale you ring up takes the item off your stock count automatically, so there is no end-of-day copying. You can add products by scanning the barcode or taking a photo, which suits items that have no barcode. It keeps a separate list of customers who owes you, and it works on a phone or in a browser on a computer, for one shop or several. If you try it, use the notebook method first for a week, so you know what you want the app to do for you.
  
 To see whether holding that stock is actually earning you money, use the monthly check in the guide on [how to know if your small shop is making a profit or a loss](/blog/how-to-know-if-your-small-shop-is-making-a-profit-or-a-loss/).
  
