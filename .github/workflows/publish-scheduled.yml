@@ -1,6 +1,6 @@
 # Checks once a day for posts with a scheduled_date that has arrived, and publishes them.
 # It removes the draft: true and scheduled_date lines from the frontmatter, then commits the change.
-# The blog.yml workflow picks up the commit and rebuilds the site automatically.
+# It then starts the blog.yml build by hand (a bot's push does not start it by itself).
 name: Publish scheduled posts
 
 on:
@@ -14,10 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
 
       - name: Publish posts whose date has arrived
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           TODAY=$(date -u +%Y-%m-%d)
           CHANGED=0
@@ -39,9 +42,8 @@ jobs:
             echo "Publishing: $f (scheduled_date: $SCHED)"
 
             # Remove draft: true and scheduled_date: lines from the file
-            sed -i '/^draft:\s*true/Id' "$f"
-            sed -i '/^draft:\s*yes/Id' "$f"
-            sed -i '/^scheduled_date:/Id' "$f"
+            # (only inside the header block at the top, never in the writing itself)
+            sed -i '2,/^---/{/^draft:/Id;/^scheduled_date:/Id}' "$f"
 
             CHANGED=1
           done
@@ -52,6 +54,8 @@ jobs:
             git add blog/posts/
             git commit -m "Auto-publish scheduled posts for $TODAY"
             git push
+            # A push made by this bot does not start other workflows, so start the blog build directly.
+            gh workflow run blog.yml
           else
             echo "No posts to publish today."
           fi
