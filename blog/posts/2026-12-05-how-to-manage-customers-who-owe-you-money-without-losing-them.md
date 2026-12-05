@@ -1,6 +1,6 @@
 ---
 title: How to Manage Customers Who Owe You Money Without Losing Them
-date: 2026-12-05
+date: 2026-12-12
 description: How to give credit safely, record every debt, remind people politely and collect on time, with ready-to-use reminder messages and a weekly routine.
 tags: small business, credit, debtors, cash flow, retail
 draft: true
