@@ -2,6 +2,24 @@
  "title": "The After Image",
  "posts": [
   {
+   "file": "2026-12-06-how-to-know-if-your-small-shop-is-making-a-profit-or-a-loss.md",
+   "slug": "how-to-know-if-your-small-shop-is-making-a-profit-or-a-loss",
+   "title": "How to Know If Your Small Shop Is Making a Profit or a Loss",
+   "date": "2026-12-06",
+   "description": "A simple three-number method to find out if your small shop is really making money, with a worked example and the five mistakes that hide the truth",
+   "image": "",
+   "minutes": 6
+  },
+  {
+   "file": "2026-12-04-gdx.md",
+   "slug": "gdx",
+   "title": "Five Security Holes in My AI-Built App, and How I Closed Them",
+   "date": "2026-12-05",
+   "description": "AI will build you a working app and never mention that it is wide open. The five security problems I found in mine, what each one actually risks, and the questions to ask on day one.",
+   "image": "",
+   "minutes": 7
+  },
+  {
    "file": "2026-12-04-from-idea-to-play-store-without-a-computer-science-degree-every-step-i-took.md",
    "slug": "from-idea-to-play-store-without-a-computer-science-degree-every-step-i-took",
    "title": "From Idea to Play Store Without a Computer Science Degree: Every Step I Took",
