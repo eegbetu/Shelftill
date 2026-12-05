@@ -17,6 +17,7 @@ const POSTS = join(BLOG, "posts");
 const RESERVED = ["posts", "images", "write"];
 const cfg = { title: "Blog", tagline: "Stories, ideas and notes on anything and everything.", author: "Eegbetu", ...readJson(join(BLOG, "config.json"), {}) };
 
+const redirects = (cfg.redirects && typeof cfg.redirects === "object") ? cfg.redirects : {};
 function readJson(p, d) { try { return JSON.parse(readFileSync(p, "utf8")); } catch (e) { return d; } }
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const attr = esc;
@@ -271,7 +272,15 @@ mkdirSync(BLOG, { recursive: true });
 for (const d of readdirSync(BLOG)) {
   const full = join(BLOG, d);
   if (RESERVED.includes(d) || !statSync(full).isDirectory()) continue;
+  if (redirects[d]) continue; // an old address kept alive on purpose (see redirects in config.json)
   if (!posts.some(p => p.slug === d) && existsSync(join(full, "index.html"))) rmSync(full, { recursive: true, force: true });
+}
+// Old addresses that now point to a renamed post: blog/config.json  "redirects": { "old-name": "new-name" }
+for (const [from, to] of Object.entries(redirects)) {
+  if (!/^[a-z0-9-]+$/.test(from) || !/^[a-z0-9-]+$/.test(to) || !posts.some(p => p.slug === to)) continue;
+  mkdirSync(join(BLOG, from), { recursive: true });
+  const dest = `${SITE}/blog/${to}/`;
+  writeFileSync(join(BLOG, from, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${dest}"><meta http-equiv="refresh" content="0; url=${dest}"></head><body><p>This post has moved: <a href="${dest}">${dest}</a></p></body></html>\n`);
 }
 writeFileSync(join(BLOG, "index.html"), page({
   title: `${cfg.title} · Shelf & Till`, description: cfg.tagline, canonical: `${SITE}/blog/`, depth: 1,

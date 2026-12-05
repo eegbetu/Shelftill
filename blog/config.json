@@ -1,5 +1,8 @@
 {
   "title": "The After Image",
   "tagline": "Stories, ideas and notes on anything and everything.",
-  "author": "Stranger"
+  "author": "Stranger",
+  "redirects": {
+    "gdx": "five-security-holes-in-my-ai-built-app-and-how-i-closed-them"
+  }
 }

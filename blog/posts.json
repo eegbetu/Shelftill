@@ -2,8 +2,8 @@
  "title": "The After Image",
  "posts": [
   {
-   "file": "2026-12-04-gdx.md",
-   "slug": "gdx",
+   "file": "2026-12-05-five-security-holes-in-my-ai-built-app-and-how-i-closed-them.md",
+   "slug": "five-security-holes-in-my-ai-built-app-and-how-i-closed-them",
    "title": "Five Security Holes in My AI-Built App, and How I Closed Them",
    "date": "2026-12-05",
    "description": "AI will build you a working app and never mention that it is wide open. The five security problems I found in mine, what each one actually risks, and the questions to ask on day one.",
