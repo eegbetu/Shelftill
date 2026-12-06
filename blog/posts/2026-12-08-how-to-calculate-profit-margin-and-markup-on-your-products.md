@@ -81,6 +81,8 @@ Keep this near your till. It shows the markup you need to reach a margin you wan
 | 50% | 100% | 200 |
  
 Read it like this: if you want to keep 30 out of every 100 you take in, you need to add 42.9% to your cost, not 30%.
+
+To try your own numbers, use the free [profit margin and markup calculator](/tools/profit-margin-calculator/). It works out the price for the margin you want, and shows what a discount does to your profit.
  
 ## Include every cost, not just the supplier's price
  
