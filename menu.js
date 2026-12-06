@@ -10,7 +10,7 @@
   var SECTIONS = [
     ["Shelf & Till", [["Home", "/"], ["Features", "/#features"], ["How it works", "/#how"], ["Questions", "/#faq"], ["Get the app", "/get/"]]],
     ["Your shop", [["Sign in", "/app/"], ["Create a free account", "/app/#signup"], ["Get it on Google Play", PLAY, 1], ["Use it on iPhone or a computer", "/get/"]]],
-    ["Read", [["The After Image (blog)", "/blog/"], ["News", "/news/"], ["Weather and markets", "/news/#weather"]]],
+    ["Read", [["The After Image (blog)", "/blog/"], ["Profit margin calculator", "/tools/profit-margin-calculator/"], ["News", "/news/"], ["Weather and markets", "/news/#weather"]]],
     ["Help", [["About", "/about.html"], ["Contact", "/contact.html"], ["Privacy policy", "/privacy.html"], ["Delete your account", "/delete.html"]]]
   ];
 

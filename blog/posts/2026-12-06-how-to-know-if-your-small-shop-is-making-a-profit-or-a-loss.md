@@ -103,6 +103,8 @@ The fourth one deserves a moment. When you take money from the till for school f
 
 A loss in one month is a warning, not a verdict. Look at the two halves separately.
 
+To test a price change on a single item before you make it, use the free [profit margin and markup calculator](/tools/profit-margin-calculator/).
+
 - **If gross profit is low,** your prices are too close to what you pay, or too many items are being sold at a discount. Check your top five sellers first, because a small price change on them has the biggest effect.
 - **If gross profit is fine but net profit is low,** your running costs are too high for your sales. Look for the biggest cost and ask whether it can come down.
 - **If both look fine but cash is short,** the problem is probably unpaid credit or too much stock sitting on the shelf.

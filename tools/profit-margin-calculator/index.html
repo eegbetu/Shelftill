@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profit Margin and Markup Calculator (Free) · Shelf &amp; Till</title>
+<meta name="description" content="Free calculator for small shops: work out profit, margin and markup from your cost and price, or find the price to charge for the margin you want. No sign-up.">
+<meta property="og:title" content="Profit Margin and Markup Calculator (Free)">
+<meta property="og:description" content="Free calculator for small shops: work out profit, margin and markup from your cost and price, or find the price to charge for the margin you want. No sign-up.">
+<meta property="og:image" content="https://shelftill.com/icon.png">
+<link rel="canonical" href="https://shelftill.com/tools/profit-margin-calculator/">
+<meta property="og:url" content="https://shelftill.com/tools/profit-margin-calculator/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16244a">
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap"></noscript>
+<style>
+:root{
+  --bg:#f3f4f8; --paper:#ffffff; --ink:#16244a; --muted:#56607a; --line:#dde1ec;
+  --accent:#16244a; --accent-ink:#ffffff; --amber:#f5b301; --soft:#e7ebf5;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1222; --paper:#161d33; --ink:#eef1f8; --muted:#a6afc6; --line:#2a3352;
+  --accent:#f5b301; --accent-ink:#16244a; --soft:#1f2842; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1222; --paper:#161d33; --ink:#eef1f8; --muted:#a6afc6; --line:#2a3352;
+  --accent:#f5b301; --accent-ink:#16244a; --soft:#1f2842; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+main{max-width:30rem;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:15px;background:#16244a;display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 -5px 0 var(--amber)}
+.logo svg{width:36px;height:36px}
+.name{font:800 1.2rem/1 var(--f-display)}
+h1{font:800 clamp(1.8rem,7.5vw,2.4rem)/1.08 var(--f-display);margin:4px 0 0;letter-spacing:-.015em;text-wrap:balance}
+.lede{margin:0;color:var(--muted)}
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.feats li{font-size:.85rem;font-weight:600;background:var(--soft);padding:5px 11px;border-radius:99px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font:700 1.2rem/1.25 var(--f-display)}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:.98rem}
+ol.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 .9rem var(--f-display);margin-top:1px}
+.ico{display:inline-block;vertical-align:-4px;width:20px;height:20px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--accent);color:var(--accent-ink);font:700 1.05rem var(--f-body);padding:15px 18px;border-radius:13px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.note{font-size:.85rem;color:var(--muted);margin:0}
+.show-ios,.show-android,.show-desktop{display:none}
+[data-device="ios"] .show-ios,[data-device="android"] .show-android,[data-device="desktop"] .show-desktop{display:flex}
+footer{text-align:center;font-size:.85rem;color:var(--muted)}
+footer a{color:inherit}
+
+.prose p{margin:0 0 12px}
+.prose h2{font:700 1.15rem/1.3 var(--f-display);margin:22px 0 8px}
+.prose ul{margin:0 0 12px;padding-left:20px}
+.prose li{margin:0 0 6px}
+.prose a{color:var(--ink);font-weight:600}
+.mail{font-weight:700;word-break:break-all}
+footer{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.9rem;padding-top:6px}
+footer a{color:var(--muted);font-weight:600;text-decoration:none}
+
+main{max-width:36rem}
+.calc{gap:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{font:700 .92rem/1.2 var(--f-body);padding:11px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg button:focus-visible,.fld input:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld[hidden]{display:none}
+.fld label{font-weight:700;font-size:.95rem}
+.fld small{color:var(--muted);font-size:.82rem}
+.fld input{font:600 1.1rem var(--f-body);padding:12px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.out{background:var(--soft);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.out .hint{margin:0;color:var(--muted);font-size:.95rem}
+.out .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.out .row:last-of-type{border-bottom:0;padding-bottom:0}
+.out .row span{color:var(--muted);font-size:.95rem}
+.out .row b{font:800 1.3rem var(--f-display);text-align:right}
+.out .row.big b{font-size:1.65rem}
+.out .warn{margin:0;font-weight:700;color:#b42318}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .out .warn{color:#ff8a80}}
+table.t{border-collapse:collapse;width:100%;font-size:.95rem}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+table.t th:first-child,table.t td:first-child{text-align:left}
+code.f{display:block;background:var(--soft);border-radius:10px;padding:10px 12px;font:600 .9rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:0 0 10px;white-space:pre}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0}
+.cta{gap:10px}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Profit Margin and Markup Calculator","url":"https://shelftill.com/tools/profit-margin-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Shelf & Till","url":"https://shelftill.com/"}}</script>
+</head>
+<body>
+<main>
+  <a class="brand" href="/" style="text-decoration:none;color:inherit"><div class="logo" aria-hidden="true"><svg viewBox="96 80 320 340"><path d="M136 96h240a16 16 0 0 1 16 16v300l-32-20-32 20-32-20-32 20-32-20-32 20-32-20-32 20V112a16 16 0 0 1 16-16z" fill="#fff"/><g fill="#16244a"><rect x="172" y="150" width="12" height="120"/><rect x="194" y="150" width="6" height="120"/><rect x="210" y="150" width="16" height="120"/><rect x="236" y="150" width="6" height="120"/><rect x="252" y="150" width="10" height="120"/><rect x="272" y="150" width="6" height="120"/><rect x="288" y="150" width="14" height="120"/><rect x="312" y="150" width="6" height="120"/><rect x="328" y="150" width="12" height="120"/></g><rect x="176" y="306" width="160" height="14" rx="7" fill="#f5b301"/><rect x="176" y="336" width="104" height="14" rx="7" fill="#f5b301"/></svg></div><span class="name">Shelf &amp; Till</span></a>
+  <div>
+    <h1>Profit Margin and Markup Calculator</h1>
+    <p class="lede">Free, for small shops. Work out the profit on an item, or the price to charge for the profit you want. Nothing you type is stored or sent anywhere.</p>
+  </div>
+
+  <div class="card calc" id="calc">
+    <div class="seg" role="group" aria-label="What do you want to work out?">
+      <button type="button" data-mode="price" aria-pressed="true">I know my price</button>
+      <button type="button" data-mode="margin" aria-pressed="false">I want a margin</button>
+      <button type="button" data-mode="markup" aria-pressed="false">I want a markup</button>
+      <button type="button" data-mode="discount" aria-pressed="false">Check a discount</button>
+    </div>
+
+    <div class="fld"><label for="cost">What the item costs you</label><input id="cost" inputmode="decimal" autocomplete="off" placeholder="e.g. 80"><small>The price you paid for one item.</small></div>
+    <div class="fld"><label for="extra">Extra cost per item <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="extra" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"><small>Transport, loading or packaging for one item.</small></div>
+    <div class="fld" data-for="price discount"><label for="price">Your selling price</label><input id="price" inputmode="decimal" autocomplete="off" placeholder="e.g. 100"></div>
+    <div class="fld" data-for="margin" hidden><label for="margin">The margin you want (%)</label><input id="margin" inputmode="decimal" autocomplete="off" placeholder="e.g. 25"><small>The share of each sale you want to keep as profit.</small></div>
+    <div class="fld" data-for="markup" hidden><label for="markup">The markup you want (%)</label><input id="markup" inputmode="decimal" autocomplete="off" placeholder="e.g. 30"><small>The percentage you add on top of your cost.</small></div>
+    <div class="fld" data-for="discount" hidden><label for="disc">Discount you are thinking of giving (%)</label><input id="disc" inputmode="decimal" autocomplete="off" placeholder="e.g. 10"></div>
+
+    <div class="out" id="out" aria-live="polite"><p class="hint">Fill in the boxes above and your answer appears here.</p></div>
+  </div>
+
+  <div class="card prose">
+    <h2>Margin and markup: what is the difference?</h2>
+    <p>Both start from the profit on one item, which is the selling price minus what it cost you. The only difference is what you divide by.</p>
+    <code class="f">Markup % = profit / cost price x 100
+Margin % = profit / selling price x 100</code>
+    <p>An item that costs 80 and sells for 100 has a profit of 20. That is a <b>25% markup</b> (20 / 80) but only a <b>20% margin</b> (20 / 100). Adding 20% to your cost does not give you a 20% margin, and that is the most common pricing mistake in small shops.</p>
+
+    <h2>Markup needed for the margin you want</h2>
+    <table class="t">
+      <thead><tr><th>Margin you want</th><th>Markup you need</th><th>Cost 100 sells for</th></tr></thead>
+      <tbody>
+        <tr><td>10%</td><td>11.1%</td><td>111</td></tr>
+        <tr><td>20%</td><td>25%</td><td>125</td></tr>
+        <tr><td>25%</td><td>33.3%</td><td>133</td></tr>
+        <tr><td>30%</td><td>42.9%</td><td>143</td></tr>
+        <tr><td>40%</td><td>66.7%</td><td>167</td></tr>
+        <tr><td>50%</td><td>100%</td><td>200</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Questions</h2>
+    <details><summary>How do I work out the price from the margin I want?</summary><p>Divide your cost by one minus the margin. For a cost of 80 and a 25% margin, that is 80 / 0.75 = 106.67. Use the &ldquo;I want a margin&rdquo; button above and it does this for you.</p></details>
+    <details><summary>What should I count as my cost?</summary><p>Everything it costs to get the item onto your shelf: the supplier&rsquo;s price plus transport, loading, market fees on the goods and packaging you supply. Use the &ldquo;extra cost&rdquo; box for those. Rent, staff and electricity are shop costs, not item costs, so leave them out here.</p></details>
+    <details><summary>What is a good margin for a small shop?</summary><p>It depends on what you sell. Fast sellers often carry a thinner margin than slow or hard-to-find items. The real test is whether your total profit on goods is enough to pay your running costs and leave something over. That is a monthly check, and the guide linked below shows how to do it.</p></details>
+    <details><summary>Does a discount really cost that much?</summary><p>Yes, because it comes straight out of your profit, not your sales. Try the &ldquo;Check a discount&rdquo; button with your own numbers and see how much of the profit one discount takes.</p></details>
+    <details><summary>Is this calculator for my whole shop?</summary><p>No. It works on one item at a time. To find out whether the whole shop made a profit this month, read <a href="/blog/how-to-know-if-your-small-shop-is-making-a-profit-or-a-loss/">how to know if your small shop is making a profit or a loss</a>.</p></details>
+  </div>
+
+  <div class="card cta">
+    <h2>Keep track of it for every sale</h2>
+    <p>Shelf &amp; Till is a free app for small shops that records your sales, your stock and who owes you, from your phone. It is made by the same person who runs this site.</p>
+    <a class="btn" href="/get/">Get the app</a>
+  </div>
+
+  <footer><a href="/">Home</a><a href="/blog/">Blog</a><a href="/tools/profit-margin-calculator/">Calculator</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></footer>
+</main>
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var mode = "price";
+  var buttons = document.querySelectorAll(".seg button");
+  var fields = document.querySelectorAll(".fld[data-for]");
+  var out = $("#out");
+
+  function num(id){
+    var raw = String($(id).value).replace(/,/g, "").trim();
+    if (raw === "") return NaN;
+    var v = Number(raw);
+    return isFinite(v) ? v : NaN;
+  }
+  function f(n, d){
+    d = (d == null) ? 2 : d;
+    return n.toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d});
+  }
+  function pct(n){ return f(n, 1) + "%"; }
+  function row(label, value, big){
+    return '<div class="row' + (big ? " big" : "") + '"><span>' + label + "</span><b>" + value + "</b></div>";
+  }
+  function hint(t){ out.innerHTML = '<p class="hint">' + t + "</p>"; }
+
+  function setMode(m){
+    mode = m;
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.mode === m ? "true" : "false"); });
+    fields.forEach(function(el){ el.hidden = el.dataset["for"].split(" ").indexOf(m) < 0; });
+    calc();
+  }
+
+  function calc(){
+    var cost = num("#cost"), extra = num("#extra");
+    if (isNaN(extra)) extra = 0;
+    if (isNaN(cost) || cost < 0 || extra < 0) { hint("Enter what the item costs you to begin."); return; }
+    var real = cost + extra;
+    var h = "";
+
+    if (mode === "price") {
+      var p = num("#price");
+      if (isNaN(p) || p <= 0) { hint("Now enter your selling price."); return; }
+      var profit = p - real;
+      h += row("Profit on one item", f(profit), true);
+      h += row("Margin", pct(profit / p * 100));
+      h += row("Markup", real > 0 ? pct(profit / real * 100) : "n/a");
+      if (profit < 0) h += '<p class="warn">You are selling at a loss. Each item loses ' + f(-profit) + ".</p>";
+      else if (profit === 0) h += '<p class="warn">You make no profit on this item.</p>';
+    }
+    else if (mode === "margin") {
+      var m = num("#margin");
+      if (isNaN(m) || m < 0 || m >= 100) { hint("Enter a margin between 0 and 99."); return; }
+      var price = real / (1 - m / 100);
+      h += row("Price to charge", f(price), true);
+      h += row("Profit on one item", f(price - real));
+      h += row("Markup this needs", pct(m / (100 - m) * 100));
+      h += '<p class="hint">Rounding up to ' + f(Math.ceil(price), 0) + " keeps at least your margin.</p>";
+    }
+    else if (mode === "markup") {
+      var k = num("#markup");
+      if (isNaN(k) || k < 0) { hint("Enter the markup you want, such as 30."); return; }
+      var pr = real * (1 + k / 100);
+      h += row("Price to charge", f(pr), true);
+      h += row("Profit on one item", f(pr - real));
+      h += row("Margin you really get", pct(k / (100 + k) * 100));
+    }
+    else {
+      var sp = num("#price"), d = num("#disc");
+      if (isNaN(sp) || sp <= 0) { hint("Enter your selling price."); return; }
+      if (isNaN(d) || d < 0 || d >= 100) { hint("Enter a discount between 0 and 99."); return; }
+      var np = sp * (1 - d / 100);
+      var oldP = sp - real, newP = np - real;
+      h += row("Price after discount", f(np), true);
+      h += row("Profit before", f(oldP));
+      h += row("Profit after", f(newP));
+      h += row("Margin before and after", pct(oldP / sp * 100) + " &rarr; " + pct(newP / np * 100));
+      if (oldP > 0 && newP > 0) {
+        h += row("Share of your profit given away", pct((oldP - newP) / oldP * 100));
+        h += '<p class="hint">You would need to sell ' + f(oldP / newP, 1) + " items at the new price to earn what one item earned before.</p>";
+      } else if (newP <= 0) {
+        h += '<p class="warn">After this discount you make no profit, or a loss, on each item.</p>';
+      }
+    }
+    out.innerHTML = h;
+  }
+
+  buttons.forEach(function(b){ b.addEventListener("click", function(){ setMode(b.dataset.mode); }); });
+  ["#cost", "#extra", "#price", "#margin", "#markup", "#disc"].forEach(function(id){ $(id).addEventListener("input", calc); });
+  setMode("price");
+})();
+</script>
+<!-- Cloudflare Web Analytics: counts visits without cookies --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9be0e72364d247eaa6387ae0c4b80c9b"}'></script>
+</body>
+</html>
