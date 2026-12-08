@@ -3,8 +3,6 @@ title: How to Calculate Profit Margin and Markup on Your Products
 date: 2026-12-08
 description: Markup and margin are not the same number. Learn the two formulas, a conversion table, and how to set a price that actually keeps the profit you want
 tags: small business, pricing, profit margin, markup, retail
-draft: true
-scheduled_date: 2026-12-08
 ---
 Markup is the percentage you add on top of what you paid. Margin is the percentage of the selling price that is profit. They sound alike, but they are different numbers, and mixing them up is one of the most common ways small shops end up earning less than they think.
  
