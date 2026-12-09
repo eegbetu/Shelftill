@@ -1,0 +1,115 @@
+---
+title: Paper Receipts or Digital Receipts: Which Is Better for a Small Shop?
+date: 2026-12-18
+description: Should your shop print receipts, send them by phone, or both? A plain comparison of cost, records, customer trust and privacy, with a simple way to choose
+tags: small business, receipts, record keeping, retail, shop management
+draft: true
+scheduled_date: 2026-12-18
+---
+A receipt is the customer's proof that they paid, and your proof that you sold. Whether you hand over paper or send a message, what matters is that every sale leaves a record. This guide compares paper and digital receipts for a small shop, so you can choose the one that fits your customers, your costs and your habits.
+
+## Why give a receipt at all
+
+Receipts do more than they seem to:
+
+- **They settle arguments.** When a customer says they paid more, or returns something, the receipt shows what happened.
+- **They support returns and warranties.** You can see the date and the item without relying on memory.
+- **They keep staff honest.** When every sale produces a receipt, it is harder for a sale to go missing.
+- **They help with your own records.** A total of the day's receipts should match the cash and the stock that left.
+- **They may be required.** Some places require businesses to give receipts or keep sales records. Check the rules where you operate.
+
+So the question is not whether to have receipts, but what form they take.
+
+## Paper receipts
+
+**What it means:** a printed slip from a small printer, or a carbon-copy book where you write by hand and keep a copy.
+
+**The good:**
+- Customers can hold it, and many people trust it more.
+- It works without a phone, data or electricity for the customer.
+- A carbon book costs very little and needs no machine.
+- It is quick when the shop is busy.
+
+**The difficult:**
+- Printers and paper rolls cost money, and thermal paper fades over time, which can be a problem if you need it later.
+- Handwritten receipts are slow, hard to read, and easy to make mistakes on.
+- Searching is hard. Finding one receipt from three months ago means looking through a pile.
+- Paper gets lost, wet or thrown away, by you and by your customers.
+
+## Digital receipts
+
+**What it means:** the customer receives their receipt as a message, such as SMS, a chat message or an email, or as a link or image.
+
+**The good:**
+- It costs almost nothing per receipt.
+- The customer can keep it on their phone and find it later.
+- You can search your own copies by date, item or customer.
+- It reduces waste, and there is no paper to run out of.
+
+**The difficult:**
+- You need the customer's phone number or email, and some customers do not want to give it.
+- It depends on the customer's phone, network and battery. Some customers do not have a smartphone.
+- Messages can fail or be delayed, and not everyone reads them.
+- You must handle the customer's contact details responsibly (see below).
+
+## Side by side
+
+| | Paper | Digital |
+|---|---|---|
+| Cost per receipt | Paper and ink or a carbon pad | Close to nothing |
+| Equipment | Printer or receipt book | A phone or a system that sends messages |
+| Customer needs | Nothing | A phone, a number or an email |
+| Finding an old receipt | Slow, search by hand | Fast, if you keep copies |
+| Risk of loss | Fades, tears, lost | Phone lost, number changed |
+| Trust for some customers | High | Lower for those who are not used to it |
+| Privacy risk | Low | Needs care with contact details |
+
+## Privacy: ask before you take someone's number
+
+If you send digital receipts, you collect phone numbers or emails. That is personal information.
+
+- Ask first, and tell the customer why you want it.
+- Use it only for the receipt and what they agreed to. Do not add them to promotions without asking.
+- Keep your records somewhere that only the people who need them can open.
+- Delete or stop using a number if the customer asks.
+
+Rules about personal data differ from place to place, so check what applies where you operate. When in doubt, ask permission and keep the data small.
+
+## What a good receipt should show, either way
+
+Whether it is paper or digital, include:
+
+- Shop name and contact details.
+- Date and time.
+- Each item, its quantity and price.
+- The total, and how it was paid (cash, transfer, card, credit).
+- Any discount, tax or delivery charge.
+- A receipt number, so you can find it again.
+- A return or exchange rule, in one short line.
+
+If the customer took goods on credit, the receipt should say how much is still owed and by when. That is also the paper trail you need when you follow up, as explained in the guide on [how to manage customers who owe you money](/blog/how-to-manage-customers-who-owe-you-money-without-losing-them/).
+
+## How to choose
+
+Ask yourself these questions:
+
+1. **Who are your customers?** If most do not carry smartphones, or prefer paper, start with paper. If most are on their phones all day, digital will feel natural.
+2. **How busy are you?** A very busy counter needs the faster option. A carbon book or a quick message beats a slow printer.
+3. **What will you do with the records?** If you need to search by date or item, digital copies are much easier.
+4. **What does it cost you per month?** Compare paper and ink with the cost of messages or data.
+5. **What are the local rules?** Some places require a certain format, or a copy you keep for a number of years.
+
+## The practical answer for many shops: use both
+
+You do not have to pick one for everyone. A simple approach that works in many small shops:
+
+- **Keep a record of every sale** in the same way, whatever the customer receives.
+- **Give paper to customers who want it**, and especially for larger purchases, returns, and credit.
+- **Offer a digital copy** to customers who prefer it, with their permission.
+- **Keep your own copy**, so you can find any sale later.
+
+The one thing to avoid is giving no receipt and keeping no record. That is where disputes, missing stock and "where did the money go?" begin. The monthly check in the guide on [how to know if your small shop is making a profit or a loss](/blog/how-to-know-if-your-small-shop-is-making-a-profit-or-a-loss/) depends on knowing what you sold, and receipts are what make that number trustworthy.
+
+## The short version
+
+Paper is simple, trusted and needs nothing from the customer. Digital is cheap, searchable and easy to keep, but needs a phone and care with personal details. Many small shops do best with both: record every sale, give paper when asked, offer a digital copy with permission, and always keep your own copy.
