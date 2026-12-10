@@ -3,8 +3,6 @@ title: How to Keep Track of Stock in a Small Shop Without a Computer
 date: 2026-12-10
 description: A simple notebook system for tracking stock: stock cards, reorder levels and weekly counts that show what is selling, what is missing and what to buy
 tags: small business, inventory, stock control, retail, shop management
-draft: true
-scheduled_date: 2026-12-10
 ---
 You can keep good control of your stock with a notebook, a pen and about ten minutes a day. You do not need software, a computer or a barcode scanner. What you need is a simple system you will actually follow, and this guide gives you one.
  
