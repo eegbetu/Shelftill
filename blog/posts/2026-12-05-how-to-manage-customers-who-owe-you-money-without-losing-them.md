@@ -3,8 +3,6 @@ title: How to Manage Customers Who Owe You Money Without Losing Them
 date: 2026-12-12
 description: How to give credit safely, record every debt, remind people politely and collect on time, with ready-to-use reminder messages and a weekly routine.
 tags: small business, credit, debtors, cash flow, retail
-draft: true
-scheduled_date: 2026-12-12
 ---
 The way to manage customers who owe you money is to decide the rules before you give credit, write down every debt on the day it happens, remind people early and politely, and stop extending more credit when an old debt is unpaid. Do those four things and most of your debtors will pay, and the ones who will not will cost you far less.
  
