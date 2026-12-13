@@ -78,6 +78,23 @@ Sometimes the stock leaves and the money does not arrive. Count the till at the 
 
 Never let the same person count the till and write the day's total without a second check from time to time.
 
+## The theft a count will never catch
+
+Here is something that happened in my own shop, back when I still kept my records with pen and paper.
+
+I told one of my staff that a particular item sold for ₦2,000. She sold it to a customer for ₦5,000, wrote ₦2,000 in the book, and kept the other ₦3,000. My stock was right: one item gone, one item written down. My cash was right: the book said ₦2,000 and ₦2,000 was in the drawer. No count, no till check, nothing I have described above would ever have shown it.
+
+She was caught by luck. That evening, after she closed and I took over, the same customer came back. He wanted to return the item and add ₦3,000 to get a more expensive one, one that cost ₦8,000. But by my book, the item he was returning was worth ₦2,000, so his ₦3,000 should only have bought him something worth ₦5,000. The numbers did not add up, and that was the first moment I knew something was wrong.
+
+When I called her, she insisted she had sold it for ₦2,000. She did not know the customer was standing there. In the end she admitted it and apologised. I will be honest: I also told her I had hidden cameras in the shop, which at the time I did not. I do not recommend that part. What really settled it was the customer's own word.
+
+What I learned is that this kind of theft hides in the price, not in the stock or the cash. The only other person who knows the real price is the customer. So:
+
+- **Let customers see the price.** Put prices on the shelf or on a list they can read, so a customer notices if they are asked for more.
+- **Give a receipt for every sale, with the price on it.** If the receipt says ₦2,000 and the customer paid ₦5,000, the customer is now your check.
+- **Serve customers yourself from time to time.** Regulars will often mention what they paid last time.
+- **Take returns and complaints seriously.** A customer coming back is one of the few times the real price shows up again.
+
 ## Step 7: Write the rules down
 
 Many losses are not planned. People "borrow" a drink, take a pack home, or give a friend a discount, and they do not think of it as stealing. The fix is to be clear:
