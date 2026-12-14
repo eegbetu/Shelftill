@@ -20,6 +20,19 @@ Receipts do more than they seem to:
 
 So the question is not whether to have receipts, but what form they take.
 
+### A story from a fellow shop owner
+
+Someone who runs a business similar to mine told me this one, and it shows how a receipt protects the shop, not only the customer.
+
+They had a batch of a perishable product that had gone bad, so they threw it away at the place where they usually dispose of things. Not long after, a woman walked into the shop holding the same product. She said she had bought it there and it was bad, and she wanted her money back.
+
+The person on duty that day found it strange. The batch had only just been thrown away, and they were very sure nobody had bought anything from it. So they asked a simple question: "Can I see your receipt?" The shop always gives a receipt with every purchase. She could not produce one. That was the end of it. She had picked the goods up from where they had been thrown away and was trying her luck.
+
+Two lessons from this:
+
+- **Give a receipt for every sale, every time.** It only protects you if it is a habit. If you sometimes skip it, "I didn't get a receipt" becomes a believable excuse.
+- **Dispose of spoiled goods carefully.** Write down what you are throwing away and why, and make sure it cannot easily be picked up and brought back. Expired or spoiled goods can cause bigger trouble than people expect, especially if someone falls ill and claims they bought it from you.
+
 ## Paper receipts
 
 **What it means:** a printed slip from a small printer, or a carbon-copy book where you write by hand and keep a copy.
