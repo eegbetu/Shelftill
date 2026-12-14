@@ -127,7 +127,7 @@ The one thing to avoid is giving no receipt and keeping no record. That is where
 
 Full disclosure: I build [Shelf & Till](/), a stock, sales and debtors app for small shops, so I am not neutral here. If a receipt printer or receipt books feel like too much cost to start with, a phone can do the job. Each sale you record in the app gets a receipt you can send to the customer as a picture on WhatsApp, and on Android you can also print it on a small Bluetooth receipt printer if you have one.
 
-Even if you never send a receipt, recording every sale has its own value. The app keeps the date and time of each sale, so you can see exactly when a product was sold, and whether anything from a batch was sold at all. In the story above, that is the question the shop had to answer from memory. With a record, you can answer it in seconds.
+Even if you never send a receipt, recording every sale has its own value. The app keeps the date and time of each sale, so you can see exactly when a product was sold, and whether anything from a batch was sold at all. In the story above, the woman's missing receipt settled it. But if she had simply said she lost her receipt, your own record of sales would still show whether anything from that batch was ever sold.
 
 ## The short version
 
