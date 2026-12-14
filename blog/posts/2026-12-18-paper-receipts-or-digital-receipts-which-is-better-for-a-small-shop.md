@@ -123,6 +123,12 @@ You do not have to pick one for everyone. A simple approach that works in many s
 
 The one thing to avoid is giving no receipt and keeping no record. That is where disputes, missing stock and "where did the money go?" begin. The monthly check in the guide on [how to know if your small shop is making a profit or a loss](/blog/how-to-know-if-your-small-shop-is-making-a-profit-or-a-loss/) depends on knowing what you sold, and receipts are what make that number trustworthy.
 
+## Where an app can help
+
+Full disclosure: I build [Shelf & Till](/), a stock, sales and debtors app for small shops, so I am not neutral here. If a receipt printer or receipt books feel like too much cost to start with, a phone can do the job. Each sale you record in the app gets a receipt you can send to the customer as a picture on WhatsApp, and on Android you can also print it on a small Bluetooth receipt printer if you have one.
+
+Even if you never send a receipt, recording every sale has its own value. The app keeps the date and time of each sale, so you can see exactly when a product was sold, and whether anything from a batch was sold at all. In the story above, that is the question the shop had to answer from memory. With a record, you can answer it in seconds.
+
 ## The short version
 
 Paper is simple, trusted and needs nothing from the customer. Digital is cheap, searchable and easy to keep, but needs a phone and care with personal details. Many small shops do best with both: record every sale, give paper when asked, offer a digital copy with permission, and always keep your own copy.
