@@ -3,8 +3,6 @@ title: How to Stop Staff Theft and Stock Losses in a Small Shop
 date: 2026-12-14
 description: Stock goes missing in almost every small shop. Here is how to find out where it goes, set up simple checks, and deal with staff theft fairly without accusing anyone
 tags: small business, inventory, stock control, theft prevention, shop management
-draft: true
-scheduled_date: 2026-12-14
 ---
 If stock keeps going missing from your shop, the first thing to know is that theft is only one of several reasons. The second thing is that you can find out which reason it is with a few simple checks, before you accuse anyone. This guide shows you where stock usually goes, how to set up checks that catch it, and how to deal with it if a person is involved.
 
