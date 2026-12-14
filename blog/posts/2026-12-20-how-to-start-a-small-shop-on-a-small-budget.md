@@ -76,6 +76,16 @@ When you are new and want customers, it is tempting to say "pay me later". But e
 - Write down every debt with the name, amount, date and what was bought.
 - Agree a payment date at the time of sale.
 
+Here is what worked for me in my early days. I let a lot of people believe I was working for someone else, the way an apprentice runs a shop for a boss who is not around. To many people I was "the boy" in the shop, not the owner, which meant I did not get to make every decision.
+
+That one thing protected me from the friends and familiar faces who expected credit because they knew me. When someone asked to take goods and pay later, I could say, "My boss doesn't allow that." The refusal was not personal. It was beyond my control. I kept the friendship and I kept my stock.
+
+It mattered because I was not the only one selling what I sold in that area. Some customers are only looking for an excuse to stop buying from you, and a refused favour from a "friend" can be that excuse. A rule that comes from a boss is much harder to take offence at.
+
+Credit also has a cost that does not show in your books. A customer who owes you a small amount often stops coming, because they are avoiding you, either because they do not have the money or because they have no plan to pay. You lose the money and the customer.
+
+You do not have to invent a boss to get the same effect. The idea is to make "no credit" a rule of the shop, not a choice you make person by person. A small sign that says "No credit, please" or "Cash and transfer only" does much of the same work: you can point to it, smile, and stay friends.
+
 The guide on [how to manage customers who owe you money without losing them](/blog/how-to-manage-customers-who-owe-you-money-without-losing-them/) explains how to do this politely and keep your customers.
 
 ## Step 8: Keep records from the first day
@@ -90,12 +100,19 @@ Habits formed on day one are far easier than fixing a mess after six months. Eve
 
 At the end of each month, run the check from the guide on [how to know if your small shop is making a profit or a loss](/blog/how-to-know-if-your-small-shop-is-making-a-profit-or-a-loss/). It takes one sitting, and it tells you whether the shop is actually working.
 
+## Step 9: Run the shop yourself before you hire anyone
+
+It is usually not a good idea to employ staff for a brand-new shop. Run it yourself first. In the first months you learn what really sells, when customers come, what your expenses are, and what profit the shop can actually make. Only then do you know whether you can afford a salary, and what the person should be doing.
+
+Hiring too early adds a fixed cost before you know your income, and you end up training someone in a job you have not worked out yourself.
+
 ## Common mistakes new shop owners make
 
 - **Spending everything on stock and equipment.** No cash left for the first slow weeks.
 - **Pricing too low to attract customers.** Then selling lots while earning nothing.
 - **Mixing personal and business money.** You never know how the shop is doing.
 - **Giving too much credit.** The cash you need is in other people's pockets.
+- **Hiring staff before you know your numbers.** A salary is a fixed cost from day one; your income is not.
 - **Buying products that do not sell in your area.** Because they sell elsewhere, or because you liked them.
 - **Not counting the stock.** Losses go unnoticed until they are large.
 - **Expecting profit in the first month.** Most new shops need a few months to find their feet, so plan your reserve for that.
