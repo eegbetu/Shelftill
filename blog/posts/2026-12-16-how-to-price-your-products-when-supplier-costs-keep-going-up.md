@@ -3,8 +3,6 @@ title: How to Price Your Products When Supplier Costs Keep Going Up
 date: 2026-12-16
 description: When your supplier raises prices, your profit shrinks unless you change yours. Learn how to reprice from your new cost, keep customers, and protect your margin
 tags: small business, pricing, profit margin, retail, shop management
-draft: true
-scheduled_date: 2026-12-16
 ---
 When your supplier raises prices and you keep yours the same, you are paying for the increase out of your own profit. A small rise in cost can take a large share of what you earn, and many shop owners do not notice until the month-end money does not add up. This guide shows how to work out new prices, when to change them, and how to do it without losing your customers.
 
