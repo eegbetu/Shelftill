@@ -3,8 +3,6 @@ title: How to Start a Small Shop on a Small Budget
 date: 2026-12-20
 description: A practical plan for opening a small shop with limited money: what to sell, how to spend your first funds, how to avoid common mistakes, and what to track from day one
 tags: small business, starting a shop, retail, budgeting, startup
-draft: true
-scheduled_date: 2026-12-20
 ---
 You can open a small shop without a large amount of money, as long as you spend carefully, start with a small range, and keep close track of what comes in and goes out. The shops that fail early rarely fail because the idea was bad. They usually run out of cash because the money went into the wrong things. This guide gives you a plan to avoid that.
 
