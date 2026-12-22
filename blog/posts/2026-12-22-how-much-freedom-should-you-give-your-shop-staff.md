@@ -3,8 +3,6 @@ title: How Much Freedom Should You Give Your Shop Staff? What I Learned the Hard
 date: 2026-12-22
 description: I promised myself I would be a fair boss, so I let my staff relax on their phones when the shop was quiet. Here is what went wrong, the rule I changed, and how to set limits that are fair to everyone
 tags: small business, staff management, shop management, leadership, employees
-draft: true
-scheduled_date: 2026-12-22
 ---
 Most people who open a shop have worked for someone else first. Many of us have worked for bad bosses, and we carry those memories into our own business. That is a good thing. It is also how I made one of my most useful mistakes.
 
