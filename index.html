@@ -103,6 +103,16 @@ section.block{padding:72px 0}
 .ticks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:rgba(245,179,1,.22);color:var(--ink);font-weight:800;font-size:.8rem;display:grid;place-items:center;margin-top:1px}
 
 /* Steps */
+#install{scroll-margin-top:84px}
+.get{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.get .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px}
+.get .card h3{font-size:1.15rem;margin:0}
+.get .card ol{margin:0;padding-left:1.2em;color:var(--muted);font-size:.97rem;line-height:1.55}
+.get .card ol b{color:var(--ink,inherit)}
+.get .card .btn{align-self:flex-start;margin-top:auto}
+.get .card.mine{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber) inset}
+.get .tag{display:none;font-size:.8rem;font-weight:700;color:var(--amber-ink);background:var(--amber);border-radius:999px;padding:2px 10px;align-self:flex-start}
+.get .card.mine .tag{display:inline-block}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
 .step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;counter-increment:s}
 .step::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--amber);color:var(--amber-ink);font:800 1.1rem var(--f-display);margin-bottom:14px}
@@ -152,14 +162,14 @@ footer a{color:var(--ink);font-weight:600}
   .hero .wrap{grid-template-columns:1fr}
   .phones{height:470px;max-width:440px;margin:0 auto;width:100%}
   .phone{width:210px}.phone.p2,.phone.p3{width:180px;top:60px}
-  .features,.steps{grid-template-columns:1fr 1fr}
+  .features,.steps,.get{grid-template-columns:1fr 1fr}
   .spot,.spot.flip{grid-template-columns:1fr;gap:24px}
   .spot.flip .shot{order:0}
 }
 @media (max-width: 600px){
   body{font-size:16px}
   .acts .btn.line-sm{display:none}
-  .features,.steps,.today{grid-template-columns:1fr}
+  .features,.steps,.today,.get{grid-template-columns:1fr}
   .phones{height:400px}.phone{width:180px}.phone.p2,.phone.p3{width:150px;top:56px}
   section.block{padding:52px 0}
   .final{padding:30px 24px}
@@ -191,7 +201,7 @@ footer a{color:var(--ink);font-weight:600}
           <a class="btn amber" href="app/#signup" id="heroUp">Create a free account</a>
           <a class="btn line" href="app/" id="heroIn">Sign in</a>
         </div>
-        <p class="also">On Android? <a href="https://play.google.com/store/apps/details?id=com.shelftill.app" rel="noopener">Get it on Google Play</a>. On iPhone or a computer, it runs in your browser.</p>
+        <p class="also">On Android? <a href="https://play.google.com/store/apps/details?id=com.shelftill.app" rel="noopener">Get it on Google Play</a>. On iPhone or a computer? <a href="#install">See how to add it</a>.</p>
       </div>
       <div class="phones" aria-hidden="true">
         <div class="phone p2"><img src="img/debtors.webp" alt="" width="390" height="844" loading="eager"></div>
@@ -251,13 +261,30 @@ footer a{color:var(--ink);font-weight:600}
     </div>
   </section>
 
+  <section class="block" id="install">
+    <div class="wrap">
+      <div class="head"><h2>Get the app</h2><p>One account works on every device. Sign in on as many phones and computers as you like.</p></div>
+      <div class="get">
+        <div class="card" data-get="android"><span class="tag">Your device</span><h3>Android phones</h3>
+          <ol><li>Open Google Play.</li><li>Install <b>Shelf &amp; Till</b>.</li><li>Open it and create your account, or sign in.</li></ol>
+          <a class="btn amber" href="https://play.google.com/store/apps/details?id=com.shelftill.app" rel="noopener">Get it on Google Play</a></div>
+        <div class="card" data-get="ios"><span class="tag">Your device</span><h3>iPhone and iPad</h3>
+          <ol><li>Open <b>shelftill.com/app</b> in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Shelf &amp; Till from your home screen. It opens full screen, like an app.</li></ol>
+          <a class="btn line" href="app/">Open the app</a></div>
+        <div class="card" data-get="desktop"><span class="tag">Your device</span><h3>Computers</h3>
+          <ol><li>Open <b>shelftill.com/app</b> in Chrome or Edge.</li><li>To keep it on your computer like an app, click the <b>install</b> icon at the right end of the address bar (or the menu, then <b>Install</b>).</li><li>Or just bookmark the page.</li></ol>
+          <a class="btn line" href="app/">Open the app</a></div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="faq" style="padding-top:20px">
     <div class="wrap faq">
       <div class="head"><h2>Questions</h2></div>
       <details><summary>Does it work without internet?</summary><p>Yes. You can sell, add stock and record debts with no network. Everything saves on the phone and uploads by itself when the connection comes back. Owners can set how long staff may sell offline.</p></details>
       <details><summary>Is my shop's data safe?</summary><p>Each shop's records are locked to that shop. Only the owner and the staff they invite can see them, and the server checks every request. You can also save your own backup file at any time.</p></details>
       <details><summary>Can my staff use it on their own phones?</summary><p>Yes. Create an invite code in Settings, and each staff member joins with their own account. You choose what each person can do: sell, give credit, add stock, and so on. You can pause anyone at any time.</p></details>
-      <details><summary>Does it work on iPhone and computers?</summary><p>Yes. On iPhone and computers, Shelf &amp; Till runs in the browser. On iPhone, tap Share, then Add to Home Screen, and it opens like an app. On Android, get it from Google Play.</p></details>
+      <details><summary>Does it work on iPhone and computers?</summary><p>Yes. On iPhone and computers, Shelf &amp; Till runs in the browser. On iPhone, open it in Safari, tap Share, then Add to Home Screen, and it opens like an app. On Android, get it from Google Play. <a href="#install">Step-by-step for each device</a>.</p></details>
       <details><summary>Can I print receipts?</summary><p>Yes, on Bluetooth thermal receipt printers (58 mm and 80 mm) through the free RawBT app on Android. You can also share receipts as a picture on WhatsApp.</p></details>
       <details><summary>How much does it cost?</summary><p>You can start for free today, with no card needed.</p></details>
     </div>
@@ -309,5 +336,9 @@ footer a{color:var(--ink);font-weight:600}
 </script>
 <script src="/menu.js" defer></script>
 <!-- Cloudflare Web Analytics: counts visits without cookies --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9be0e72364d247eaa6387ae0c4b80c9b"}'></script>
+<script>
+(function(){var u=navigator.userAgent||"",d=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":"desktop";
+var c=document.querySelector('[data-get="'+d+'"]');if(c){c.classList.add("mine");c.parentNode.insertBefore(c,c.parentNode.firstChild)}})();
+</script>
 </body>
 </html>
