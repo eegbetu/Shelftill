@@ -2,10 +2,13 @@
 title: Should You Sell Online or Open a Physical Shop First?
 date: 2027-01-04
 description: If you have a small amount of money to start a business, should you rent a shop or start selling online? A practical comparison of costs, risks and what each needs, plus a simple way to start small and grow
+image: images/cover-online-or-shop.webp
 tags: small business, selling online, starting a business, retail, entrepreneurship
 draft: true
 scheduled_date: 2027-01-04
 ---
+![A shopfront and a phone showing an online shop, side by side](images/cover-online-or-shop.webp)
+
 If you want to start selling and your money is limited, one of the first big decisions is where to sell. Do you rent a shop, fill the shelves and wait for customers to walk in? Or do you start online, on WhatsApp, Instagram, TikTok or your own catalog link, with no rent at all?
 
 There is no answer that fits everyone. It depends on what you sell, who buys it, and how much you can afford to risk. This guide lays out the real differences so you can choose with your eyes open, and suggests a way to start that keeps your risk small.
@@ -63,6 +66,8 @@ Ask yourself how customers buy your kind of product:
 - **Bought after looking around and comparing** (clothes, shoes, phones, accessories, cosmetics, furniture, cars): online selling works well, because customers like browsing photos and asking questions first.
 - **Made to order or custom** (tailoring, cakes, prints): online is a natural fit, because you only buy materials once an order is confirmed.
 - **Large or expensive one-off items** (cars, generators, appliances): online gets the attention, but buyers usually want to inspect in person. A simple place to show items, even shared space, helps close the sale.
+
+![How customers buy decides where to sell: everyday on-the-spot items suit a shop; items people compare, custom work and big one-offs suit online](images/diagram-online-or-shop.webp)
 
 ## A way to start that keeps your risk small
 

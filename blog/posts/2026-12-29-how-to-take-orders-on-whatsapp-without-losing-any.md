@@ -2,10 +2,13 @@
 title: How to Take Orders on WhatsApp Without Losing Any
 date: 2026-12-29
 description: WhatsApp is where many small businesses sell, and where many orders quietly get lost. A simple system for taking, confirming, collecting payment for and delivering orders on WhatsApp
+image: images/cover-whatsapp-orders.webp
 tags: small business, whatsapp, selling online, customer service, orders
 draft: true
 scheduled_date: 2026-12-29
 ---
+![Chat messages turning into a numbered order marked confirmed and paid](images/cover-whatsapp-orders.webp)
+
 For a lot of small businesses, WhatsApp is the shop window, the counter and the till all in one. Customers send a picture of what they want, ask the price, say "I'll take two", and promise to send the money. It feels easy, until you look back at the end of the week and cannot say which orders were paid, which were delivered, and which customer is still waiting for a reply from Tuesday.
 
 The problem is not WhatsApp. It is that a chat is a conversation, not an order book. Messages scroll away, voice notes cannot be searched, and "I'll take it" can mean "I want it now" or "I'm thinking about it". This guide gives you a simple system that keeps WhatsApp as your sales channel while making sure no order falls through the gaps.
@@ -79,6 +82,8 @@ This is the step that makes the biggest difference. Keep a list of orders that i
 The statuses can be as simple as **New → Confirmed → Paid → Delivered**, with **Cancelled** for orders that fall through. You can keep it in a notebook, a spreadsheet or an app. What matters is that you look at it every morning and every evening, and that every order moves along until it is delivered.
 
 Anything sitting in **New** for more than a few hours needs a reply. Anything in **Paid** needs to go out. Anything in **Confirmed** for two days needs a gentle reminder or a cancellation.
+
+![The four steps of an order: New, Confirmed, Paid, Delivered, and what to check at each one](images/diagram-order-steps.webp)
 
 ## Step 6: Use the tools WhatsApp already gives you
 

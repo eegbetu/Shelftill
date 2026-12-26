@@ -2,10 +2,13 @@
 title: How to Lend Money to Friends and Family Without Losing the Money or the Friendship
 date: 2026-12-31
 description: Lending to people you love is one of the hardest money decisions there is. How to decide whether to lend, how much, how to agree repayment, how to remind without fighting, and what to do when they don't pay
+image: images/cover-lending-money.webp
 tags: personal finance, money, lending, friends and family, budgeting
 draft: true
 scheduled_date: 2026-12-31
 ---
+![A list of people who owe money, with amounts, part payments and a due date](images/cover-lending-money.webp)
+
 Almost everyone has been there. A friend calls with a problem: school fees, a hospital bill, rent that is due tomorrow. They ask you for help "just until month end". You want to help, and saying no feels cold. So you send the money.
 
 Sometimes it comes back on time with thanks. Often it comes back late, in pieces, or not at all, and something in the friendship changes. You start avoiding the subject. They start avoiding you.
@@ -22,6 +25,8 @@ Before you send anything, ask yourself one honest question: **if this money neve
 Some people go one step further and only ever give, never lend. They decide how much they can afford to give away, give it freely, and expect nothing back. It sounds less generous, but many find it protects their friendships better than loans do, because there is nothing to chase.
 
 There is no single right answer. What matters is that you decide on purpose, not under pressure in the middle of a phone call.
+
+![Decision chart: if you could not live without the money, say no kindly; if you could, agree the amount, date and payment method first](images/diagram-lending-decision.webp)
 
 ## How to say no kindly
 

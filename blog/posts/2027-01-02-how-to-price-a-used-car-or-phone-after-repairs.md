@@ -2,10 +2,13 @@
 title: How to Price a Used Car or Phone After Repairs So You Don't Sell at a Loss
 date: 2027-01-02
 description: When you buy used items, fix them and resell them, the repairs, parts and transport are part of the cost. How to work out the true cost of each item, set a price with room to negotiate, and know your lowest price before a buyer arrives
+image: images/cover-used-items-pricing.webp
 tags: small business, pricing, used cars, phones, reselling, profit
 draft: true
 scheduled_date: 2027-01-02
 ---
+![A price tag on a car, with the words true cost first](images/cover-used-items-pricing.webp)
+
 Buying used items, fixing them and selling them on can be a good business. Cars, phones, laptops, generators and furniture all sell this way every day. But it is also a business where people lose money without noticing, because they price from what they paid for the item and forget everything they spent on it afterwards.
 
 A phone bought for 80,000 that needed a new screen, a battery and a trip to the repairer did not cost 80,000. Selling it for 100,000 may feel like a 20,000 profit when it is really close to nothing.
@@ -77,6 +80,8 @@ For the car above:
 - **Asking price: 6,600,000**
 
 Check your asking price against what similar items are selling for in your market: the same model, year, condition and mileage or storage size. If your asking price is far above the market, the item will sit. If your *lowest* price is above the market, the honest conclusion is that you paid too much or spent too much fixing it. It is better to know that now than to find out after weeks of waiting.
+
+![A used car bought for 5,300,000 with 500,000 of extra costs has a true cost of 5,800,000; lowest price 6,100,000, target 6,400,000, asking price 6,600,000](images/diagram-true-cost.webp)
 
 ## Step 5: Know when a repair is worth it
 
