@@ -3,7 +3,10 @@ title: How to Calculate Profit Margin and Markup on Your Products
 date: 2026-12-08
 description: Markup and margin are not the same number. Learn the two formulas, a conversion table, and how to set a price that actually keeps the profit you want
 tags: small business, pricing, profit margin, markup, retail
+image: images/cover-margin-markup.webp
 ---
+![A calculator showing 25 percent](images/cover-margin-markup.webp)
+
 Markup is the percentage you add on top of what you paid. Margin is the percentage of the selling price that is profit. They sound alike, but they are different numbers, and mixing them up is one of the most common ways small shops end up earning less than they think.
  
 A product you buy for 100 and sell for 120 has a 20% markup, but only a 16.7% margin. If you believed you were making 20%, you have been overestimating your profit on every sale.
@@ -82,6 +85,8 @@ Read it like this: if you want to keep 30 out of every 100 you take in, you need
 
 To try your own numbers, use the free [profit margin and markup calculator](/tools/profit-margin-calculator/). It works out the price for the margin you want, and shows what a discount does to your profit.
  
+![Bars comparing margin and the markup needed: 10% margin needs 11.1% markup, up to 50% margin needing 100% markup](images/diagram-margin-markup.webp)
+
 ## Include every cost, not just the supplier's price
  
 Your real cost price is not the number on the supplier's invoice. It is everything it cost to get the item onto your shelf.

@@ -3,7 +3,10 @@ title: The Silent War Between Developers and Vibe Coders, From Someone in the Mi
 date: 2026-11-30
 description: Developers and vibe coders are quietly at war. Having listened to both sides, here's what each gets right, and wrong.
 tags: vibe coding, AI, software development, opinion
+image: images/cover-developers-vibe-coders.webp
 ---
+![A developer and a vibe coder side by side](images/cover-developers-vibe-coders.webp)
+
 There's a quiet war going on in tech, and most people outside it haven't noticed.
 
 On one side are traditional developers: people who spent years learning to write code line by line, debugging at 2am, reading documentation nobody else would touch. On the other side are vibe coders: people who build apps by describing what they want to an AI, testing what comes back, and repeating until it works.

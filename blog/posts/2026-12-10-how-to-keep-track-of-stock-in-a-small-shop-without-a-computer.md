@@ -3,7 +3,10 @@ title: How to Keep Track of Stock in a Small Shop Without a Computer
 date: 2026-12-10
 description: A simple notebook system for tracking stock: stock cards, reorder levels and weekly counts that show what is selling, what is missing and what to buy
 tags: small business, inventory, stock control, retail, shop management
+image: images/cover-stock-without-computer.webp
 ---
+![A stock card with items in and out and the balance](images/cover-stock-without-computer.webp)
+
 You can keep good control of your stock with a notebook, a pen and about ten minutes a day. You do not need software, a computer or a barcode scanner. What you need is a simple system you will actually follow, and this guide gives you one.
  
 Stock is the biggest sum of money most small shops hold, and it is the money you can see the least. Goods get sold without being recorded, go missing, expire, or sit on a shelf for months. A stock record turns that guesswork into numbers you can act on.
@@ -83,6 +86,8 @@ You count the shelf and find 11. Two are missing. If the cost price is 55, that 
  
 Do not panic about small differences. Most shops have some. What matters is the pattern. If the same product is short week after week, something is wrong: a pricing mistake, items given away without being recorded, breakage, or theft.
  
+![Start 40 plus 24 received minus 14 sold means you should have 50; you count 47, so 3 are missing](images/diagram-stock-check.webp)
+
 ## How often to count
  
 You cannot count everything every day, so count by importance:

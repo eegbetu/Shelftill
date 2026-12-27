@@ -7,7 +7,7 @@
    "title": "How Much Freedom Should You Give Your Shop Staff? What I Learned the Hard Way",
    "date": "2026-12-22",
    "description": "I promised myself I would be a fair boss, so I let my staff relax on their phones when the shop was quiet. Here is what went wrong, the rule I changed, and how to set limits that are fair to everyone",
-   "image": "",
+   "image": "https://shelftill.com/blog/images/cover-staff-freedom.webp",
    "minutes": 5
   },
   {
@@ -16,7 +16,7 @@
    "title": "How to Start a Small Shop on a Small Budget",
    "date": "2026-12-20",
    "description": "A practical plan for opening a small shop with limited money: what to sell, how to spend your first funds, how to avoid common mistakes, and what to track from day one",
-   "image": "",
+   "image": "https://shelftill.com/blog/images/cover-start-small-shop.webp",
    "minutes": 8
   },
   {
@@ -25,7 +25,7 @@
    "title": "Paper Receipts or Digital Receipts: Which Is Better for a Small Shop?",
    "date": "2026-12-18",
    "description": "Should your shop print receipts, send them by phone, or both? A plain comparison of cost, records, customer trust and privacy, with a simple way to choose",
-   "image": "",
+   "image": "https://shelftill.com/blog/images/cover-receipts.webp",
    "minutes": 7
   },
   {
@@ -34,7 +34,7 @@
    "title": "How to Price Your Products When Supplier Costs Keep Going Up",
    "date": "2026-12-16",
    "description": "When your supplier raises prices, your profit shrinks unless you change yours. Learn how to reprice from your new cost, keep customers, and protect your margin",
-   "image": "",
+   "image": "https://shelftill.com/blog/images/cover-rising-costs.webp",
    "minutes": 6
   },
   {
@@ -43,8 +43,8 @@
    "title": "How to Stop Staff Theft and Stock Losses in a Small Shop",
    "date": "2026-12-14",
    "description": "Stock goes missing in almost every small shop. Here is how to find out where it goes, set up simple checks, and deal with staff theft fairly without accusing anyone",
-   "image": "",
-   "minutes": 8
+   "image": "https://shelftill.com/blog/images/cover-stock-losses.webp",
+   "minutes": 9
   },
   {
    "file": "2026-12-05-how-to-manage-customers-who-owe-you-money-without-losing-them.md",
@@ -52,7 +52,7 @@
    "title": "How to Manage Customers Who Owe You Money Without Losing Them",
    "date": "2026-12-12",
    "description": "How to give credit safely, record every debt, remind people politely and collect on time, with ready-to-use reminder messages and a weekly routine.",
-   "image": "",
+   "image": "https://shelftill.com/blog/images/cover-customers-who-owe.webp",
    "minutes": 8
   },
   {
@@ -61,7 +61,7 @@
    "title": "How to Keep Track of Stock in a Small Shop Without a Computer",
    "date": "2026-12-10",
    "description": "A simple notebook system for tracking stock: stock cards, reorder levels and weekly counts that show what is selling, what is missing and what to buy",
-   "image": "",
+   "image": "https://shelftill.com/blog/images/cover-stock-without-computer.webp",
    "minutes": 7
   },
   {
@@ -70,8 +70,8 @@
    "title": "How to Calculate Profit Margin and Markup on Your Products",
    "date": "2026-12-08",
    "description": "Markup and margin are not the same number. Learn the two formulas, a conversion table, and how to set a price that actually keeps the profit you want",
-   "image": "",
-   "minutes": 6
+   "image": "https://shelftill.com/blog/images/cover-margin-markup.webp",
+   "minutes": 7
   },
   {
    "file": "2026-12-06-how-to-know-if-your-small-shop-is-making-a-profit-or-a-loss.md",
@@ -79,7 +79,7 @@
    "title": "How to Know If Your Small Shop Is Making a Profit or a Loss",
    "date": "2026-12-06",
    "description": "A simple three-number method to find out if your small shop is really making money, with a worked example and the five mistakes that hide the truth",
-   "image": "",
+   "image": "https://shelftill.com/blog/images/cover-profit-or-loss.webp",
    "minutes": 6
   },
   {
@@ -88,7 +88,7 @@
    "title": "Five Security Holes in My AI-Built App, and How I Closed Them",
    "date": "2026-12-05",
    "description": "AI will build you a working app and never mention that it is wide open. The five security problems I found in mine, what each one actually risks, and the questions to ask on day one.",
-   "image": "",
+   "image": "https://shelftill.com/blog/images/cover-security-holes.webp",
    "minutes": 7
   },
   {
@@ -97,7 +97,7 @@
    "title": "From Idea to Play Store Without a Computer Science Degree: Every Step I Took",
    "date": "2026-12-04",
    "description": "Building the app with AI was the easy part. Here is everything that came after: saving it, putting it online, a real domain, Google Play's tester rule, and why iPhone is a different story.",
-   "image": "",
+   "image": "https://shelftill.com/blog/images/cover-idea-to-play-store.webp",
    "minutes": 8
   },
   {
@@ -106,7 +106,7 @@
    "title": "How I Fix AI-Written Code When It Breaks (Without a Computer Science Degree)",
    "date": "2026-12-03",
    "description": "What actually happens when an app built with AI breaks, and the simple routine I use to find the problem, fix it and stop it coming back.",
-   "image": "",
+   "image": "https://shelftill.com/blog/images/cover-fixing-ai-code.webp",
    "minutes": 6
   },
   {
@@ -114,8 +114,8 @@
    "slug": "7-ai-prompting-mistakes-that-break-your-code-and-how-to-structure-coding-session",
    "title": "7 AI Prompting Mistakes That Break Your Code (And How to Structure Coding Sessions Instead)",
    "date": "2026-11-30",
-   "description": "If you have ever tried building software with AI without a computer science background, you know the exact moment everything falls apart. The first two prompts feel like magic. You…",
-   "image": "",
+   "description": "A code editor window If you have ever tried building software with AI without a computer science background, you know the exact moment everything falls apart. The first two prompts…",
+   "image": "https://shelftill.com/blog/images/cover-ai-prompting.webp",
    "minutes": 5
   },
   {
@@ -124,7 +124,7 @@
    "title": "The Silent War Between Developers and Vibe Coders, From Someone in the Middle",
    "date": "2026-11-30",
    "description": "Developers and vibe coders are quietly at war. Having listened to both sides, here's what each gets right, and wrong.",
-   "image": "",
+   "image": "https://shelftill.com/blog/images/cover-developers-vibe-coders.webp",
    "minutes": 4
   }
  ]

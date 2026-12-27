@@ -3,7 +3,10 @@ title: How to Price Your Products When Supplier Costs Keep Going Up
 date: 2026-12-16
 description: When your supplier raises prices, your profit shrinks unless you change yours. Learn how to reprice from your new cost, keep customers, and protect your margin
 tags: small business, pricing, profit margin, retail, shop management
+image: images/cover-rising-costs.webp
 ---
+![A price tag going from 100 to 115 with an arrow pointing up](images/cover-rising-costs.webp)
+
 When your supplier raises prices and you keep yours the same, you are paying for the increase out of your own profit. A small rise in cost can take a large share of what you earn, and many shop owners do not notice until the month-end money does not add up. This guide shows how to work out new prices, when to change them, and how to do it without losing your customers.
 
 ## Why a small cost increase hurts more than it looks
@@ -22,6 +25,8 @@ Now the supplier raises the cost to 115, and you leave your price at 125:
 The cost went up by 15%, but your profit per item fell by 60%. Selling the same number of items now earns you far less, while your rent, wages and electricity stay the same. If you were only just covering your running costs, you now have a loss.
 
 If the difference between margin and markup is not clear to you, read [how to calculate profit margin and markup on your products](/blog/how-to-calculate-profit-margin-and-markup-on-your-products/) first. The rest of this guide uses the same formulas.
+
+![When cost rises from 100 to 115 but the price stays at 125, profit per item falls from 25 to 10](images/diagram-rising-costs.webp)
 
 ## The most important rule: price from what it costs to replace
 

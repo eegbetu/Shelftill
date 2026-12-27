@@ -3,7 +3,10 @@ title: How I Fix AI-Written Code When It Breaks (Without a Computer Science Degr
 date: 2026-12-03
 description: What actually happens when an app built with AI breaks, and the simple routine I use to find the problem, fix it and stop it coming back.
 tags: vibe coding, AI, software development, AI coding, debugging
+image: images/cover-fixing-ai-code.webp
 ---
+![A code window with a bug crossed out](images/cover-fixing-ai-code.webp)
+
 The first time something I built with AI broke in front of a real user, I panicked.
 
 It worked perfectly on my Redmi Note 14 Pro. Then a friend opened it on an iPhone and sent me a video: the whole page slid left and right when she scrolled, and every time she tapped a text box, the screen zoomed in and stayed zoomed. On my phone, none of it happened.

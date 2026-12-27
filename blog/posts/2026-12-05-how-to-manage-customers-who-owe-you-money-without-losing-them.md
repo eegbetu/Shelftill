@@ -3,7 +3,10 @@ title: How to Manage Customers Who Owe You Money Without Losing Them
 date: 2026-12-12
 description: How to give credit safely, record every debt, remind people politely and collect on time, with ready-to-use reminder messages and a weekly routine.
 tags: small business, credit, debtors, cash flow, retail
+image: images/cover-customers-who-owe.webp
 ---
+![A credit book listing customers and what they owe](images/cover-customers-who-owe.webp)
+
 The way to manage customers who owe you money is to decide the rules before you give credit, write down every debt on the day it happens, remind people early and politely, and stop extending more credit when an old debt is unpaid. Do those four things and most of your debtors will pay, and the ones who will not will cost you far less.
  
 Selling on credit is normal in many markets, and for many shops it is the only way to keep regular customers. The problem is not credit itself. The problem is credit with no rules, no record and no follow-up, which turns sales into money you may never see.
@@ -73,6 +76,8 @@ Once a week, spend ten minutes going through the debtors book. Sort the debts by
  
 The older a debt gets, the less likely it is to be paid. A debt that is 90 days old is much harder to collect than one that is 9 days old, so the weekly check matters more than any single conversation.
  
+![What to do as a debt gets older, from not yet due to over 60 days late](images/diagram-debt-ageing.webp)
+
 ## Step 5: Remind people politely and early
  
 Most people who pay late are not dishonest. They forgot, they are short of cash, or they are embarrassed. A friendly, early reminder solves most of these cases and keeps the customer.

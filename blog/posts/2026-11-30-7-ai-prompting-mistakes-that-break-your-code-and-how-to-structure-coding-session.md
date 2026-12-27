@@ -1,7 +1,10 @@
 ---
 title: 7 AI Prompting Mistakes That Break Your Code (And How to Structure Coding Sessions Instead)
 date: 2026-11-30
+image: images/cover-ai-prompting.webp
 ---
+![A code editor window](images/cover-ai-prompting.webp)
+
 If you have ever tried building software with AI without a computer science background, you know the exact moment everything falls apart.
 
 The first two prompts feel like magic. You have a working script in minutes. Then you ask for one small new feature—a save button, a date filter, a second menu—and suddenly the AI rewrites half your file, deletes logic that was already working, and leaves you staring at an endless loop of red error messages.

@@ -3,7 +3,10 @@ title: Five Security Holes in My AI-Built App, and How I Closed Them
 date: 2026-12-05
 description: AI will build you a working app and never mention that it is wide open. The five security problems I found in mine, what each one actually risks, and the questions to ask on day one.
 tags: ai, security, coding, beginners, databases
+image: images/cover-security-holes.webp
 ---
+![A shield with a padlock](images/cover-security-holes.webp)
+
 
 When I started building, I thought security was something you added at the end, like a lock on a finished door.
 

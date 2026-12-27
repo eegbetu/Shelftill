@@ -3,7 +3,10 @@ title: How to Know If Your Small Shop Is Making a Profit or a Loss
 date: 2026-12-06
 description: A simple three-number method to find out if your small shop is really making money, with a worked example and the five mistakes that hide the truth
 tags: small business, profit, shop management, bookkeeping, retail
+image: images/cover-profit-or-loss.webp
 ---
+![A monthly summary: sales, cost of goods, running costs and net profit](images/cover-profit-or-loss.webp)
+
 You can tell if your shop is making a profit by working out one number: what you sold, minus what the goods you sold cost you, minus what it cost to keep the shop open. If that number is above zero for the month, you made a profit. If it is below zero, you made a loss. The money sitting in your till does not tell you this, and that is where most small shop owners go wrong.
 
 This guide walks through the calculation with a real example, using plain numbers you can copy into a notebook or a spreadsheet. Nothing here needs special software.
@@ -86,6 +89,8 @@ Here is a small shop's month, put together.
 The shop sold 600,000 and it feels like a big month. The real profit is 35,000, about 6 out of every 100 in sales. That is a thin margin, and it is useful to know, because a small rise in rent or fuel could wipe it out.
 
 Gross profit tells you whether your products are priced well. Net profit tells you whether the whole shop, with its bills, is actually worth running. You need both.
+
+![Sales of 600,000 minus 420,000 cost of goods gives 180,000 gross profit; minus 145,000 running costs leaves 35,000 net profit](images/diagram-profit-waterfall.webp)
 
 ## Five mistakes that hide the truth
 

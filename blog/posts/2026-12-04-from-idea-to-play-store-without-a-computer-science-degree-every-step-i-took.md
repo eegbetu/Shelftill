@@ -3,7 +3,10 @@ title: From Idea to Play Store Without a Computer Science Degree: Every Step I T
 date: 2026-12-04
 description: Building the app with AI was the easy part. Here is everything that came after: saving it, putting it online, a real domain, Google Play's tester rule, and why iPhone is a different story.
 tags: ai, apps, google play, ios, beginners
+image: images/cover-idea-to-play-store.webp
 ---
+![A phone with an app ready to install, and the steps plan, build, test, publish](images/cover-idea-to-play-store.webp)
+
 Most "build an app with AI" videos end at the same moment: the app works on someone's laptop, everybody claps, the video ends.
 
 That's where my real work started.
@@ -11,6 +14,8 @@ That's where my real work started.
 Getting AI to build something that works is honestly the easy part now. Getting it to a place where a stranger can find it, install it and trust it with their information is a longer road, and nobody told me about half the stops on it. This is every step I took, in order, including the one that confused me the most.
 
 To keep things simple, I'll use an example the whole way through: say you're building a booking app for a barber shop. Customers pick a time, the barber sees the bookings, and everybody gets a reminder.
+
+![Nine steps from idea to Play Store: plan, test, GitHub, website, domain, lock down data, Android app, Play testing, then iPhone](images/diagram-play-store-path.webp)
 
 ## Step 1: Plan it before anything gets built
 

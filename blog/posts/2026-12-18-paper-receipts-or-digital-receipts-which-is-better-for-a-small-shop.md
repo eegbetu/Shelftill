@@ -3,7 +3,10 @@ title: Paper Receipts or Digital Receipts: Which Is Better for a Small Shop?
 date: 2026-12-18
 description: Should your shop print receipts, send them by phone, or both? A plain comparison of cost, records, customer trust and privacy, with a simple way to choose
 tags: small business, receipts, record keeping, retail, shop management
+image: images/cover-receipts.webp
 ---
+![A paper receipt beside a phone sending a digital receipt](images/cover-receipts.webp)
+
 A receipt is the customer's proof that they paid, and your proof that you sold. Whether you hand over paper or send a message, what matters is that every sale leaves a record. This guide compares paper and digital receipts for a small shop, so you can choose the one that fits your customers, your costs and your habits.
 
 ## Why give a receipt at all
