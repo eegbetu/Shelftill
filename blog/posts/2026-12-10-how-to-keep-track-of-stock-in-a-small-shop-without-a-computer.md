@@ -1,7 +1,7 @@
 ---
 title: How to Keep Track of Stock in a Small Shop Without a Computer
 date: 2026-12-10
-description: A simple notebook system for tracking stock: stock cards, reorder levels and weekly counts that show what is selling, what is missing and what to buy
+description: A simple notebook system for tracking stock, even for items without barcodes: stock cards, reorder levels and weekly counts that show what is selling, what is missing and what to buy
 tags: small business, inventory, stock control, retail, shop management
 image: images/cover-stock-without-computer.webp
 ---
@@ -44,6 +44,17 @@ Use a notebook with one page (or a half page) per product, called a **stock card
 At the top of the page, write the product name, your cost price, and your selling price. At the end of each line, the balance is the previous balance, plus what came in, minus what went out.
  
 If one page per product feels like too much, start with your 20 best sellers and the most expensive items. Those are where mistakes cost the most.
+
+## Tracking items that have no barcodes
+
+Barcodes only make recording faster. The method works the same without them, as long as every product can be told apart from the others. Most mix-ups in a barcode-free shop come from the same item being written down under different names, or from different items being written under one name. These habits prevent that:
+
+- **Give every product one fixed name, including its size.** "Rice 5kg" and "Rice 10kg", not just "rice". Use exactly the same name on the stock card, the shelf label and in the sales book.
+- **Add a short code.** R5 for Rice 5kg, R10 for Rice 10kg. Write it on the shelf edge and at the top of the stock card. Codes are quicker to write when the shop is busy, and staff are less likely to mix up two similar items.
+- **Every size, colour or flavour you price separately gets its own card.** If a red one and a black one cost the same and you never need to know which sold, one card is fine. If they cost or sell differently, split them.
+- **Record in the unit you sell.** If you buy cartons of 24 but sell single bottles, record bottles. Write "1 carton = 24" at the top of the card, so 2 cartons received becomes 48 in the "In" column.
+- **For goods sold loose by measure**, such as grains or liquids, record in the unit you buy (bags, tins) and count part-used ones as a simple fraction, such as a half or a quarter.
+- **Keep a price list or a photo for each item** where staff can see it, so the right item gets written down even by someone new.
  
 ## Step 3: Record sales every day
  

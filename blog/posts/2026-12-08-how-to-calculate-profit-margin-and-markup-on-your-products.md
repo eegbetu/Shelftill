@@ -1,7 +1,7 @@
 ---
 title: How to Calculate Profit Margin and Markup on Your Products
 date: 2026-12-08
-description: Markup and margin are not the same number. Learn the two formulas, a conversion table, and how to set a price that actually keeps the profit you want
+description: How much profit should you make on a product? Learn the difference between markup and margin, how to calculate a selling price from cost and margin, and a conversion table to keep by your till
 tags: small business, pricing, profit margin, markup, retail
 image: images/cover-margin-markup.webp
 ---
@@ -12,6 +12,22 @@ Markup is the percentage you add on top of what you paid. Margin is the percenta
 A product you buy for 100 and sell for 120 has a 20% markup, but only a 16.7% margin. If you believed you were making 20%, you have been overestimating your profit on every sale.
  
 This guide explains both, shows you how to set a price from the profit you want, and gives you a table you can keep next to your till.
+
+## How much profit should you make on a product?
+
+There is no single right number, but there is a right way to find yours. The profit on each sale has to pay your running costs (rent, staff, transport, electricity, phone and so on) and still leave something for you. So start from your own shop, not from a rule someone gave you.
+
+    Margin you need = (Monthly running costs + Profit you want) / Monthly sales
+
+Here is an example. Your running costs are 150,000 a month. You expect to sell about 1,000,000 a month. You want 100,000 left for yourself.
+
+    (150,000 + 100,000) / 1,000,000 = 25%
+
+So across everything you sell, you need an average margin of about 25%. Some items can be lower and some higher, as long as the average gets there.
+
+As a rough guide, many small shops end up somewhere between 20% and 40% margin overall. Everyday items that customers buy often and compare on price usually sit lower, often 10% to 20%. Slow sellers, fragile or expiring goods, hard-to-find items and things like fashion and accessories usually sit higher, often 40% or more. Treat these as starting points, not rules: your own costs decide what you need.
+
+If the margin you need is far above what customers will pay, raising prices is not the only answer. You can also cut running costs, find a cheaper supplier, or sell more of the items that carry a higher margin.
  
 ## The two formulas
  
@@ -50,7 +66,7 @@ The gap grows as the percentage grows. Add 50% to cost and your margin is only 3
  
 If you want to keep a certain share of every sale, you cannot just add that percentage to the cost. You need to work backwards, and the table below does it for you.
  
-## How to set a price from the margin you want
+## How to calculate selling price from cost and margin
  
 If you decide the margin you want first, use this:
  
