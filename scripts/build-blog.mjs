@@ -57,6 +57,7 @@ function inline(s) {
 // Pictures in a post are written as images/name.jpg (in blog/images). Post pages live one folder down.
 const fixImg = h => /^images\//.test(h) ? "../images/" + h.slice(7) : h;
 
+let FIG = 0;  // the first picture in a post is its cover: load it straight away
 function markdown(md) {
   const lines = md.replace(/\r\n?/g, "\n").split("\n");
   const out = []; let i = 0;
@@ -81,7 +82,7 @@ function markdown(md) {
     if (/^\s*>/.test(l)) { const buf = []; while (i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, "")); out.push(`<blockquote>${markdown(buf.join("\n"))}</blockquote>`); continue; }
     if (/^\s*[-*+]\s+/.test(l)) { const items = []; while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*[-*+]\s+/, "")); out.push(`<ul>${items.map(t => `<li>${inline(t)}</li>`).join("")}</ul>`); continue; }
     if (/^\s*\d+[.)]\s+/.test(l)) { const items = []; while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*\d+[.)]\s+/, "")); out.push(`<ol>${items.map(t => `<li>${inline(t)}</li>`).join("")}</ol>`); continue; }
-    if ((m = l.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) { const h = safeHref(m[2]); if (h) out.push(`<figure><img src="${attr(fixImg(h))}" alt="${esc(m[1])}" loading="lazy">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ""}</figure>`); i++; continue; }
+    if ((m = l.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) { const h = safeHref(m[2]); if (h) out.push(`<figure><img src="${attr(fixImg(h))}" alt="${esc(m[1])}" ${FIG++ === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ""}</figure>`); i++; continue; }
     // A paragraph: lines until a blank line. Pressing Enter once starts a new line, as people expect when typing on a phone.
     const buf = [];
     while (i < lines.length && !isBlank(lines[i]) && !/^(```|#{1,6}\s|\s*>|\s*[-*+]\s+|\s*\d+[.)]\s+|\s*\|)/.test(lines[i])) buf.push(lines[i++]);
@@ -123,7 +124,7 @@ for (const file of files) {
   let slug = slugify(meta.slug || base.replace(/^\d{4}-\d{2}-\d{2}-?/, "") || title);
   while (usedSlugs.has(slug) || RESERVED.includes(slug)) slug += "-2";
   usedSlugs.add(slug);
-  const html = markdown(body);
+  FIG = 0; const html = markdown(body);
   const text = plain(html);
   const words = text.split(/\s+/).filter(Boolean).length;
   const imgMatch = meta.image ? safeHref(meta.image) : (body.match(/!\[[^\]]*\]\(([^)\s]+)\)/) || [])[1];
