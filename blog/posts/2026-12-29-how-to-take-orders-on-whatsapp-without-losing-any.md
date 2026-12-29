@@ -4,8 +4,6 @@ date: 2026-12-29
 description: WhatsApp is where many small businesses sell, and where many orders quietly get lost. A simple system for taking, confirming, collecting payment for and delivering orders on WhatsApp
 image: images/cover-whatsapp-orders.webp
 tags: small business, whatsapp, selling online, customer service, orders
-draft: true
-scheduled_date: 2026-12-29
 ---
 ![Chat messages turning into a numbered order marked confirmed and paid](images/cover-whatsapp-orders.webp)
 
