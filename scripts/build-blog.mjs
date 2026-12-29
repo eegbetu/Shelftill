@@ -134,6 +134,31 @@ for (const file of files) {
 }
 posts.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
+
+/* "Try Shelf & Till" boxes: one after the first section, one at the end. Not on the AI-coding posts. */
+const PLAY = "https://play.google.com/store/apps/details?id=com.shelftill.app";
+function ctaKind(p) {
+  const t = p.tags.map(x => x.toLowerCase());
+  if (t.some(x => x === "ai" || x.includes("vibe coding") || x.includes("ai coding"))) return null;
+  return t.includes("personal finance") ? "personal" : "shop";
+}
+function ctaBox(kind, big) {
+  const head = kind === "personal" ? "Keep track of money you lend" : "Do this on your phone, not in a notebook";
+  const text = kind === "personal"
+    ? "Shelf &amp; Till has a free personal money book: money in and out, who owes you, and a reminder on the due day."
+    : "Shelf &amp; Till keeps your sales, stock, debtors and online orders in one app, on your phone and your computer.";
+  return `<aside class="cta${big ? " big" : ""}"><div><b>${head}</b><span>${text} Free to start.</span></div>
+<div class="ctab"><a class="btn amber" href="../../app/#signup">Try it free</a>${big ? `<a class="btn" href="${PLAY}" rel="noopener">Get it on Google Play</a>` : ""}</div></aside>`;
+}
+function withCtas(p) {
+  const kind = ctaKind(p);
+  if (!kind) return p.html;
+  let html = p.html;
+  const first = html.indexOf("<h2"), second = first < 0 ? -1 : html.indexOf("<h2", first + 3);
+  if (second > 0) html = html.slice(0, second) + ctaBox(kind, false) + "\n" + html.slice(second);
+  return html + "\n" + ctaBox(kind, true);
+}
+
 /* ---------------- Page pieces ---------------- */
 const fmtDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const LOGO = `<svg viewBox="96 80 320 340"><path d="M136 96h240a16 16 0 0 1 16 16v300l-32-20-32 20-32-20-32 20-32-20-32 20-32-20-32 20V112a16 16 0 0 1 16-16z" fill="#fff"/><g fill="#16244a"><rect x="172" y="150" width="12" height="120"/><rect x="194" y="150" width="6" height="120"/><rect x="210" y="150" width="16" height="120"/><rect x="236" y="150" width="6" height="120"/><rect x="252" y="150" width="10" height="120"/><rect x="272" y="150" width="6" height="120"/><rect x="288" y="150" width="14" height="120"/><rect x="312" y="150" width="6" height="120"/><rect x="328" y="150" width="12" height="120"/></g><rect x="176" y="306" width="160" height="14" rx="7" fill="#f5b301"/><rect x="176" y="336" width="104" height="14" rx="7" fill="#f5b301"/></svg>`;
@@ -171,6 +196,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
 @media (min-width:760px){.card.first{flex-direction:row}.card.first img{width:55%;aspect-ratio:auto;min-height:300px}.card.first .in{justify-content:center;padding:28px 32px}.card.first h2{font-size:2rem}}
 .meta{font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .empty{background:var(--paper);border:1px dashed var(--line);border-radius:18px;padding:40px;text-align:center;color:var(--muted);margin:18px 0 60px}
+.cta{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;justify-content:space-between;background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px;margin:28px 0;font-family:var(--f-body)}
+.cta b{display:block;font:800 1.05rem/1.25 var(--f-display);margin-bottom:4px}.cta span{color:#cfd6ea;font-size:.95rem;line-height:1.45}
+.cta>div:first-child{flex:1 1 260px}.ctab{display:flex;gap:10px;flex-wrap:wrap}.cta .btn:not(.amber){background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.cta.big{padding:22px 22px;margin-top:36px}.cta.big b{font-size:1.25rem}
 article{max-width:700px;margin:0 auto;padding:40px 0 20px}
 article h1{font:800 clamp(2rem,5.2vw,3rem)/1.08 var(--f-display);letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
 article .lede{color:var(--muted);font-size:1.15rem;margin:0 0 18px}
@@ -304,7 +333,7 @@ posts.forEach((p, i) => {
   <h1>${esc(p.title)}</h1>
   <div class="byline"><span>By <b>${esc(cfg.author)}</b></span><span>${fmtDate(p.date)}</span><span>${p.minutes} min read</span></div>
   <div class="body">
-${p.html}
+${withCtas(p)}
   </div>
   ${p.tags.length ? `<div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
   <div class="share"><b>Share</b>
