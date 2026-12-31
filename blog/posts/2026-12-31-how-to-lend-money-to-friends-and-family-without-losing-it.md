@@ -4,8 +4,6 @@ date: 2026-12-31
 description: Lending to people you love is one of the hardest money decisions there is. How to decide whether to lend, how much, how to agree repayment, how to remind without fighting, and what to do when they don't pay
 image: images/cover-lending-money.webp
 tags: personal finance, money, lending, friends and family, budgeting
-draft: true
-scheduled_date: 2026-12-31
 ---
 ![A list of people who owe money, with amounts, part payments and a due date](images/cover-lending-money.webp)
 
