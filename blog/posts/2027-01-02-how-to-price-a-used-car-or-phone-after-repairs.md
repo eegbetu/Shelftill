@@ -4,8 +4,6 @@ date: 2027-01-02
 description: When you buy used items, fix them and resell them, the repairs, parts and transport are part of the cost. How to work out the true cost of each item, set a price with room to negotiate, and know your lowest price before a buyer arrives
 image: images/cover-used-items-pricing.webp
 tags: small business, pricing, used cars, phones, reselling, profit
-draft: true
-scheduled_date: 2027-01-02
 ---
 ![A price tag on a car, with the words true cost first](images/cover-used-items-pricing.webp)
 
